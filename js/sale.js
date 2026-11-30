@@ -21,7 +21,7 @@
         }
       }
     } else if (kind === "note") {
-      el.textContent = "End-of-year sale: " + SALE.price + " through " + SALE.through + ", then " + SALE.regular + ".";
+      el.textContent = "On sale: " + SALE.price + " through " + SALE.through + ", then " + SALE.regular + ".";
       el.hidden = false;
     }
   }
