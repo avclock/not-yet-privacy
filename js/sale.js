@@ -8,7 +8,13 @@
 (function () {
   "use strict";
   var SALE = { price: "$4.99", regular: "$39.99", through: "January 1", ends: new Date(2027, 0, 2) };
-  if (!SALE || Date.now() >= SALE.ends.getTime()) return;
+  if (!SALE) return;
+  if (Date.now() >= SALE.ends.getTime()) {
+    // After the sale: show any "this sale ended" notes (the sale post).
+    var ended = document.querySelectorAll('[data-sale="ended"]');
+    for (var k = 0; k < ended.length; k++) ended[k].hidden = false;
+    return;
+  }
   var nodes = document.querySelectorAll("[data-sale]");
   for (var i = 0; i < nodes.length; i++) {
     var el = nodes[i], kind = el.getAttribute("data-sale");
