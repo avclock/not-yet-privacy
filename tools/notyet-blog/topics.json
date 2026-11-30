@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "list-of-shopping-websites-to-block",
+    "title": "A List of Shopping Websites to Block, by Category",
+    "evidence": "Search Console, 90 days to 2026-11-28: 'list of shopping websites to block', 'block website lists of shopping', 'block shopping websites' (8 impressions, position 17.8), 'how to block shopping websites'. Only block-shopping-sites-on-chrome ranks, at 14.7, and it has no list.",
+    "angle": "The actual list, grouped the way Not Yet's 14 built-in categories group it (take the categories and domains from NYC_CATEGORIES in avclock/not-yet-checkout-blocker safari-extension/scripts/blocklist.js; never invent one). How to block them in Chrome and Safari, checkout only or the whole site, free. Link block-shopping-sites-on-chrome.",
+    "season": "any",
+    "status": "todo"
+  },
+  {
+    "slug": "best-apps-to-block-shopping-sites",
+    "title": "The Best Apps and Extensions to Block Shopping Sites",
+    "evidence": "Search Console: 'what are the best apps or browser extensions to block shopping sites and curb compulsive online shopping?' at position 8.0, no clicks. The Chrome-only comparison post ranks 11.9.",
+    "angle": "Honest roundup across iPhone, Mac, and Chrome: Screen Time and Content Restrictions, general site blockers, cooling-off extensions, and Not Yet. Name a competitor only after checking its current listing; say what each does well. Not a treatment program; point to professional help for compulsive spending.",
+    "season": "any",
+    "status": "todo"
+  },
+  {
+    "slug": "block-shopping-in-safari",
+    "title": "How to Block Shopping Sites in Safari on iPhone, iPad, and Mac",
+    "evidence": "Search Console: '\"safari blocker\"' at position 9. Every existing how-to post is Chrome-first.",
+    "angle": "Built-in Safari and Screen Time options first, what they can't do (no checkout-only block), then Not Yet's Safari extension and how to turn it on. Link the Mac App Store post.",
+    "season": "any",
+    "status": "todo"
+  },
+  {
+    "slug": "after-the-holidays-return-and-reset",
+    "title": "After the Holidays: Returns, Regret, and a Reset for January",
+    "evidence": "Seasonal; 'how to stop impulse buying' and 'how to stop impulse buying online' have impressions but rank 53 and 93, so a fresh, specific post is worth a try.",
+    "angle": "Return windows, unsubscribing from sale emails, turning a no-buy month into a plan (link no-buy-month-plan). Publish late December or early January.",
+    "season": "december-january",
+    "status": "todo"
+  },
+  {
+    "slug": "block-temu-shein-tiktok-shop",
+    "title": "How to Block Temu, Shein, and TikTok Shop Checkouts",
+    "evidence": "Not from Search Console yet (no data); a common ask in impulse-buying communities. Drop it if a quick search shows no interest.",
+    "angle": "Why these apps' design pushes fast buying (only claims you can source), and how to pause their checkout pages on the web with Not Yet. Be clear that a browser extension can't block a store's own app.",
+    "season": "any",
+    "status": "todo"
+  },
+  {
+    "slug": "guard-mode-pin-tips",
+    "title": "Picking a Guard Mode PIN You Won't Talk Yourself Out Of",
+    "evidence": "Search Console: 'guard mode' and 'what is guard mode' rank about 8 with impressions; a second Guard Mode page can catch more of those searches.",
+    "angle": "Who should hold the PIN (a partner, a friend, a note in a drawer), what Guard Mode locks and never locks, the master reset as the always-there way out. Check every claim against CLAUDE.md in the app repo.",
+    "season": "any",
+    "status": "todo"
+  }
+]
