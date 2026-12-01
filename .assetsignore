@@ -7,3 +7,5 @@ wrangler.jsonc
 package.json
 package-lock.json
 tools
+src
+functions
