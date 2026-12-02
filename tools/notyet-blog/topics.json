@@ -5,7 +5,8 @@
     "evidence": "Search Console, 90 days to 2026-11-28: 'list of shopping websites to block', 'block website lists of shopping', 'block shopping websites' (8 impressions, position 17.8), 'how to block shopping websites'. Only block-shopping-sites-on-chrome ranks, at 14.7, and it has no list.",
     "angle": "The actual list, grouped the way Not Yet's 14 built-in categories group it (take the categories and domains from NYC_CATEGORIES in avclock/not-yet-checkout-blocker safari-extension/scripts/blocklist.js; never invent one). How to block them in Chrome and Safari, checkout only or the whole site, free. Link block-shopping-sites-on-chrome.",
     "season": "any",
-    "status": "todo"
+    "status": "published",
+    "published": "2026-12-02"
   },
   {
     "slug": "best-apps-to-block-shopping-sites",
