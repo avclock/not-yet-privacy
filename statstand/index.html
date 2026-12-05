@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statstand: All Your App and Site Stats in One Place</title>
+<meta name="description" content="One dashboard for App Store Connect, Chrome Web Store, Search Console, Google Analytics, and sales exports. Totals across every app and site, forecasts, insights, and widgets. Nothing uploaded.">
+<link rel="canonical" href="https://notyetcb.com/statstand/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Statstand: All Your App and Site Stats in One Place">
+<meta property="og:description" content="One dashboard for App Store Connect, Chrome Web Store, Search Console, Google Analytics, and sales exports. Totals across every app and site, forecasts, insights, and widgets. Nothing uploaded.">
+<meta property="og:image" content="https://notyetcb.com/images/statstand/wide-overview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../images/statstand-icon.png">
+<link rel="apple-touch-icon" href="../images/statstand-icon.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/shotstand.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Statstand: Indie App Stats",
+ "operatingSystem": "iOS, iPadOS, macOS, Web",
+ "applicationCategory": "DeveloperApplication",
+ "url": "https://notyetcb.com/statstand/",
+ "image": "https://notyetcb.com/images/statstand/statstand-icon-1024.png",
+ "description": "One dashboard for an indie developer's App Store, Chrome Web Store, Search Console, Analytics, and sales numbers, with forecasts and insights. Nothing uploaded.",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Where does my data go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nowhere. Statstand has no account and no server. Everything you import stays on your device. The only connections it makes on its own are to App Store Connect and Cloudflare, with your own keys, and only if you connect them. See the privacy policy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which files can it read?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "CSV, TSV, and zip exports from App Store Connect, the Chrome Web Store, Search Console, Google Analytics, Payhip, Gumroad, and Stripe, and any table with a column of dates. If it can't tell what a file is, it asks which column holds the dates and remembers your answer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why not sign in with Google?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Google doesn't allow signing in to a Google account inside other apps' browsers, and its own API needs a long approval process. Exports work just as well: download the file, share it to Statstand, done. A weekly reminder keeps it a habit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if I import the same dates twice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nothing is counted twice. For any date a new file covers, its numbers replace the old ones. Different timeframes join up, and any gap between them shows on the timeline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do the forecasts work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From your own data: a trend line that adapts as the weeks go by (Holt's method), with the trend gently damped so a hot streak doesn't project to the moon. The shaded band is the likely range, and it widens the further out it goes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is it out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Statstand is coming to the App Store for iPhone, iPad, and Mac. You can try it in your browser today with sample data or your own files."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a class="brand" href="./">
+      <img src="../images/icons/statstand-64.webp" alt="Statstand app icon">
+      Statstand
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="app/">Try it</a>
+      <a href="#faq">FAQ</a>
+      <a href="../">Not Yet</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-icon">
+        <img src="../images/icons/statstand-384.webp" alt="Statstand app icon: three rising bars on a stand" width="168" height="168">
+      </div>
+      <p class="hero-official-name">Statstand: Indie App Stats</p>
+      <div>
+        <h1>All Your Numbers in One Place</h1>
+        <p class="subhead">App Store downloads, Chrome installs, search clicks, site visits, and sales, added up on one screen with a forecast of where they're heading. For small developers and anyone building apps on their own. No account, nothing uploaded.</p>
+        <div class="badge-row">
+          <a class="store-badge" href="app/">Try it in your browser</a>
+          <span class="store-badge secondary soon">Coming to the App Store</span>
+        </div>
+      </div>
+    </div>
+    <figure style="margin:36px 0 0" class="reveal"><img src="../images/statstand/wide-overview.jpg" width="1600" height="1125" alt="Statstand's overview: totals for downloads, revenue, purchases, search clicks, and impressions, with a weekly chart stacked by source and a forecast with its likely range." style="width:100%;height:auto;border-radius:16px;border:1px solid var(--hairline);box-shadow:0 18px 40px -22px rgba(46,44,40,0.45)"></figure>
+  </div>
+</header>
+
+<section id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">How it works</div>
+      <h2>Bring in a file, see the whole picture</h2>
+      <p>No setup wizard and no spreadsheet. Statstand works out what each export is from the file itself.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="step-num">1</div><h3>Export</h3><p>Download a CSV from App Store Connect, the Chrome Web Store, Search Console, Analytics, Payhip, or any site with an Export button.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Share it to Statstand</h3><p>From Files, Safari, or Mail, tap Share and pick Statstand. Or sign in inside its own browser and the download comes straight in.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Check and import</h3><p>It names the source and what each column counts as. One tap to confirm, and overlapping dates are never counted twice.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Watch it grow</h3><p>Totals across every app and site, a forecast with its likely range, and plain-English insights about what changed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Features</div>
+      <h2>Made for people with more apps than analytics budget</h2>
+    </div>
+    <div class="feature-cards reveal">
+      <div class="feature-card"><div class="ss-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg></div><h3>Reads the files you already have</h3><p>Chrome Web Store charts, Search Console's zip, Google Analytics reports, App Store Connect's sales exports, and one-row-per-sale exports from Payhip, Gumroad, and Stripe.</p></div>
+      <div class="feature-card"><div class="ss-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></div><h3>Shows up when you share a file</h3><p>Statstand appears in the share sheet for CSV, TSV, and zip files, and its built-in browser catches downloads as you export them.</p></div>
+      <div class="feature-card"><div class="ss-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Adds up what belongs together</h3><p>Chrome installs and App Store downloads both count as downloads. Visitors, page views, revenue, and search clicks add up across every source.</p></div>
+      <div class="feature-card"><div class="ss-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Shows where it's heading</h3><p>A forecast with a likely range, the date you'll pass your next milestone, and insights like your best weekday or a spike worth looking into.</p></div>
+      <div class="feature-card"><div class="ss-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Joins up every timeframe</h3><p>Import last month, then this week. Each file fills in its own dates, gaps show on a timeline, and each timeframe can be compared side by side.</p></div>
+      <div class="feature-card"><div class="ss-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Reminds you to export</h3><p>Daily, weekly, or monthly. Tap the reminder and Statstand opens that source's export page.</p></div>
+      <div class="feature-card"><div class="ss-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3"/><path d="M5 3v5h5M19 21v-5h-5"/></svg></div><h3>Syncs Apple and Cloudflare</h3><p>Connect App Store Connect with an API key for daily downloads, purchases, and proceeds per app, or Cloudflare for daily visitors. Keys stay in your device's keychain.</p></div>
+      <div class="feature-card"><div class="ss-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></div><h3>Widgets</h3><p>This week's downloads, revenue, or visitors on your Home Screen and Lock Screen, with a small line of the last two weeks.</p></div>
+      <div class="feature-card"><div class="ss-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Z"/></svg></div><h3>Nothing uploaded</h3><p>No account, no server, no analytics. Your numbers stay on your device.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="insights">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Insights</div>
+      <h2>Answers, not just charts</h2>
+      <p>"Downloads up 40% last week, mostly from your Chrome extension." "No sales in two weeks." "At this pace you'll pass 1,000 downloads around March 3." Worked out on your device from everything you've imported.</p>
+    </div>
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:start">
+      <img src="../images/statstand/phone-insights.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="The Insights screen on iPhone: a running total with a 12-week forecast and the next milestone." style="width:100%;height:auto;border-radius:16px;border:1px solid var(--hairline);box-shadow:0 18px 40px -22px rgba(46,44,40,0.45)">
+      <img src="../images/statstand/phone-overview.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="The Overview screen on iPhone: totals for each kind of number with small trend lines." style="width:100%;height:auto;border-radius:16px;border:1px solid var(--hairline);box-shadow:0 18px 40px -22px rgba(46,44,40,0.45)">
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Where does my data go?</summary><p>Nowhere. Statstand has no account and no server. Everything you import stays on your device. The only connections it makes on its own are to App Store Connect and Cloudflare, with your own keys, and only if you connect them. See the <a href="privacy/">privacy policy</a>.</p></details>
+      <details class="faq-item"><summary>Which files can it read?</summary><p>CSV, TSV, and zip exports from App Store Connect, the Chrome Web Store, Search Console, Google Analytics, Payhip, Gumroad, and Stripe, and any table with a column of dates. If it can't tell what a file is, it asks which column holds the dates and remembers your answer.</p></details>
+      <details class="faq-item"><summary>Why not sign in with Google?</summary><p>Google doesn't allow signing in to a Google account inside other apps' browsers, and its own API needs a long approval process. Exports work just as well: download the file, share it to Statstand, done. A weekly reminder keeps it a habit.</p></details>
+      <details class="faq-item"><summary>What happens if I import the same dates twice?</summary><p>Nothing is counted twice. For any date a new file covers, its numbers replace the old ones. Different timeframes join up, and any gap between them shows on the timeline.</p></details>
+      <details class="faq-item"><summary>How do the forecasts work?</summary><p>From your own data: a trend line that adapts as the weeks go by (Holt's method), with the trend gently damped so a hot streak doesn't project to the moon. The shaded band is the likely range, and it widens the further out it goes.</p></details>
+      <details class="faq-item"><summary>When is it out?</summary><p>Statstand is coming to the App Store for iPhone, iPad, and Mac. You can <a href="app/">try it in your browser</a> today with sample data or your own files.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:64px;">
+  <div class="container" style="text-align:center;">
+    <h2>Try Statstand now</h2>
+    <p style="max-width:52ch;margin-left:auto;margin-right:auto;">The browser version is the same dashboard as the app. Load the sample, or drop in your own exports. They stay in your browser.</p>
+    <div class="badge-row" style="justify-content:center;">
+      <a class="store-badge" href="app/">Open Statstand in your browser</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <a class="brand" href="./">
+        <img src="../images/icons/statstand-64.webp" alt="Statstand app icon">
+        Statstand
+      </a>
+      <div class="footer-links">
+        <a href="privacy/">Privacy Policy</a>
+        <a href="app/">Try it in your browser</a>
+        <a href="mailto:avclock@protonmail.com?subject=Statstand">Contact</a>
+      </div>
+    </div>
+    <div class="more-apps">
+      <div class="more-apps-label">More apps from the same developer</div>
+      <div class="more-apps-row">
+        <a class="more-app" href="../shotstand/"><img src="../images/icons/shotstand-96.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>Shotstand</strong><small>App Store screenshots</small></span></a>
+        <a class="more-app" href="../"><img src="../images/icons/notyet-96.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>Not Yet</strong><small>Checkout blocker</small></span></a>
+        <a class="more-app" href="https://avclockapp.com/" target="_blank" rel="noopener"><img src="../images/icons/avclock-96.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>AvClock</strong><small>Airport world clock</small></span></a>
+        <a class="more-app" href="https://avclockapp.com/avgrav" target="_blank" rel="noopener"><img src="../images/icons/avgrav-96.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><strong>AvGrav</strong><small>API fuel gravity</small></span></a>
+      </div>
+    </div>
+    <p class="footer-note">Statstand isn't affiliated with or endorsed by Apple, Google, or Cloudflare. App Store, iPhone, iPad, and Mac are trademarks of Apple Inc. Chrome and Google Analytics are trademarks of Google LLC.</p>
+  </div>
+</footer>
+<script src="../js/nav.js" defer></script>
+<script src="../js/track.js" defer></script>
+<script src="../js/reveal.js" defer></script>
+</body>
+</html>
