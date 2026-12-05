@@ -1,0 +1,2768 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../../images/statstand-icon.png">
+<link rel="canonical" href="https://notyetcb.com/statstand/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:">
+<title>Statstand</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f3ef;
+  --panel: #ffffff;
+  --panel-2: #f8f7f4;
+  --hairline: rgba(30, 28, 24, 0.10);
+  --hairline-strong: rgba(30, 28, 24, 0.18);
+  --text: #1c1b19;
+  --text-2: #5f5c56;
+  --text-3: #8b8780;
+  --accent: #2f6fd6;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(47, 111, 214, 0.10);
+  --good: #0a7d1f;
+  --good-soft: rgba(10, 172, 35, 0.12);
+  --watch: #a8660a;
+  --watch-soft: rgba(251, 179, 21, 0.16);
+  --grid: rgba(30, 28, 24, 0.07);
+  --axis: #8b8780;
+  --band: rgba(47, 111, 214, 0.12);
+  --shadow: 0 1px 2px rgba(30, 28, 24, 0.05), 0 8px 24px -16px rgba(30, 28, 24, 0.25);
+  --radius: 16px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #131312;
+    --panel: #1d1c1a;
+    --panel-2: #242320;
+    --hairline: rgba(255, 252, 245, 0.09);
+    --hairline-strong: rgba(255, 252, 245, 0.16);
+    --text: #f1efea;
+    --text-2: #b4b0a8;
+    --text-3: #87837c;
+    --accent: #5a95f0;
+    --accent-ink: #0d1626;
+    --accent-soft: rgba(90, 149, 240, 0.16);
+    --good: #3ccf55;
+    --good-soft: rgba(10, 172, 35, 0.18);
+    --watch: #f4b13a;
+    --watch-soft: rgba(251, 179, 21, 0.14);
+    --grid: rgba(255, 252, 245, 0.07);
+    --axis: #87837c;
+    --band: rgba(90, 149, 240, 0.18);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131312; --panel: #1d1c1a; --panel-2: #242320;
+  --hairline: rgba(255, 252, 245, 0.09); --hairline-strong: rgba(255, 252, 245, 0.16);
+  --text: #f1efea; --text-2: #b4b0a8; --text-3: #87837c;
+  --accent: #5a95f0; --accent-ink: #0d1626; --accent-soft: rgba(90, 149, 240, 0.16);
+  --good: #3ccf55; --good-soft: rgba(10, 172, 35, 0.18); --watch: #f4b13a; --watch-soft: rgba(251, 179, 21, 0.14);
+  --grid: rgba(255, 252, 245, 0.07); --axis: #87837c; --band: rgba(90, 149, 240, 0.18);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; min-height: 100vh;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- shell ---------- */
+.app { display: flex; min-height: 100vh; }
+.sidebar { display: none; }
+.main { flex: 1; min-width: 0; padding: calc(var(--safe-top) + 8px) 16px calc(var(--safe-bottom) + 88px); max-width: 1100px; margin: 0 auto; }
+.topbar { display: flex; align-items: center; gap: 12px; padding: 10px 0 14px; position: sticky; top: 0; z-index: 5; background: var(--bg); }
+.topbar h1 { font-size: 26px; line-height: 1.15; margin: 0; font-weight: 700; letter-spacing: -0.01em; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--hairline); background: var(--panel); display: inline-flex; align-items: center; justify-content: center; color: var(--text); flex: none; }
+.icon-btn svg { width: 20px; height: 20px; }
+.primary-btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 10px 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.primary-btn svg { width: 18px; height: 18px; }
+.ghost-btn { background: var(--panel); border: 1px solid var(--hairline-strong); border-radius: 12px; padding: 9px 14px; font-weight: 600; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
+.ghost-btn.small, .primary-btn.small { padding: 6px 11px; font-size: 14px; border-radius: 10px; }
+.danger-btn { background: transparent; border: 1px solid var(--hairline-strong); color: #c43c3c; border-radius: 12px; padding: 9px 14px; font-weight: 600; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: space-around; background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: saturate(1.4) blur(18px); -webkit-backdrop-filter: saturate(1.4) blur(18px); border-top: 1px solid var(--hairline); padding: 6px 4px calc(var(--safe-bottom) + 6px); }
+.tabbar button { flex: 1; background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--text-3); padding: 4px 0; }
+.tabbar button svg { width: 24px; height: 24px; }
+.tabbar button[aria-current="page"] { color: var(--accent); }
+.seg { display: inline-flex; background: var(--panel-2); border: 1px solid var(--hairline); border-radius: 11px; padding: 2px; gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { flex: none; white-space: nowrap; border: 0; background: none; padding: 5px 10px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.seg button[aria-pressed="true"] { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+
+@media (min-width: 900px) {
+  .sidebar { display: flex; flex-direction: column; gap: 4px; width: 230px; flex: none; padding: calc(var(--safe-top) + 22px) 14px 20px; border-right: 1px solid var(--hairline); position: sticky; top: 0; height: 100vh; }
+  .sidebar .brand { font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; }
+  .sidebar .brand .mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(160deg, #3a80e6, #1f57b5); display: inline-flex; align-items: center; justify-content: center; color: #fff; }
+  .sidebar .brand .mark svg { width: 18px; height: 18px; }
+  .sidebar button.nav { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 9px 10px; border-radius: 10px; font-weight: 600; color: var(--text-2); text-align: left; }
+  .sidebar button.nav svg { width: 20px; height: 20px; }
+  .sidebar button.nav[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+  .sidebar .side-import { margin-top: 14px; justify-content: center; }
+  .tabbar { display: none; }
+  .main { padding: calc(var(--safe-top) + 14px) 28px 40px; }
+}
+
+/* ---------- cards ---------- */
+.card { background: var(--panel); border: 1px solid var(--hairline); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px; }
+.card h2 { font-size: 17px; margin: 0 0 4px; font-weight: 700; letter-spacing: -0.005em; }
+.card .sub { color: var(--text-2); font-size: 14px; margin: 0 0 12px; }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.card-head > div { min-width: 0; }
+.muted { color: var(--text-2); }
+.faint { color: var(--text-3); }
+.small { font-size: 13px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--text-2); border: 1px solid var(--hairline); white-space: nowrap; }
+.pill.sample { background: var(--watch-soft); color: var(--watch); border-color: transparent; }
+.pill.auto { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.banner { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--watch-soft); margin-bottom: 14px; font-size: 14px; }
+.banner > div { flex: 1; min-width: 0; }
+
+/* ---------- KPI tiles ---------- */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+@media (min-width: 640px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tile { background: var(--panel); border: 1px solid var(--hairline); border-radius: 14px; padding: 12px 13px 10px; text-align: left; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset, var(--shadow); }
+.tile .t-label { font-size: 13px; color: var(--text-2); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .t-value { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tile .t-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.tile .t-change { font-size: 12.5px; font-weight: 600; color: var(--text-2); display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.tile .t-change.up { color: var(--good); }
+.tile .t-change.down { color: var(--watch); }
+.tile .t-change svg { width: 12px; height: 12px; }
+.tile .spark { width: 64px; height: 24px; flex: none; }
+@media (max-width: 520px) { .tile .t-change .faint { display: none; } .tile .spark { width: 46px; } .tile .t-value { font-size: 23px; } }
+
+/* ---------- charts ---------- */
+.chart { position: relative; width: 100%; touch-action: pan-y; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { font-size: 11px; fill: var(--text-3); font-variant-numeric: tabular-nums; }
+.chart .grid line { stroke: var(--grid); stroke-width: 1; }
+.chart .base { stroke: var(--hairline-strong); stroke-width: 1; }
+.tooltip { position: absolute; pointer-events: none; z-index: 6; background: var(--panel); border: 1px solid var(--hairline-strong); border-radius: 12px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.35); padding: 9px 11px; font-size: 13px; min-width: 150px; max-width: 240px; }
+.tooltip .tt-date { font-weight: 700; margin-bottom: 4px; }
+.tooltip .tt-row { display: flex; align-items: center; gap: 7px; justify-content: space-between; }
+.tooltip .tt-row span:first-child { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.tooltip .tt-row b { font-variant-numeric: tabular-nums; }
+.tooltip .tt-note { color: var(--text-3); font-size: 12px; margin-top: 4px; }
+.sw { width: 10px; height: 10px; border-radius: 3px; flex: none; display: inline-block; }
+.sw.line { height: 3px; border-radius: 2px; }
+.sw.dash { height: 0; border-top: 2px dashed var(--accent); width: 12px; border-radius: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13px; color: var(--text-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+table.data th { text-align: left; font-weight: 600; color: var(--text-2); padding: 6px 8px; border-bottom: 1px solid var(--hairline-strong); white-space: nowrap; }
+table.data td { padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
+table.data td.num, table.data th.num { text-align: right; }
+.table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
+
+/* ---------- insights ---------- */
+.insight { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--hairline); }
+.insight:first-of-type { border-top: 0; padding-top: 4px; }
+.insight .ico { width: 32px; height: 32px; border-radius: 10px; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); }
+.insight .ico svg { width: 18px; height: 18px; }
+.insight.good .ico { background: var(--good-soft); color: var(--good); }
+.insight.watch .ico { background: var(--watch-soft); color: var(--watch); }
+.insight h3 { font-size: 15px; margin: 0 0 2px; font-weight: 650; }
+.insight p { margin: 0; color: var(--text-2); font-size: 14px; }
+.insight .tone { font-size: 12px; font-weight: 600; color: var(--text-3); }
+
+/* ---------- sources ---------- */
+.source-row { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid var(--hairline); width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; }
+.source-row:first-child { border-top: 0; }
+.source-row .dot { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.source-row .s-main { flex: 1; min-width: 0; }
+.source-row .s-name { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.source-row .s-meta { font-size: 13px; color: var(--text-2); }
+.source-row .spark { width: 72px; height: 26px; flex: none; }
+.source-row .chev { color: var(--text-3); width: 16px; height: 16px; flex: none; }
+.timeline { position: relative; }
+.timeline .tl-row { display: grid; grid-template-columns: minmax(80px, 34%) 1fr; align-items: center; gap: 10px; padding: 5px 0; font-size: 13px; }
+.timeline .tl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.timeline .tl-track { position: relative; height: 14px; border-radius: 5px; background: var(--panel-2); }
+.timeline .tl-seg { position: absolute; top: 2px; bottom: 2px; border-radius: 4px; min-width: 3px; }
+.timeline .tl-seg.period { opacity: 0.45; }
+.timeline .tl-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); margin-left: calc(34% + 10px); }
+.periods .pr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-top: 1px solid var(--hairline); font-size: 14px; }
+.periods .pr:first-child { border-top: 0; }
+.periods .pr-bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--panel-2); position: relative; overflow: hidden; }
+.periods .pr-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--accent); }
+
+/* ---------- sheets ---------- */
+.sheet-back { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.32); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--bg); width: 100%; max-width: 640px; max-height: calc(100vh - var(--safe-top) - 24px); overflow-y: auto; border-radius: 20px 20px 0 0; padding: 8px 16px calc(var(--safe-bottom) + 20px); box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25); }
+@media (min-width: 700px) { .sheet-back { align-items: center; } .sheet { border-radius: 20px; padding-bottom: 20px; } }
+.sheet .grab { width: 38px; height: 5px; border-radius: 3px; background: var(--hairline-strong); margin: 4px auto 10px; }
+.sheet h2 { font-size: 21px; margin: 0 0 4px; }
+.sheet .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.drop { border: 2px dashed var(--hairline-strong); border-radius: 16px; padding: 22px 16px; text-align: center; background: var(--panel); margin-bottom: 14px; }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.drop p { margin: 6px 0 12px; color: var(--text-2); font-size: 14px; }
+.presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 560px) { .presets { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.preset { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left; border: 1px solid var(--hairline); background: var(--panel); border-radius: 13px; padding: 11px 12px; }
+.preset b { font-size: 14px; }
+.preset span { font-size: 12px; color: var(--text-2); }
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.field label, .field .lbl { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.field input, .field select, .field textarea { border: 1px solid var(--hairline-strong); background: var(--panel); border-radius: 11px; padding: 10px 12px; width: 100%; }
+.field .hint { font-size: 12.5px; color: var(--text-3); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row > .grow { flex: 1; min-width: 120px; }
+.steps { margin: 6px 0 12px; padding-left: 20px; color: var(--text-2); font-size: 14px; }
+.steps li { margin: 4px 0; }
+.review-series { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--hairline); font-size: 14px; }
+.review-series select { border: 1px solid var(--hairline-strong); background: var(--panel); border-radius: 9px; padding: 5px 8px; font-size: 13px; }
+.note { font-size: 13.5px; background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; margin: 10px 0; color: var(--text); }
+.actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+.list-item { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--hairline); }
+.list-item:first-child { border-top: 0; }
+.list-item > .grow { flex: 1; min-width: 0; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); display: inline-block; margin-right: 6px; }
+.status-dot.on { background: var(--good); }
+
+.toast { position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 84px); transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; z-index: 60; max-width: calc(100vw - 32px); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.4); }
+@media (min-width: 900px) { .toast { bottom: 28px; } }
+.empty { text-align: center; padding: 34px 12px 20px; }
+.empty .art { width: 74px; height: 74px; border-radius: 20px; margin: 0 auto 14px; background: linear-gradient(160deg, #3a80e6, #1f57b5); display: flex; align-items: center; justify-content: center; color: #fff; }
+.empty .art svg { width: 40px; height: 40px; }
+.empty h2 { font-size: 22px; margin: 0 0 6px; }
+.empty p { color: var(--text-2); max-width: 44ch; margin: 0 auto 16px; }
+.empty .row { justify-content: center; }
+.back-link { display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; color: var(--accent); font-weight: 600; padding: 4px 0; margin-bottom: 4px; }
+.back-link svg { width: 16px; height: 16px; }
+</style>
+<body>
+<div class="app">
+  <nav class="sidebar" aria-label="Sections">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Statstand</div>
+    <button class="nav" data-view="overview"></button>
+    <button class="nav" data-view="insights"></button>
+    <button class="nav" data-view="sources"></button>
+    <button class="nav" data-view="settings"></button>
+    <button class="primary-btn side-import" data-action="import"></button>
+  </nav>
+  <main class="main" id="main">
+    <div class="topbar">
+      <h1 id="title">Overview</h1>
+      <button class="icon-btn" id="top-import" data-action="import" aria-label="Import data"></button>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<nav class="tabbar" aria-label="Sections">
+  <button data-view="overview"></button>
+  <button data-view="insights"></button>
+  <button data-view="sources"></button>
+  <button data-view="settings"></button>
+</nav>
+<input type="file" id="file-input" accept=".csv,.tsv,.txt,.zip,.gz,.json,text/csv,text/plain,application/zip" multiple hidden>
+<div id="sheet-root"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+// Statstand core: everything that isn't drawing. Reading CSV, TSV, and
+// zip exports; working out what a file is (Chrome Web Store, Search
+// Console, Google Analytics, App Store Connect, a payments export, or
+// any dated table); merging new imports into what's already saved
+// without double counting overlapping dates; adding up similar metrics
+// across sources; and the trajectory math (Holt's trend smoothing,
+// forecasts with a band, milestones, insights).
+//
+// No DOM here, so the same file runs in the app's page and in Node for
+// the tests (web/test/core.test.js). Dates are always "YYYY-MM-DD"
+// strings in the user's own calendar; nothing here depends on a time zone.
+var SS = (function () {
+  "use strict";
+
+  // ---------------------------------------------------------------- kinds
+  // Similar metrics share a kind, and a kind is what adds up across
+  // sources: Chrome installs and App Store downloads both count as
+  // "downloads". agg "sum" adds up over days and across sources; "avg"
+  // (search position, conversion rates) never adds across sources; "level"
+  // is a running count like weekly users, shown as its latest value.
+  var KINDS = {
+    downloads: { label: "Downloads", agg: "sum", order: 1 },
+    revenue: { label: "Revenue", agg: "sum", money: true, order: 2 },
+    purchases: { label: "Purchases", agg: "sum", order: 3 },
+    visitors: { label: "Visitors", agg: "sum", order: 4 },
+    pageviews: { label: "Page views", agg: "sum", order: 5 },
+    clicks: { label: "Search clicks", agg: "sum", order: 6 },
+    impressions: { label: "Impressions", agg: "sum", order: 7 },
+    users: { label: "Active users", agg: "level", order: 8 },
+    position: { label: "Search position", agg: "avg", lowerIsBetter: true, order: 9 },
+    rate: { label: "Rate", agg: "avg", percent: true, order: 10 },
+    other: { label: "Other", agg: "sum", order: 11 }
+  };
+
+  // Guess a kind from a column or chart name.
+  function guessKind(name) {
+    var n = String(name || "").toLowerCase();
+    if (/uninstall|churn|refund|cancel/.test(n)) return "other";
+    if (/position|rank/.test(n)) return "position";
+    if (/ctr|rate|conversion|%|percent|bounce/.test(n)) return "rate";
+    if (/weekly users|monthly users|active users|daily users|\bdau\b|\bmau\b|\bwau\b/.test(n)) return "users";
+    if (/download|install|units|first.time/.test(n)) return "downloads";
+    if (/proceeds|revenue|earning|income|amount|net|gross|sales \(|total sales|payout|price|\$|\u20ac|\u00a3/.test(n)) return "revenue";
+    if (/purchase|orders?\b|sales$|^sales|transactions?/.test(n)) return "purchases";
+    if (/page ?views|views|screen/.test(n)) return "pageviews";
+    if (/visitor|unique|sessions?|new users|users/.test(n)) return "visitors";
+    if (/click/.test(n)) return "clicks";
+    if (/impression/.test(n)) return "impressions";
+    return "other";
+  }
+
+  // ---------------------------------------------------------------- dates
+  var MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(y, m, d) { return y + "-" + pad(m) + "-" + pad(d); }
+  function validYMD(y, m, d) {
+    if (!(y >= 1990 && y <= 2100 && m >= 1 && m <= 12 && d >= 1)) return false;
+    return d <= daysInMonth(y, m);
+  }
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function fullYear(y) { y = +y; return y < 100 ? 2000 + y : y; }
+
+  // Day arithmetic on "YYYY-MM-DD" strings, through UTC so daylight
+  // saving never shifts a day.
+  function toUTC(s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); }
+  function fromUTC(t) { var d = new Date(t); return ymd(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); }
+  function addDays(s, n) { return fromUTC(toUTC(s) + n * 86400000); }
+  function diffDays(a, b) { return Math.round((toUTC(b) - toUTC(a)) / 86400000); }
+  function weekday(s) { return new Date(toUTC(s)).getUTCDay(); } // 0 Sunday
+  function weekStart(s) { var w = weekday(s); return addDays(s, -((w + 6) % 7)); } // Monday
+  function monthStart(s) { return s.slice(0, 8) + "01"; }
+  function monthEnd(s) { return ymd(+s.slice(0, 4), +s.slice(5, 7), daysInMonth(+s.slice(0, 4), +s.slice(5, 7))); }
+  function todayLocal(now) {
+    var d = now || new Date();
+    return ymd(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  }
+
+  // Reads one date or date range. Returns { start, end, grain } or null.
+  // grain is "day", "week" (an explicit range), or "month". Numeric
+  // dates are read month-first (US, which is what Chrome and Apple
+  // export) unless the first number can't be a month.
+  function parseDateRange(raw) {
+    var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "");
+    if (!s || s.length > 40) return null;
+    var m, y, mo, d, e;
+    // 2026-10-05, 2026-10-05T12:00:00Z, 2026/10/05
+    if ((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[T ][\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?$/))) {
+      y = +m[1]; mo = +m[2]; d = +m[3];
+      return validYMD(y, mo, d) ? day(ymd(y, mo, d)) : null;
+    }
+    // 20261005 (Google Analytics)
+    if ((m = s.match(/^(20\d{2})(\d{2})(\d{2})$/))) {
+      y = +m[1]; mo = +m[2]; d = +m[3];
+      return validYMD(y, mo, d) ? day(ymd(y, mo, d)) : null;
+    }
+    // 10/5/26, 10/05/2026, 5.10.2026, with an optional time after
+    if ((m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})(?:[ T,]+[\d:]+(?:\s?[AaPp][Mm])?)?$/))) {
+      var a = +m[1], b = +m[2];
+      y = fullYear(m[3]);
+      var dotted = s.indexOf(".") > 0 && s.indexOf(".") < 3;
+      if (a > 12 || (dotted && b <= 12)) { mo = b; d = a; } else { mo = a; d = b; }
+      return validYMD(y, mo, d) ? day(ymd(y, mo, d)) : null;
+    }
+    // Oct 19 - 25, 2026  /  Sep 27 - Oct 3, 2026  /  Sep 13 - Sep 19 (no year)
+    if ((m = s.match(/^([A-Za-z]{3,9})\.? (\d{1,2})\s*[-\u2013]\s*(?:([A-Za-z]{3,9})\.? )?(\d{1,2}),? ?(\d{4})?$/))) {
+      var m1 = MONTHS[m[1].slice(0, 3).toLowerCase()], m2 = m[3] ? MONTHS[m[3].slice(0, 3).toLowerCase()] : m1;
+      if (!m1 || !m2 || !m[5]) return null;
+      y = +m[5];
+      var y1 = m2 < m1 ? y - 1 : y;
+      if (!validYMD(y1, m1, +m[2]) || !validYMD(y, m2, +m[4])) return null;
+      return { start: ymd(y1, m1, +m[2]), end: ymd(y, m2, +m[4]), grain: "week" };
+    }
+    // Oct 5, 2026 / October 5 2026 / Mon, Oct 5, 2026
+    if ((m = s.match(/^(?:[A-Za-z]{3,9},? )?([A-Za-z]{3,9})\.? (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})$/))) {
+      mo = MONTHS[m[1].slice(0, 3).toLowerCase()]; d = +m[2]; y = +m[3];
+      return mo && validYMD(y, mo, d) ? day(ymd(y, mo, d)) : null;
+    }
+    // 5 Oct 2026 / 5 October, 2026
+    if ((m = s.match(/^(\d{1,2}) ([A-Za-z]{3,9})\.?,? (\d{4})$/))) {
+      mo = MONTHS[m[2].slice(0, 3).toLowerCase()]; d = +m[1]; y = +m[3];
+      return mo && validYMD(y, mo, d) ? day(ymd(y, mo, d)) : null;
+    }
+    // Oct 2026 / October 2026 / 2026-10 (a whole month)
+    if ((m = s.match(/^([A-Za-z]{3,9})\.? (\d{4})$/))) {
+      mo = MONTHS[m[1].slice(0, 3).toLowerCase()]; y = +m[2];
+      if (!mo || !validYMD(y, mo, 1)) return null;
+      e = ymd(y, mo, daysInMonth(y, mo));
+      return { start: ymd(y, mo, 1), end: e, grain: "month" };
+    }
+    if ((m = s.match(/^(\d{4})-(\d{2})$/))) {
+      y = +m[1]; mo = +m[2];
+      if (!validYMD(y, mo, 1)) return null;
+      return { start: ymd(y, mo, 1), end: ymd(y, mo, daysInMonth(y, mo)), grain: "month" };
+    }
+    // Apr 1, 2003 - Oct 31, 2026 (App Store Connect's "Date Range")
+    if ((m = s.match(/^(.+?)\s+[-\u2013]\s+(.+)$/))) {
+      var p = parseDateRange(m[1]), q = parseDateRange(m[2]);
+      if (p && q && p.start <= q.end) return { start: p.start, end: q.end, grain: "range" };
+    }
+    return null;
+    function day(x) { return { start: x, end: x, grain: "day" }; }
+  }
+  function parseDate(raw) { var r = parseDateRange(raw); return r && r.grain === "day" ? r.start : null; }
+
+  // -------------------------------------------------------------- numbers
+  // "1,234.50", "$4.99", "45,90 \u20ac", "12%", "(3.00)". Returns null when the
+  // cell isn't a number at all.
+  function parseNum(raw) {
+    if (typeof raw === "number") return isFinite(raw) ? raw : null;
+    var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "");
+    if (!s || s === "-" || s === "\u2014" || /^n\/?a$/i.test(s)) return null;
+    var neg = /^\(.*\)$/.test(s) || /^-/.test(s);
+    s = s.replace(/[()\s\u00a0]/g, "").replace(/^[-+]/, "").replace(/^[A-Z]{3}(?=\d)/, "").replace(/(?<=\d)[A-Z]{3}$/, "").replace(/[$\u20ac\u00a3\u00a5%]/g, "");
+    if (!/^[\d.,]+$/.test(s) || !/\d/.test(s)) return null;
+    if (/^\d{1,3}(\.\d{3})+,\d+$/.test(s) || /^\d+,\d{1,2}$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+    else s = s.replace(/,/g, "");
+    var v = parseFloat(s);
+    if (!isFinite(v)) return null;
+    return neg ? -v : v;
+  }
+
+  // ------------------------------------------------------------------ CSV
+  function stripBOM(t) { return t.charCodeAt(0) === 0xfeff ? t.slice(1) : t; }
+  function sniffDelimiter(text) {
+    var lines = text.split(/\r?\n/).filter(function (l) { return l && l[0] !== "#"; }).slice(0, 12);
+    var best = ",", bestScore = 0;
+    [",", "\t", ";"].forEach(function (d) {
+      var counts = lines.map(function (l) { return l.split(d).length - 1; });
+      var score = counts.reduce(function (a, b) { return a + b; }, 0);
+      if (score > bestScore) { best = d; bestScore = score; }
+    });
+    return best;
+  }
+  // RFC 4180 with quotes, doubled quotes, and newlines inside quotes.
+  function parseCSV(text, delim) {
+    text = stripBOM(String(text || ""));
+    delim = delim || sniffDelimiter(text);
+    var rows = [], row = [], cell = "", i = 0, q = false, n = text.length;
+    while (i < n) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i += 2; continue; } q = false; i++; continue; }
+        cell += c; i++; continue;
+      }
+      if (c === '"' && cell === "") { q = true; i++; continue; }
+      if (c === delim) { row.push(cell); cell = ""; i++; continue; }
+      if (c === "\r") { i++; continue; }
+      if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; i++; continue; }
+      cell += c; i++;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  // Splits an export into its tables. A table is a header row and the
+  // rows under it, separated from the next by a blank row. Comment
+  // lines (# ...) and short "Key","Value" rows before a header are kept
+  // as the table's notes, which is where Google Analytics puts its date
+  // range and App Store Connect puts "Date Range".
+  function splitBlocks(text) {
+    var lines = stripBOM(String(text || "")).split(/\r?\n/);
+    var delim = sniffDelimiter(text);
+    var blocks = [], cur = null, notes = [];
+    function flush() { if (cur && cur.rows.length + 1 > 0) blocks.push(cur); cur = null; }
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (/^\s*#/.test(line)) {
+        if (cur && cur.rows.length) flush();
+        notes.push(line.replace(/^\s*#\s?/, "").trim());
+        continue;
+      }
+      var cells = parseCSV(line, delim)[0] || [];
+      var filled = cells.filter(function (c) { return String(c).trim() !== ""; });
+      if (!filled.length) { if (cur) flush(); continue; }
+      if (!cur) {
+        // A single cell, or a "Key","Value" pair whose value isn't a
+        // column name, is a title or a note, not a header.
+        if (filled.length === 1 && !(lines[i + 1] && /\d/.test(lines[i + 1]) && cells.length > 1)) { notes.push(filled[0]); continue; }
+        if (filled.length === 2 && isMetaPair(filled[0], filled[1])) { notes.push(filled[0] + ": " + filled[1]); continue; }
+        cur = { notes: notes, header: trimCells(cells), rows: [] };
+        notes = [];
+        continue;
+      }
+      cur.rows.push(trimCells(cells));
+    }
+    flush();
+    blocks.forEach(function (b) { b.meta = readNotes(b.notes); });
+    return blocks;
+  }
+  // "Date Range","Apr 1, 2003 - Oct 31, 2026" is a note; "Date","Clicks" is a header.
+  function isMetaPair(k, v) {
+    k = String(k).trim().toLowerCase();
+    if (/^(date range|date interval|start date|end date|account|property|report|frequency)$/.test(k)) return true;
+    if (k === "date" || k === "period") return !!parseDateRange(v) || /^last \d+ (days|months|weeks)$/i.test(v);
+    return false;
+  }
+  function trimCells(cells) {
+    var out = cells.map(function (c) { return String(c).trim(); });
+    while (out.length && out[out.length - 1] === "") out.pop();
+    return out;
+  }
+  function readNotes(notes) {
+    var meta = { title: "", start: null, end: null, interval: null };
+    notes.forEach(function (n) {
+      var m;
+      if ((m = n.match(/^start date:\s*(.+)$/i))) meta.start = parseDate(m[1]);
+      else if ((m = n.match(/^end date:\s*(.+)$/i))) meta.end = parseDate(m[1]);
+      else if ((m = n.match(/^date range:\s*(.+)$/i))) { var r = parseDateRange(m[1]); if (r) { meta.start = r.start; meta.end = r.end; } }
+      else if ((m = n.match(/^date interval:\s*(.+)$/i))) meta.interval = m[1].toLowerCase();
+      else if ((m = n.match(/^property:\s*(.+)$/i))) meta.property = m[1];
+      else if (!/^[-\s]*$/.test(n) && !/:/.test(n.slice(0, 20)) && n.length < 90) meta.title = n;
+      else if (!meta.title && /^[A-Z][^:]{2,80}\?$/.test(n)) meta.title = n;
+    });
+    return meta;
+  }
+
+  // ------------------------------------------------------------------ zip
+  // Reads a zip into { name: text } with the browser's own inflater
+  // (DecompressionStream, iOS 16.4 and later). Search Console's export
+  // is a zip of CSVs.
+  function readZip(bytes) {
+    var u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    var eocd = -1;
+    for (var i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) return Promise.reject(new Error("This zip file looks damaged."));
+    var count = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true);
+    var entries = [];
+    for (var k = 0; k < count; k++) {
+      if (dv.getUint32(off, true) !== 0x02014b50) break;
+      var method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true);
+      var nlen = dv.getUint16(off + 28, true), xlen = dv.getUint16(off + 30, true), clen = dv.getUint16(off + 32, true);
+      var local = dv.getUint32(off + 42, true);
+      var name = utf8(u8.subarray(off + 46, off + 46 + nlen));
+      off += 46 + nlen + xlen + clen;
+      if (/\/$/.test(name) || /__MACOSX|\/\._/.test(name)) continue;
+      var lnlen = dv.getUint16(local + 26, true), lxlen = dv.getUint16(local + 28, true);
+      var start = local + 30 + lnlen + lxlen;
+      entries.push({ name: name, method: method, data: u8.subarray(start, start + csize) });
+    }
+    return Promise.all(entries.map(function (e) {
+      if (e.method === 0) return Promise.resolve([e.name, utf8(e.data)]);
+      if (e.method !== 8) return Promise.resolve([e.name, null]);
+      return inflateRaw(e.data).then(function (out) { return [e.name, utf8(out)]; });
+    })).then(function (pairs) {
+      var files = {};
+      pairs.forEach(function (p) { if (p[1] != null) files[p[0].split("/").pop()] = p[1]; });
+      return files;
+    });
+  }
+  function inflate(data, format) {
+    if (typeof DecompressionStream === "undefined") return Promise.reject(new Error("This device can't open compressed files. Unzip it first, then import the CSV."));
+    var ds = new DecompressionStream(format);
+    var stream = new Blob([data]).stream().pipeThrough(ds);
+    return new Response(stream).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  function inflateRaw(data) { return inflate(data, "deflate-raw"); }
+  function gunzip(data) { return inflate(data, "gzip"); }
+  function utf8(u8) {
+    if (typeof TextDecoder !== "undefined") return new TextDecoder("utf-8").decode(u8);
+    return Buffer.from(u8).toString("utf8");
+  }
+  function isZip(u8) { return u8.length > 4 && u8[0] === 0x50 && u8[1] === 0x4b && u8[2] === 0x03 && u8[3] === 0x04; }
+  function isGzip(u8) { return u8.length > 2 && u8[0] === 0x1f && u8[1] === 0x8b; }
+
+  // ------------------------------------------------------------ detection
+  // A detection is { format, label, source: { kind, name, key }, series:
+  // [{ metric, kind, agg, points: {date: value}, periods: [{start, end,
+  // value}], breakdown: {name: {date: value}} }], tables: [...], start,
+  // end, notes: [] }. format "unknown" carries the table for the mapper.
+  var CHROME_TITLES = /^(installs|uninstalls|weekly users|page views|impressions|item views|enabled users|users|installs by .+|uninstalls by .+|weekly users by .+|page views by .+|impressions across the chrome web store.*)$/i;
+
+  function detectText(fileName, text) {
+    var name = String(fileName || "");
+    var t = stripBOM(String(text || ""));
+    if (/^\s*\{/.test(t) && /"statstand"/.test(t.slice(0, 200))) return { format: "backup", label: "Statstand backup", backup: t };
+    var blocks = splitBlocks(t);
+    if (!blocks.length) return { format: "empty", label: "This file has no rows to read." };
+    var first = blocks[0];
+    var h0 = (first.header[0] || "").toLowerCase();
+
+    // App Store Connect: Sales and Trends report (TSV, one row per product per day)
+    if (first.header.indexOf("Product Type Identifier") >= 0 && first.header.indexOf("Units") >= 0) return detectASCReport(first, name);
+    // App Store Connect: Sales and Trends chart export ("Measure", "Oct 2026", ...)
+    if (h0 === "measure" && first.header.length >= 2 && parseDateRange(first.header[1])) return detectASCChart(first, name);
+    // App Store Connect: Sales and Trends table export ("Date Range", then Name/Device ... Units)
+    if (first.meta.start && first.header.indexOf("Units") >= 0) return detectASCTable(first, name);
+    // Search Console: Chart.csv / Dates.csv
+    if (h0 === "date" && hasCols(first.header, ["clicks", "impressions"])) return detectGSC(first, name, {});
+    // Google Analytics: comment blocks with "Start date"
+    if (blocks.some(function (b) { return b.meta.start && /^(nth day|date|day)$/i.test(b.header[0] || ""); })) return detectGA4(blocks, name);
+    // Chrome Web Store developer dashboard: "Installs" then Date,<series...>
+    if (h0 === "date" && CHROME_TITLES.test(first.meta.title || "")) return detectChrome(first, name);
+    // Anything with a date column
+    return detectGeneric(blocks, name);
+  }
+
+  function hasCols(header, cols) {
+    var low = header.map(function (h) { return h.toLowerCase(); });
+    return cols.every(function (c) { return low.indexOf(c) >= 0; });
+  }
+  function rangeOf(series) {
+    var s = null, e = null;
+    series.forEach(function (x) {
+      Object.keys(x.points || {}).forEach(function (d) { if (!s || d < s) s = d; if (!e || d > e) e = d; });
+      (x.periods || []).forEach(function (p) { if (!s || p.start < s) s = p.start; if (!e || p.end > e) e = p.end; });
+    });
+    return { start: s, end: e };
+  }
+  function finish(det) {
+    var r = rangeOf(det.series);
+    det.start = det.start || r.start; det.end = det.end || r.end;
+    det.rows = det.series.reduce(function (a, s) { return a + Object.keys(s.points || {}).length + (s.periods || []).length; }, 0);
+    return det;
+  }
+  // Pulls a site name out of an export's file name:
+  // "avclockapp.com-Performance-on-Search-2026-10-27.zip" -> avclockapp.com
+  function domainFromName(name) {
+    var base = String(name).split("/").pop().replace(/\.(csv|zip|txt|tsv|gz|json)$/i, "");
+    var m = base.match(/^([a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*?\.[a-z]{2,24})(?:[-_ ].*)?$/i);
+    return m ? m[1].toLowerCase() : null;
+  }
+  function chromeIdFromName(name) {
+    var m = String(name).match(/([a-p]{32})/);
+    return m ? m[1] : null;
+  }
+
+  function detectChrome(block, name) {
+    var title = block.meta.title, by = title.match(/ by (.+)$/i);
+    var metric = title.replace(/ by .+$/i, "").replace(/ across the chrome web store/i, "");
+    metric = metric.charAt(0).toUpperCase() + metric.slice(1).toLowerCase();
+    var kind = /weekly users|^users|enabled users/i.test(metric) ? "users" : guessKind(metric);
+    if (/^impressions/i.test(metric)) kind = "impressions";
+    var cols = block.header.slice(1), series = { metric: metric, kind: kind, agg: KINDS[kind].agg, points: {}, breakdown: {} };
+    block.rows.forEach(function (r) {
+      var d = parseDate(r[0]);
+      if (!d) return;
+      var total = 0, any = false;
+      cols.forEach(function (c, i) {
+        var v = parseNum(r[i + 1]);
+        if (v === null) return;
+        any = true; total += v;
+        if (by) { (series.breakdown[c] = series.breakdown[c] || {})[d] = v; }
+      });
+      if (any) series.points[d] = total;
+    });
+    var id = chromeIdFromName(name);
+    return finish({
+      format: "chrome", label: "Chrome Web Store: " + title,
+      source: { kind: "chrome", name: id ? "Chrome extension" : "Chrome Web Store", key: id ? "chrome:" + id : "chrome", hint: id },
+      series: [series], breakdownName: by ? by[1] : null, notes: []
+    });
+  }
+
+  function detectGSC(block, name, extra) {
+    var idx = {};
+    block.header.forEach(function (h, i) { idx[h.toLowerCase()] = i; });
+    var clicks = { metric: "Clicks", kind: "clicks", agg: "sum", points: {} };
+    var imps = { metric: "Impressions", kind: "impressions", agg: "sum", points: {} };
+    var pos = { metric: "Average position", kind: "position", agg: "avg", points: {} };
+    block.rows.forEach(function (r) {
+      var d = parseDate(r[idx.date]);
+      if (!d) return;
+      var c = parseNum(r[idx.clicks]), im = parseNum(r[idx.impressions]), p = idx.position != null ? parseNum(r[idx.position]) : null;
+      if (c !== null) clicks.points[d] = c;
+      if (im !== null) imps.points[d] = im;
+      if (p !== null && im) pos.points[d] = p;
+    });
+    var site = extra.site || domainFromName(name);
+    var series = [clicks, imps];
+    if (Object.keys(pos.points).length) series.push(pos);
+    return finish({
+      format: "searchconsole", label: "Search Console performance",
+      source: { kind: "searchconsole", name: site || "Search Console", key: site ? "site:" + site : "searchconsole" },
+      series: series, tables: extra.tables || [], notes: []
+    });
+  }
+
+  // Search Console's zip: Chart.csv (or Dates.csv) holds the daily rows;
+  // Queries.csv, Pages.csv, Countries.csv, and Devices.csv are kept as
+  // snapshots for the source page.
+  function detectFiles(fileName, files) {
+    var names = Object.keys(files);
+    var chart = names.filter(function (n) { return /^(chart|dates)\.csv$/i.test(n); })[0];
+    if (chart) {
+      var tables = [];
+      names.forEach(function (n) {
+        if (/^(queries|pages|countries|devices)\.csv$/i.test(n)) {
+          var b = splitBlocks(files[n])[0];
+          if (b) tables.push({ title: n.replace(/\.csv$/i, ""), header: b.header, rows: b.rows.slice(0, 50) });
+        }
+      });
+      var block = splitBlocks(files[chart])[0];
+      if (block && hasCols(block.header, ["clicks", "impressions"])) {
+        var det = detectGSC(block, fileName, { tables: tables });
+        det.tables.forEach(function (t) { t.start = det.start; t.end = det.end; });
+        return det;
+      }
+    }
+    // Any other zip: the first CSV that reads as data.
+    for (var i = 0; i < names.length; i++) {
+      if (!/\.(csv|tsv|txt)$/i.test(names[i])) continue;
+      var d2 = detectText(names[i], files[names[i]]);
+      if (d2.format !== "unknown" && d2.format !== "empty") return d2;
+    }
+    return { format: "empty", label: "Nothing in this zip could be read as data." };
+  }
+
+  function detectGA4(blocks, name) {
+    var series = [], tables = [], prop = null;
+    blocks.forEach(function (b) {
+      if (b.meta.property) prop = b.meta.property;
+      var h = b.header, first = (h[0] || "").toLowerCase();
+      if ((first === "nth day" || first === "date" || first === "day") && h.length === 2 && b.meta.start) {
+        var metric = h[1], kind = guessKind(metric);
+        if (/active users/i.test(metric)) kind = "visitors";
+        if (/engagement time|per active user|average/i.test(metric)) kind = "rate";
+        var s = { metric: metric, kind: kind, agg: KINDS[kind].agg, points: {} };
+        b.rows.forEach(function (r) {
+          var d = first === "nth day" ? (/^\d+$/.test(r[0]) ? addDays(b.meta.start, +r[0]) : null) : parseDate(r[0]);
+          var v = parseNum(r[1]);
+          if (d && v !== null && (!b.meta.end || d <= b.meta.end)) s.points[d] = v;
+        });
+        // GA repeats metrics across cards; keep the first of each.
+        if (Object.keys(s.points).length && !series.some(function (x) { return x.metric === metric; })) series.push(s);
+      } else if (h.length >= 2 && !/^(nth day|date)$/i.test(first) && b.rows.length) {
+        tables.push({ title: h[0], header: h, rows: b.rows.slice(0, 50), start: b.meta.start, end: b.meta.end });
+      }
+    });
+    var id = prop && /^[a-p]{32}$/.test(prop) ? prop : chromeIdFromName(name);
+    return finish({
+      format: "ga4", label: "Google Analytics report",
+      source: id ? { kind: "chrome", name: "Chrome extension", key: "chrome:" + id, hint: id } : { kind: "ga4", name: prop ? "Analytics " + prop : "Google Analytics", key: prop ? "ga4:" + prop : "ga4" },
+      series: series, tables: tables, notes: []
+    });
+  }
+
+  function detectASCChart(block, name) {
+    var cols = block.header.slice(1).map(function (c) { return { label: c, r: parseDateRange(c) }; });
+    var series = [];
+    block.rows.forEach(function (r) {
+      var metric = r[0];
+      if (!metric) return;
+      var kind = /proceed|sales/i.test(metric) ? "revenue" : guessKind(metric);
+      if (/^units$/i.test(metric)) kind = "downloads";
+      var s = { metric: metric === "Units" ? "Units" : metric, kind: kind, agg: KINDS[kind].agg, points: {}, periods: [] };
+      cols.forEach(function (c, i) {
+        if (!c.r) return; // "Total"
+        var v = parseNum(r[i + 1]);
+        if (v === null) return;
+        if (c.r.grain === "day") s.points[c.r.start] = v;
+        else s.periods.push({ start: c.r.start, end: c.r.end, value: v });
+      });
+      // Apple fills months back to 2003 with zeros; start at the first sale.
+      var firstNZ = s.periods.findIndex(function (p) { return p.value !== 0; });
+      if (firstNZ > 0) s.periods = s.periods.slice(firstNZ);
+      var days = Object.keys(s.points).sort(), fi = days.findIndex(function (d) { return s.points[d] !== 0; });
+      if (fi > 0) days.slice(0, fi).forEach(function (d) { delete s.points[d]; });
+      series.push(s);
+    });
+    return finish({
+      format: "asc-chart", label: "App Store Connect: Sales and Trends chart",
+      source: { kind: "appstore", name: "App Store", key: "asc:all" }, series: series,
+      notes: ["This export adds up every app. Connect App Store Connect in Settings to see each app on its own, updated every day."]
+    });
+  }
+
+  // "Date Range", then one row per app (or device) with its Units for
+  // that range. Each row becomes a period total, so importing the table
+  // every week builds a week-by-week history.
+  function detectASCTable(block, name) {
+    var h = block.header, iu = h.indexOf("Units"), iname = 0;
+    var start = block.meta.start, end = block.meta.end;
+    var isApps = h.indexOf("Apple ID") >= 0 || h[0] === "Name";
+    if (!isApps) {
+      // Device, Country, Platform... a snapshot breakdown only.
+      return finish({
+        format: "asc-table", label: "App Store Connect: units by " + h[0].toLowerCase(),
+        source: { kind: "appstore", name: "App Store", key: "asc:all" }, series: [],
+        tables: [{ title: "Units by " + h[0].toLowerCase(), header: [h[0], "Units"], rows: block.rows.filter(function (r) { return r[0] !== "Total"; }).map(function (r) { return [r[0], r[iu]]; }), start: start, end: end }],
+        start: start, end: end, notes: []
+      });
+    }
+    var it = h.indexOf("Type"), iid = h.indexOf("Apple ID"), series = [];
+    // "Apr 1, 2003 - ..." is Apple's "all time". A total that long can't
+    // be placed on a timeline honestly, so it's kept as a snapshot.
+    if (!start || start < "2008-07-01" || diffDays(start, end) > 400) {
+      return finish({
+        format: "asc-table", label: "App Store Connect: units by app, all time",
+        source: { kind: "appstore", name: "App Store", key: "asc:all" }, series: [],
+        tables: [{ title: "Units by app" + (start < "2008-07-01" ? ", all time" : ""), header: ["Name", "Units"], rows: block.rows.filter(function (r) { return r[iname] && r[iname] !== "Total"; }).map(function (r) { return [r[iname], r[iu]]; }), start: start, end: end }],
+        start: start, end: end, notes: ["An all-time total can't go on a timeline. Export a week or a month at a time to build a history, or connect App Store Connect in Settings for daily numbers."]
+      });
+    }
+    var appKeys = {};
+    block.rows.forEach(function (r) { if (!(it >= 0 && /in.app/i.test(r[it])) && r[iname]) appKeys[r[iname]] = iid >= 0 && r[iid] ? "asc:" + r[iid] : "app:" + r[iname].toLowerCase(); });
+    block.rows.forEach(function (r) {
+      var v = parseNum(r[iu]);
+      if (v === null || !r[iname] || r[iname] === "Total") return;
+      var iap = it >= 0 && /in.app/i.test(r[it]);
+      var app = iap ? (r[iname].match(/\(([^)]+)\)\s*$/) || [0, r[iname]])[1] : r[iname];
+      series.push({
+        metric: iap ? r[iname].replace(/\s*\([^)]*\)\s*$/, "") : "Downloads",
+        kind: iap ? "purchases" : "downloads", agg: "sum", points: {},
+        periods: [{ start: start, end: end, value: v }],
+        source: { kind: "appstore", name: app, key: appKeys[app] || (iap ? "app:" + app.toLowerCase() : (iid >= 0 && r[iid] ? "asc:" + r[iid] : "app:" + app.toLowerCase())), appName: app }
+      });
+    });
+    return finish({
+      format: "asc-table", label: "App Store Connect: units by app",
+      source: { kind: "appstore", name: "App Store", key: "asc:all" }, multiSource: true,
+      series: series, start: start, end: end, notes: []
+    });
+  }
+
+  // The Sales and Trends report itself: what the API returns and what
+  // "Download report" saves. One row per product, country, and day.
+  var DOWNLOAD_TYPES = { "1": 1, "1F": 1, "1T": 1, "F1": 1 };
+  var IAP_TYPES = { "IA1": 1, "IA9": 1, "IAY": 1, "IAC": 1, "FI1": 1 };
+  function detectASCReport(block, name) {
+    var h = block.header, ix = {};
+    h.forEach(function (k, i) { ix[k] = i; });
+    var appNames = {}, rows = block.rows.filter(function (r) { return r.length > 5; });
+    rows.forEach(function (r) {
+      if (!IAP_TYPES[r[ix["Product Type Identifier"]]]) {
+        appNames[r[ix["SKU"]]] = r[ix["Title"]];
+        appNames[r[ix["Apple Identifier"]]] = r[ix["Title"]];
+      }
+    });
+    var bySource = {};
+    function get(appId, title, metric, kind) {
+      var key = "asc:" + appId;
+      var src = bySource[key] = bySource[key] || { source: { kind: "appstore", name: title, key: key }, m: {} };
+      return (src.m[metric] = src.m[metric] || { metric: metric, kind: kind, agg: "sum", points: {}, source: src.source });
+    }
+    var currency = null;
+    rows.forEach(function (r) {
+      var type = r[ix["Product Type Identifier"]], units = parseNum(r[ix["Units"]]) || 0;
+      var d = parseDate(r[ix["Begin Date"]]);
+      if (!d) return;
+      var iap = !!IAP_TYPES[type] || /^IA/.test(type);
+      var parent = r[ix["Parent Identifier"]];
+      var appTitle = iap ? (appNames[parent] || parent || r[ix["Title"]]) : r[ix["Title"]];
+      var appId = iap ? (Object.keys(appNames).filter(function (k) { return appNames[k] === appTitle && /^\d+$/.test(k); })[0] || appTitle) : r[ix["Apple Identifier"]];
+      if (DOWNLOAD_TYPES[type]) add(get(appId, appTitle, "Downloads", "downloads"), d, units);
+      else if (/^7/.test(type)) add(get(appId, appTitle, "Updates", "other"), d, units);
+      if (iap) add(get(appId, appTitle, "Purchases", "purchases"), d, units);
+      var each = parseNum(r[ix["Developer Proceeds"]]) || 0;
+      if (each && units) {
+        currency = currency || r[ix["Currency of Proceeds"]];
+        if (!currency || r[ix["Currency of Proceeds"]] === currency) add(get(appId, appTitle, "Proceeds", "revenue"), d, each * units);
+      }
+    });
+    function add(s, d, v) { s.points[d] = Math.round(((s.points[d] || 0) + v) * 100) / 100; }
+    var series = [];
+    Object.keys(bySource).forEach(function (k) { Object.keys(bySource[k].m).forEach(function (m) { series.push(bySource[k].m[m]); }); });
+    return finish({
+      format: "asc-report", label: "App Store Connect sales report",
+      source: { kind: "appstore", name: "App Store", key: "asc:all" }, multiSource: true,
+      series: series, currency: currency, notes: []
+    });
+  }
+
+  // Any table with a date column. Two shapes:
+  //  - one row per day (dates mostly unique): every number column is a series.
+  //  - one row per sale (Payhip, Gumroad, Stripe, Etsy): counted per day,
+  //    and the money column added up per day.
+  function detectGeneric(blocks, name) {
+    var best = null;
+    blocks.forEach(function (b) {
+      if (!b.rows.length) return;
+      var di = -1, score = 0;
+      b.header.forEach(function (h, i) {
+        var ok = 0, tot = 0;
+        b.rows.slice(0, 40).forEach(function (r) { if (r[i] != null && r[i] !== "") { tot++; if (parseDate(r[i]) || parseDateTime(r[i])) ok++; } });
+        var bonus = /date|day|time|created|period/i.test(h) ? 0.2 : 0;
+        if (tot && ok / tot + bonus > score && ok / tot >= 0.7) { score = ok / tot + bonus; di = i; }
+      });
+      if (di >= 0 && (!best || b.rows.length > best.block.rows.length)) best = { block: b, di: di };
+    });
+    if (!best) {
+      var b0 = blocks[0];
+      return { format: "unknown", label: "No dates found", table: { header: b0.header, rows: b0.rows.slice(0, 200) }, notes: ["Statstand needs a column of dates to chart a file."] };
+    }
+    var b = best.block, di = best.di;
+    var dates = b.rows.map(function (r) { return parseDate(r[di]) || parseDateTime(r[di]); }).filter(Boolean);
+    var unique = {}; dates.forEach(function (d) { unique[d] = 1; });
+    var perSale = dates.length > 3 && Object.keys(unique).length < dates.length * 0.9;
+    var numCols = [];
+    b.header.forEach(function (h, i) {
+      if (i === di) return;
+      var ok = 0, tot = 0;
+      b.rows.slice(0, 60).forEach(function (r) { if (r[i] != null && r[i] !== "") { tot++; if (parseNum(r[i]) !== null) ok++; } });
+      if (tot && ok / tot >= 0.8 && !/(^|\b)(id|zip|postal|phone|year|quantity id|order( number| no)?|invoice)\b/i.test(h)) numCols.push(i);
+    });
+    var series = [];
+    if (perSale) {
+      var count = { metric: "Sales", kind: "purchases", agg: "sum", points: {} };
+      var moneyCol = pickMoneyColumn(b.header, numCols);
+      var money = moneyCol >= 0 ? { metric: b.header[moneyCol], kind: "revenue", agg: "sum", points: {} } : null;
+      b.rows.forEach(function (r) {
+        var d = parseDate(r[di]) || parseDateTime(r[di]);
+        if (!d) return;
+        if (/refund/i.test(r.join(" "))) return;
+        count.points[d] = (count.points[d] || 0) + 1;
+        if (money) { var v = parseNum(r[moneyCol]); if (v !== null) money.points[d] = Math.round(((money.points[d] || 0) + v) * 100) / 100; }
+      });
+      fillZeros(count); if (money) fillZeros(money);
+      series.push(count); if (money) series.push(money);
+    } else {
+      numCols.forEach(function (i) {
+        var kind = guessKind(b.header[i]);
+        var s = { metric: b.header[i], kind: kind, agg: KINDS[kind].agg, points: {} };
+        b.rows.forEach(function (r) {
+          var d = parseDate(r[di]) || parseDateTime(r[di]), v = parseNum(r[i]);
+          if (d && v !== null) s.points[d] = (kind === "position" || kind === "rate") ? v : (s.points[d] || 0) + v;
+        });
+        if (Object.keys(s.points).length) series.push(s);
+      });
+    }
+    var site = domainFromName(name);
+    return finish({
+      format: perSale ? "transactions" : "table", label: perSale ? "Sales export (one row per sale)" : "Dated table",
+      source: { kind: perSale ? "store" : "custom", name: site || prettyFileName(name), key: null },
+      series: series, guessed: true, dateColumn: b.header[di], header: b.header, sampleRows: b.rows.slice(0, 5), notes: []
+    });
+  }
+  function parseDateTime(s) {
+    var m = String(s || "").trim().match(/^(.+?)[ T](\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?\s?(?:[AaPp][Mm])?(?:Z|[+-]\d{2}:?\d{2}| ?UTC| ?GMT)?)$/);
+    return m ? parseDate(m[1].replace(/,$/, "")) : null;
+  }
+  function pickMoneyColumn(header, cols) {
+    var pri = [/net|proceeds|earning|payout/i, /amount|total|gross|revenue/i, /price|paid/i];
+    for (var p = 0; p < pri.length; p++) for (var i = 0; i < cols.length; i++) if (pri[p].test(header[cols[i]]) && !/fee|tax|vat|discount|count|qty|quantity/i.test(header[cols[i]])) return cols[i];
+    return -1;
+  }
+  function fillZeros(s) {
+    var days = Object.keys(s.points).sort();
+    if (days.length < 2) return;
+    for (var d = days[0]; d <= days[days.length - 1]; d = addDays(d, 1)) if (!(d in s.points)) s.points[d] = 0;
+  }
+  function prettyFileName(n) {
+    return String(n || "Imported data").replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").replace(/\b[a-p]{32}\b/g, "").replace(/\s+/g, " ").trim().slice(0, 40) || "Imported data";
+  }
+
+  // Builds a detection from the column mapper's choices for a file
+  // Statstand couldn't place on its own.
+  function detectMapped(table, map, name) {
+    var series = [];
+    map.columns.forEach(function (c) {
+      var s = { metric: c.metric || table.header[c.index], kind: c.kind, agg: KINDS[c.kind].agg, points: {} };
+      table.rows.forEach(function (r) {
+        var d = parseDate(r[map.dateIndex]) || parseDateTime(r[map.dateIndex]), v = parseNum(r[c.index]);
+        if (d && v !== null) s.points[d] = (s.agg === "sum" ? (s.points[d] || 0) : 0) + v;
+      });
+      series.push(s);
+    });
+    return finish({ format: "mapped", label: "Mapped table", source: { kind: "custom", name: map.sourceName || prettyFileName(name), key: null }, series: series, notes: [] });
+  }
+
+  // Reads raw bytes (a share-sheet file, a download from the built-in
+  // browser, a picked file) into a detection.
+  function detectBytes(fileName, bytes) {
+    var u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    if (isZip(u8)) return readZip(u8).then(function (files) { return detectFiles(fileName, files); });
+    if (isGzip(u8)) return gunzip(u8).then(function (out) { return detectText(fileName.replace(/\.gz$/i, ""), utf8(out)); });
+    if (/\.(xlsx|numbers|pdf)$/i.test(fileName)) return Promise.resolve({ format: "empty", label: "Statstand reads CSV and TSV files. Export as CSV and import that." });
+    return Promise.resolve(detectText(fileName, utf8(u8)));
+  }
+
+  // ---------------------------------------------------------------- state
+  // Categorical slots (the reference palette, light and dark steps) in a
+  // fixed order. Each source keeps its slot for life, so a filter never
+  // repaints the others.
+  var PALETTE = [
+    ["#257de0", "#338ced"], ["#f47230", "#e76624"], ["#00b894", "#00a888"], ["#f2a600", "#d28e05"],
+    ["#ee7fac", "#e24d8b"], ["#008a17", "#0aac23"], ["#6a4ce2", "#9887ef"], ["#ec4647", "#eb6263"]
+  ];
+
+  function emptyState() {
+    return { statstand: 1, sources: {}, series: {}, imports: [], tables: {}, reminders: [], prefs: { range: "90d", pinned: ["downloads", "revenue", "visitors"] }, nextSlot: 0, sample: false };
+  }
+  function uid(prefix) { return prefix + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4); }
+
+  function findSourceByKey(state, key) {
+    if (!key) return null;
+    var ids = Object.keys(state.sources);
+    for (var i = 0; i < ids.length; i++) if (state.sources[ids[i]].key === key) return state.sources[ids[i]];
+    return null;
+  }
+  function addSource(state, info) {
+    var id = uid("s");
+    // A rollup (App Store Connect's all-apps chart) only fills days that
+    // no single app's data covers, so totals never count a download twice.
+    var rollup = !!info.rollup || info.key === "asc:all";
+    state.sources[id] = { id: id, name: rollup && info.name === "App Store" ? "All apps (App Store)" : (info.name || "Untitled"), kind: info.kind || "custom", key: info.key || null, slot: state.nextSlot++ % PALETTE.length, createdAt: Date.now(), lastImport: null, sample: !!info.sample, rollup: rollup };
+    return state.sources[id];
+  }
+  function findSeries(state, sourceId, metric) {
+    var ids = Object.keys(state.series);
+    for (var i = 0; i < ids.length; i++) {
+      var s = state.series[ids[i]];
+      if (s.sourceId === sourceId && s.metric.toLowerCase() === String(metric).toLowerCase()) return s;
+    }
+    return null;
+  }
+
+  // Merges a detection into the saved data. The newest import wins for
+  // any date it covers, so re-importing a range never double counts and
+  // a corrected export replaces the old numbers. choice.sourceId puts
+  // everything into an existing source; otherwise sources are matched by
+  // key (a site's domain, an extension's ID, an app's Apple ID) or made.
+  function applyImport(state, det, choice) {
+    choice = choice || {};
+    var now = choice.now || Date.now();
+    var result = { added: 0, updated: 0, unchanged: 0, sources: [], series: [], start: det.start, end: det.end };
+    var touched = {};
+    det.series.forEach(function (s, i) {
+      var src;
+      if (choice.sourceId && !det.multiSource) src = state.sources[choice.sourceId];
+      else {
+        var info = s.source || det.source;
+        if (choice.sourceName && !det.multiSource) info = { kind: info.kind, name: choice.sourceName, key: info.key };
+        src = findSourceByKey(state, info.key);
+        // An in-app purchase row names its app, not the app's Apple ID.
+        if (!src && info.appName) src = findSourceByName(state, info.appName);
+        if (!src && !info.key && choice.sourceName) src = findSourceByName(state, choice.sourceName);
+        if (!src) src = addSource(state, info);
+      }
+      var kind = (choice.kinds && choice.kinds[i]) || s.kind;
+      var ser = findSeries(state, src.id, s.metric);
+      if (!ser) {
+        var id = uid("m");
+        ser = state.series[id] = { id: id, sourceId: src.id, metric: s.metric, kind: kind, agg: KINDS[kind].agg, points: {}, periods: [], breakdown: {} };
+      } else if (choice.kinds && choice.kinds[i]) { ser.kind = kind; ser.agg = KINDS[kind].agg; }
+      Object.keys(s.points || {}).forEach(function (d) {
+        var v = s.points[d];
+        if (!(d in ser.points)) result.added++;
+        else if (ser.points[d] !== v) result.updated++;
+        else result.unchanged++;
+        ser.points[d] = v;
+      });
+      (s.periods || []).forEach(function (p) {
+        var j = ser.periods.findIndex(function (q) { return q.start === p.start && q.end === p.end; });
+        if (j < 0) { ser.periods.push({ start: p.start, end: p.end, value: p.value }); result.added++; }
+        else if (ser.periods[j].value !== p.value) { ser.periods[j].value = p.value; result.updated++; }
+        else result.unchanged++;
+      });
+      ser.periods.sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : a.end < b.end ? -1 : 1; });
+      Object.keys(s.breakdown || {}).forEach(function (k) {
+        var dst = ser.breakdown[k] = ser.breakdown[k] || {};
+        Object.keys(s.breakdown[k]).forEach(function (d) { dst[d] = s.breakdown[k][d]; });
+      });
+      if (det.currency) ser.currency = det.currency;
+      src.lastImport = now;
+      touched[src.id] = 1;
+      result.series.push(ser.id);
+    });
+    if (det.tables && det.tables.length) {
+      var tsrc = choice.sourceId ? state.sources[choice.sourceId] : (findSourceByKey(state, det.source.key) || (det.series.length ? null : addSource(state, det.source)));
+      if (!tsrc && result.series.length) tsrc = state.sources[state.series[result.series[0]].sourceId];
+      if (tsrc) {
+        var list = state.tables[tsrc.id] = state.tables[tsrc.id] || [];
+        det.tables.forEach(function (t) {
+          var j = list.findIndex(function (x) { return x.title === t.title; });
+          var entry = { title: t.title, header: t.header, rows: t.rows, start: t.start || det.start, end: t.end || det.end, at: now };
+          if (j >= 0) list[j] = entry; else list.push(entry);
+        });
+        tsrc.lastImport = now;
+        touched[tsrc.id] = 1;
+      }
+    }
+    result.sources = Object.keys(touched);
+    state.imports.unshift({ id: uid("i"), at: now, file: choice.fileName || det.fileName || "", format: det.format, label: det.label, sources: result.sources, series: result.series, start: det.start, end: det.end, added: result.added, updated: result.updated });
+    if (state.imports.length > 300) state.imports.length = 300;
+    return result;
+  }
+  function findSourceByName(state, name) {
+    var ids = Object.keys(state.sources);
+    for (var i = 0; i < ids.length; i++) if (state.sources[ids[i]].name.toLowerCase() === String(name).toLowerCase()) return state.sources[ids[i]];
+    return null;
+  }
+
+  function removeSource(state, id) {
+    Object.keys(state.series).forEach(function (k) { if (state.series[k].sourceId === id) delete state.series[k]; });
+    delete state.tables[id];
+    delete state.sources[id];
+    state.reminders = state.reminders.filter(function (r) { return r.sourceId !== id; });
+  }
+
+  // ------------------------------------------------------------ buckets
+  // Turns a series into buckets of a grain ("day", "week", "month").
+  // Days come from the series' own daily points. Days without a point
+  // but inside an imported period (a monthly total, a weekly table) get
+  // that period's per-day share, marked estimated, so a monthly export
+  // and a daily one line up on the same chart without inventing detail
+  // at the day level: day-grain estimated values are drawn as such.
+  function dailyValues(ser, start, end) {
+    var out = {}, est = {};
+    var level = ser.agg !== "sum";
+    for (var d = start; d <= end; d = addDays(d, 1)) if (d in ser.points) out[d] = ser.points[d];
+    if (!level) {
+      (ser.periods || []).forEach(function (p) {
+        var lo = p.start > start ? p.start : start, hi = p.end < end ? p.end : end;
+        if (lo > hi) return;
+        // What the points already account for inside the period.
+        var known = 0, missing = [];
+        for (var x = p.start; x <= p.end; x = addDays(x, 1)) {
+          if (x in ser.points) known += ser.points[x];
+          else if (!(x in est)) missing.push(x);
+        }
+        if (!missing.length) return;
+        var share = Math.max(0, p.value - known) / missing.length;
+        missing.forEach(function (x) { if (x >= start && x <= end) { out[x] = share; est[x] = 1; } });
+      });
+    }
+    return { values: out, estimated: est };
+  }
+
+  function bucketKey(d, grain) { return grain === "week" ? weekStart(d) : grain === "month" ? monthStart(d) : d; }
+  function bucketEnd(k, grain) { return grain === "week" ? addDays(k, 6) : grain === "month" ? monthEnd(k) : k; }
+  function nextBucket(k, grain) { return grain === "week" ? addDays(k, 7) : grain === "month" ? addDays(monthEnd(k), 1) : addDays(k, 1); }
+
+  function buckets(ser, start, end, grain, mask) {
+    var dv = dailyValues(ser, grain === "day" ? start : bucketKey(start, grain), grain === "day" ? end : bucketEnd(bucketKey(end, grain), grain));
+    if (mask) Object.keys(dv.values).forEach(function (d) { if (mask[d]) { delete dv.values[d]; delete dv.estimated[d]; } });
+    var out = [];
+    for (var k = bucketKey(start, grain); k <= end; k = nextBucket(k, grain)) {
+      var e = bucketEnd(k, grain), sum = 0, n = 0, estN = 0, days = 0;
+      for (var d = k; d <= e; d = addDays(d, 1)) {
+        days++;
+        if (d in dv.values) { sum += dv.values[d]; n++; if (dv.estimated[d]) estN++; }
+      }
+      var value = null;
+      if (n) value = ser.agg === "sum" ? Math.round(sum * 1e6) / 1e6 : sum / n;
+      if (n && ser.agg === "level") value = lastIn(dv.values, k, e);
+      out.push({ start: k, end: e, value: value, count: n, days: days, estimated: n > 0 && estN === n, partEstimated: estN > 0 && estN < n, partial: n > 0 && n < days });
+    }
+    return out;
+  }
+  function lastIn(values, a, b) {
+    for (var d = b; d >= a; d = addDays(d, -1)) if (d in values) return values[d];
+    return null;
+  }
+
+  // Sum of every series of one kind, bucketed, with each source's share.
+  // Only "sum" kinds add up; for others this returns per-source buckets.
+  function kindBuckets(state, kind, start, end, grain, filter) {
+    var list = Object.keys(state.series).map(function (k) { return state.series[k]; }).filter(function (s) {
+      return s.kind === kind && state.sources[s.sourceId] && (!filter || filter(s));
+    });
+    var per = list.map(function (s) { return { series: s, source: state.sources[s.sourceId], buckets: buckets(s, start, end, grain, rollupMask(state, s, list, grain === "day" ? start : bucketKey(start, grain), grain === "day" ? end : bucketEnd(bucketKey(end, grain), grain))) }; });
+    var total = [];
+    if (per.length) {
+      per[0].buckets.forEach(function (b, i) {
+        var v = 0, any = false, est = true, partial = false;
+        per.forEach(function (p) {
+          var x = p.buckets[i];
+          if (x.value != null) { any = true; v += x.value; if (!x.estimated) est = false; if (x.partial || x.partEstimated) partial = true; }
+        });
+        total.push({ start: b.start, end: b.end, value: any ? Math.round(v * 1e6) / 1e6 : null, estimated: any && est, partial: partial });
+      });
+    }
+    return { kind: kind, per: per, total: total };
+  }
+
+  function kindsPresent(state) {
+    var seen = {};
+    Object.keys(state.series).forEach(function (k) { var s = state.series[k]; if (state.sources[s.sourceId]) seen[s.kind] = 1; });
+    return Object.keys(seen).sort(function (a, b) { return KINDS[a].order - KINDS[b].order; });
+  }
+
+  // The full span of dates any series covers.
+  function dataSpan(state, filter) {
+    var s = null, e = null;
+    Object.keys(state.series).forEach(function (k) {
+      var x = state.series[k];
+      if (filter && !filter(x)) return;
+      var r = rangeOf([x]);
+      if (r.start && (!s || r.start < s)) s = r.start;
+      if (r.end && (!e || r.end > e)) e = r.end;
+    });
+    return { start: s, end: e };
+  }
+
+  // Where a series has data: contiguous runs of covered days, and the
+  // gaps between them. Imports of different timeframes show up here as
+  // separate runs until the gap between them is filled.
+  function coverage(ser) {
+    var days = {};
+    Object.keys(ser.points).forEach(function (d) { days[d] = "day"; });
+    (ser.periods || []).forEach(function (p) { for (var d = p.start; d <= p.end; d = addDays(d, 1)) if (!days[d]) days[d] = "period"; });
+    var keys = Object.keys(days).sort(), runs = [], gaps = [];
+    keys.forEach(function (d) {
+      var last = runs[runs.length - 1];
+      if (last && addDays(last.end, 1) === d && last.type === days[d]) last.end = d;
+      else {
+        if (last && addDays(last.end, 1) !== d) gaps.push({ start: addDays(last.end, 1), end: addDays(d, -1) });
+        runs.push({ start: d, end: d, type: days[d] });
+      }
+    });
+    return { runs: runs, gaps: gaps };
+  }
+
+  // Each import as a period with its own total, for the "timeframes"
+  // view: every export the user brought in, side by side.
+  function importPeriods(state, sourceId, kind) {
+    var out = [];
+    state.imports.forEach(function (imp) {
+      if (sourceId && imp.sources.indexOf(sourceId) < 0) return;
+      if (!imp.start || !imp.end) return;
+      var total = 0, any = false;
+      imp.series.forEach(function (sid) {
+        var s = state.series[sid];
+        if (!s || (kind && s.kind !== kind) || s.agg !== "sum" || (sourceId && s.sourceId !== sourceId)) return;
+        var dv = dailyValues(s, imp.start, imp.end);
+        Object.keys(dv.values).forEach(function (d) { total += dv.values[d]; any = true; });
+      });
+      if (any) out.push({ id: imp.id, at: imp.at, start: imp.start, end: imp.end, days: diffDays(imp.start, imp.end) + 1, total: total, perDay: total / (diffDays(imp.start, imp.end) + 1), label: imp.label, file: imp.file });
+    });
+    return out.sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+  }
+
+  // ---------------------------------------------------------- trajectory
+  // Holt's linear smoothing: a level and a trend, each updated as the
+  // weeks go by. Simple, robust on short noisy series, and honest about
+  // its own error, which becomes the forecast band.
+  function holt(values, alpha, beta) {
+    var v = values.filter(function (x) { return x != null && isFinite(x); });
+    if (v.length < 3) return null;
+    alpha = alpha == null ? 0.5 : alpha; beta = beta == null ? 0.3 : beta;
+    var level = v[0], trend = (v[Math.min(3, v.length - 1)] - v[0]) / Math.min(3, v.length - 1), sse = 0, fitted = [];
+    for (var i = 1; i < v.length; i++) {
+      var f = level + trend;
+      fitted.push(f);
+      sse += (v[i] - f) * (v[i] - f);
+      var nl = alpha * v[i] + (1 - alpha) * (level + trend);
+      trend = beta * (nl - level) + (1 - beta) * trend;
+      level = nl;
+    }
+    return { level: level, trend: trend, sd: Math.sqrt(sse / Math.max(1, v.length - 2)), n: v.length, fitted: fitted };
+  }
+  // Picks alpha and beta by a small grid search on one-step error.
+  function fitHolt(values) {
+    var best = null;
+    [0.2, 0.35, 0.5, 0.7].forEach(function (a) {
+      [0.05, 0.15, 0.3].forEach(function (b) {
+        var m = holt(values, a, b);
+        if (m && (!best || m.sd < best.sd)) { best = m; best.alpha = a; best.beta = b; }
+      });
+    });
+    return best;
+  }
+  // h steps ahead, with an 80% band that widens with distance. Counts
+  // never go below zero. The trend is damped so a hot streak doesn't
+  // project to the moon.
+  function forecast(values, h, opts) {
+    opts = opts || {};
+    var m = fitHolt(values);
+    if (!m) return null;
+    var out = [], phi = opts.damp == null ? 0.9 : opts.damp, acc = 0;
+    for (var k = 1; k <= h; k++) {
+      acc += Math.pow(phi, k);
+      var mean = m.level + acc * m.trend;
+      var spread = 1.28 * m.sd * Math.sqrt(1 + (k - 1) * (m.alpha * m.alpha) * (1 + k * m.beta));
+      if (opts.nonNegative !== false) mean = Math.max(0, mean);
+      out.push({ mean: mean, lo: Math.max(opts.nonNegative === false ? -Infinity : 0, mean - spread), hi: mean + spread });
+    }
+    return { points: out, model: m };
+  }
+
+  // Least squares slope per step, and the percent change it implies
+  // over the window. Used for "growing about 12% a week".
+  function trendRate(values) {
+    var pts = [];
+    values.forEach(function (v, i) { if (v != null) pts.push([i, v]); });
+    if (pts.length < 3) return null;
+    var n = pts.length, sx = 0, sy = 0, sxx = 0, sxy = 0;
+    pts.forEach(function (p) { sx += p[0]; sy += p[1]; sxx += p[0] * p[0]; sxy += p[0] * p[1]; });
+    var slope = (n * sxy - sx * sy) / Math.max(1e-9, n * sxx - sx * sx), mean = sy / n;
+    return { slope: slope, mean: mean, pct: mean ? slope / mean : 0 };
+  }
+
+  var MILESTONES = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+  // When the running total crosses the next round number, on the
+  // forecast's middle line. Weekly forecast in, a date out.
+  function nextMilestone(total, weeklyForecast, fromDate) {
+    var target = MILESTONES.filter(function (m) { return m > total; })[0];
+    if (!target || !weeklyForecast) return null;
+    var acc = total;
+    for (var i = 0; i < weeklyForecast.length; i++) {
+      var w = weeklyForecast[i].mean;
+      if (acc + w >= target) {
+        var frac = w ? (target - acc) / w : 0;
+        return { target: target, date: addDays(fromDate, Math.round((i + frac) * 7)), weeks: i + frac };
+      }
+      acc += w;
+    }
+    return { target: target, date: null };
+  }
+
+  // -------------------------------------------------------------- insights
+  // Plain-English observations, most useful first. Each is
+  // { id, tone: "good" | "watch" | "info", title, body, kind, sourceId }.
+  function insights(state, today) {
+    today = today || todayLocal();
+    var out = [];
+    var kinds = kindsPresent(state).filter(function (k) { return KINDS[k].agg === "sum"; });
+    kinds.forEach(function (kind) {
+      var span = dataSpan(state, function (s) { return s.kind === kind; });
+      if (!span.end) return;
+      var end = span.end < today ? span.end : today;
+      var start = addDays(weekStart(end), -7 * 15);
+      var kb = kindBuckets(state, kind, start, end, "week");
+      var weeks = kb.total.slice();
+      // A week still in progress is shown, but not judged.
+      var last = weeks[weeks.length - 1];
+      if (last && last.end > end) weeks.pop();
+      var vals = weeks.map(function (w) { return w.value; });
+      var label = KINDS[kind].label.toLowerCase();
+      var n = vals.length;
+      if (n >= 2 && vals[n - 1] != null && vals[n - 2] != null) {
+        var a = vals[n - 2], b = vals[n - 1];
+        if (!KINDS[kind].money) { a = Math.round(a); b = Math.round(b); }
+        if (a > 0) {
+          var ch = (b - a) / a;
+          if (Math.abs(ch) >= 0.15 && Math.abs(b - a) >= 2) {
+            // Which source moved most.
+            var mover = null;
+            kb.per.forEach(function (p) {
+              var pb = p.buckets.filter(function (x) { return x.end <= end; });
+              var x1 = (pb[pb.length - 1] || {}).value || 0, x0 = (pb[pb.length - 2] || {}).value || 0;
+              if (!mover || Math.abs(x1 - x0) > Math.abs(mover.d)) mover = { d: x1 - x0, name: p.source.name, id: p.source.id };
+            });
+            out.push({
+              id: "wow-" + kind, tone: ch > 0 ? "good" : "watch", kind: kind, score: 80 + Math.min(20, Math.abs(ch) * 20),
+              title: cap(KINDS[kind].label) + (ch > 0 ? " up " : " down ") + Math.round(Math.abs(ch) * 100) + "% last week",
+              body: fmtNum(b, kind) + " against " + fmtNum(a, kind) + " the week before" + (mover && kb.per.length > 1 && mover.d ? ", mostly from " + mover.name.replace(/\.$/, "") + "." : ".")
+            });
+          }
+        } else if (b > 0) {
+          out.push({ id: "wow-" + kind, tone: "good", kind: kind, score: 85, title: "First " + label + " in a while", body: fmtNum(b, kind) + " last week, after a week with none." });
+        }
+      }
+      // Trend over the last eight full weeks.
+      var tail = vals.slice(-8);
+      var tr = trendRate(tail);
+      if (tr && tr.mean > 0 && tail.filter(function (v) { return v != null; }).length >= 5 && Math.abs(tr.pct) >= 0.04) {
+        out.push({
+          id: "trend-" + kind, tone: tr.pct > 0 ? "good" : "watch", kind: kind, score: 70 + Math.min(15, Math.abs(tr.pct) * 100),
+          title: cap(label) + (KINDS[kind].money ? " is" : " are") + (tr.pct > 0 ? " trending up" : " trending down"),
+          body: "Over the last " + tail.length + " weeks, about " + Math.round(Math.abs(tr.pct) * 100) + "% " + (tr.pct > 0 ? "more" : "less") + " each week on average."
+        });
+      }
+      // Forecast and milestone.
+      var fc = forecast(vals.filter(function (v) { return v != null; }), 12);
+      if (fc) {
+        var allTime = sumKind(state, kind, null, end);
+        var ms = nextMilestone(allTime, fc.points, end);
+        var next4 = fc.points.slice(0, 4).reduce(function (s, p) { return s + p.mean; }, 0);
+        if (next4 > 0.5) {
+          out.push({
+            id: "pace-" + kind, tone: "info", kind: kind, score: 60,
+            title: "On pace for about " + fmtNum(next4, kind) + (KINDS[kind].money ? " in " : " ") + label + " in the next 4 weeks",
+            body: "That's the middle of the forecast; the likely range is " + fmtNum(sumBand(fc.points.slice(0, 4), "lo"), kind) + " to " + fmtNum(sumBand(fc.points.slice(0, 4), "hi"), kind) + "." + (ms && ms.date ? " At this pace you'd pass " + fmtNum(ms.target, kind) + (KINDS[kind].money ? " in " : " ") + label + " in total around " + fmtDate(ms.date) + "." : "")
+          });
+        }
+      }
+      // Record week.
+      var known = vals.filter(function (v) { return v != null; });
+      if (known.length >= 6 && vals[n - 1] != null && vals[n - 1] >= 1 && vals[n - 1] >= Math.max.apply(null, known)) {
+        out.push({ id: "record-" + kind, tone: "good", kind: kind, score: 90, title: "Best week yet for " + label, body: fmtNum(vals[n - 1], kind) + " in the week of " + fmtDate(weeks[n - 1].start) + "." });
+      }
+      // Weekday pattern, from daily data only.
+      var daily = kindBuckets(state, kind, addDays(end, -83), end, "day", function (s) { return Object.keys(s.points).length > 20; });
+      var byDow = [0, 0, 0, 0, 0, 0, 0], cnt = [0, 0, 0, 0, 0, 0, 0];
+      daily.total.forEach(function (b) { if (b.value != null && !b.estimated) { byDow[weekday(b.start)] += b.value; cnt[weekday(b.start)]++; } });
+      if (cnt.every(function (c) { return c >= 6; })) {
+        var avg = byDow.map(function (v, i) { return v / cnt[i]; });
+        var mean = avg.reduce(function (a, b) { return a + b; }, 0) / 7;
+        var top = avg.indexOf(Math.max.apply(null, avg));
+        if (mean > 0 && avg[top] > mean * 1.3) {
+          out.push({ id: "dow-" + kind, tone: "info", kind: kind, score: 40, title: DOW[top] + "s are your best day for " + label, body: "About " + Math.round((avg[top] / mean - 1) * 100) + "% above an average day over the last 12 weeks. A good day to post an update or ship a release." });
+        }
+      }
+      // Spikes: a day far above normal.
+      var dvals = daily.total.filter(function (b) { return b.value != null && !b.estimated; });
+      if (dvals.length >= 21) {
+        var recent = dvals.slice(-14), base = dvals.slice(0, -14).map(function (b) { return b.value; });
+        var mu = base.reduce(function (a, b) { return a + b; }, 0) / base.length;
+        var sd = Math.sqrt(base.reduce(function (a, b) { return a + (b - mu) * (b - mu); }, 0) / base.length) || 1;
+        recent.forEach(function (b) {
+          if (b.value >= mu + 3 * sd && b.value >= mu + 3) {
+            out.push({ id: "spike-" + kind + b.start, tone: "good", kind: kind, score: 75, title: "A spike in " + label + " on " + fmtDate(b.start), body: fmtNum(b.value, kind) + " that day, against a usual " + fmtNum(mu, kind) + ". Worth checking what happened then: a post, a feature, a mention." });
+          }
+        });
+      }
+      // Quiet stretch.
+      var lastNonZero = null;
+      kb.total.forEach(function (b) { if (b.value) lastNonZero = b.end; });
+      if ((kind === "downloads" || kind === "purchases") && lastNonZero && diffDays(lastNonZero, end) >= 14) {
+        out.push({ id: "quiet-" + kind, tone: "watch", kind: kind, score: 78, title: "No " + label + " in " + Math.floor(diffDays(lastNonZero, end) / 7) + " weeks", body: "The last ones came the week of " + fmtDate(weekStart(lastNonZero)) + ". A new post, an update, or a store page tweak usually breaks a quiet stretch." });
+      }
+    });
+    // Conversion: purchases per download.
+    if (kinds.indexOf("downloads") >= 0 && kinds.indexOf("purchases") >= 0) {
+      var e2 = today, s2 = addDays(today, -89);
+      var dl = sumKind(state, "downloads", s2, e2), pu = sumKind(state, "purchases", s2, e2);
+      if (dl >= 10 && pu >= 1) out.push({ id: "conv", tone: "info", kind: "purchases", score: 55, title: Math.round(pu / dl * 1000) / 10 + "% of downloads turned into a purchase", body: fmtNum(pu, "purchases") + " purchases from " + fmtNum(dl, "downloads") + " downloads over the last 90 days." });
+    }
+    // Clicks per impression on search.
+    if (kinds.indexOf("clicks") >= 0 && kinds.indexOf("impressions") >= 0) {
+      var c = sumKind(state, "clicks", addDays(today, -27), today), im = sumKind(state, "impressions", addDays(today, -27), today);
+      if (im >= 200) {
+        var ctr = c / im;
+        out.push({ id: "ctr", tone: ctr < 0.01 ? "watch" : "info", kind: "clicks", score: ctr < 0.01 ? 65 : 35, title: "Search: " + (Math.round(ctr * 1000) / 10) + "% of people who saw you clicked", body: fmtNum(im, "impressions") + " impressions and " + fmtNum(c, "clicks") + " clicks in the last 4 weeks." + (ctr < 0.01 ? " Pages that show up but don't get clicked usually need a clearer title and description." : "") });
+      }
+    }
+    // Data hygiene: stale imports and gaps.
+    Object.keys(state.sources).forEach(function (id) {
+      var src = state.sources[id];
+      if (src.sample) return;
+      var sers = Object.keys(state.series).map(function (k) { return state.series[k]; }).filter(function (s) { return s.sourceId === id; });
+      var latest = null;
+      sers.forEach(function (s) { var r = rangeOf([s]); if (r.end && (!latest || r.end > latest)) latest = r.end; });
+      if (latest && diffDays(latest, today) >= 8 && !src.auto) {
+        out.push({ id: "stale-" + id, tone: "watch", sourceId: id, score: 50, title: src.name + ": newest data is from " + fmtDate(latest), body: "Import a fresh export to keep the charts and forecast current." + (state.reminders.some(function (r) { return r.sourceId === id; }) ? "" : " You can set a reminder for it on its page."), action: "import" });
+      }
+      sers.forEach(function (s) {
+        var cv = coverage(s);
+        cv.gaps.forEach(function (g) {
+          var len = diffDays(g.start, g.end) + 1;
+          if (len >= 3 && diffDays(g.end, today) < 400) out.push({ id: "gap-" + s.id + g.start, tone: "info", sourceId: id, score: 30, title: src.name + " is missing " + len + " days of " + s.metric.toLowerCase(), body: "Nothing imported from " + fmtDate(g.start) + " to " + fmtDate(g.end) + ". Export that range and import it to fill the gap; anything already saved stays.", action: "import" });
+        });
+      });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out;
+  }
+  var DOW = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function sumBand(pts, key) { return pts.reduce(function (s, p) { return s + p[key]; }, 0); }
+  function sumKind(state, kind, start, end) {
+    var total = 0;
+    Object.keys(state.series).forEach(function (k) {
+      var s = state.series[k];
+      if (s.kind !== kind || s.agg !== "sum" || !state.sources[s.sourceId]) return;
+      var r = rangeOf([s]);
+      if (!r.start) return;
+      var a = start && start > r.start ? start : r.start, b = end && end < r.end ? end : r.end;
+      if (a > b) return;
+      var dv = dailyValues(s, a, b), mask = rollupMask(state, s, null, a, b);
+      Object.keys(dv.values).forEach(function (d) { if (!mask || !mask[d]) total += dv.values[d]; });
+    });
+    return Math.round(total * 1e6) / 1e6;
+  }
+  // Days a rollup series must skip: any day another source of the same
+  // store and kind already has a number for.
+  function rollupMask(state, ser, list, a, b) {
+    var src = state.sources[ser.sourceId];
+    if (!src || !src.rollup) return null;
+    var mask = {}, any = false;
+    (list || Object.keys(state.series).map(function (k) { return state.series[k]; })).forEach(function (o) {
+      var os = state.sources[o.sourceId];
+      if (o === ser || !os || os.rollup || os.kind !== src.kind || o.kind !== ser.kind) return;
+      var dv = dailyValues(o, a, b);
+      Object.keys(dv.values).forEach(function (d) { mask[d] = 1; any = true; });
+    });
+    return any ? mask : null;
+  }
+
+  // --------------------------------------------------------------- format
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  var CURRENCY = { USD: "$", EUR: "\u20ac", GBP: "\u00a3", CAD: "CA$", AUD: "A$", JPY: "\u00a5" };
+  function fmtNum(v, kind, opts) {
+    opts = opts || {};
+    if (v == null || !isFinite(v)) return "\u2013";
+    var k = KINDS[kind] || KINDS.other;
+    if (k.money) {
+      var sym = CURRENCY[opts.currency || "USD"] || "$";
+      if (Math.abs(v) >= 10000) return sym + compact(v);
+      return sym + (Math.abs(v) >= 100 ? Math.round(v).toLocaleString("en-US") : v.toFixed(2));
+    }
+    if (k.percent) return (Math.round(v * 10) / 10) + "%";
+    if (kind === "position") return (Math.round(v * 10) / 10).toString();
+    if (Math.abs(v) >= 10000) return compact(v);
+    if (opts.decimals && Math.abs(v) < 10 && v % 1) return (Math.round(v * 10) / 10).toString();
+    return Math.round(v).toLocaleString("en-US");
+  }
+  function compact(v) {
+    var a = Math.abs(v), s = v < 0 ? "-" : "";
+    if (a >= 1e6) return s + (Math.round(a / 1e5) / 10) + "M";
+    if (a >= 1e3) return s + (Math.round(a / 100) / 10) + "K";
+    return s + Math.round(a);
+  }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmtDate(d, withYear) {
+    if (!d) return "";
+    var y = +d.slice(0, 4), m = +d.slice(5, 7), day = +d.slice(8, 10);
+    var showYear = withYear || y !== new Date().getFullYear();
+    return MON[m - 1] + " " + day + (showYear ? ", " + y : "");
+  }
+  function fmtRange(a, b) {
+    if (!a) return "";
+    if (a === b) return fmtDate(a, true);
+    var ya = a.slice(0, 4), yb = b.slice(0, 4);
+    if (ya === yb) return MON[+a.slice(5, 7) - 1] + " " + +a.slice(8, 10) + " to " + fmtDate(b, true);
+    return fmtDate(a, true) + " to " + fmtDate(b, true);
+  }
+  function fmtPct(p) {
+    if (p == null || !isFinite(p)) return "";
+    var r = Math.round(p * 100);
+    return (r > 0 ? "+" : r < 0 ? "\u2212" : "") + Math.abs(r) + "%";
+  }
+
+  // ------------------------------------------------------------- sample
+  // A believable example so a first launch isn't empty: two apps, a
+  // site, and an extension, with a launch spike and slow growth. Marked
+  // sample everywhere and removable in one tap.
+  function sampleState(today) {
+    var st = emptyState();
+    st.sample = true;
+    today = today || todayLocal();
+    var start = addDays(today, -180);
+    var seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function poisson(l) { var L = Math.exp(-l), k = 0, p = 1; do { k++; p *= rnd(); } while (p > L); return k - 1; }
+    function make(name, kind, key, metrics) {
+      var src = addSource(st, { name: name, kind: kind, key: key, sample: true });
+      metrics.forEach(function (m) {
+        var id = uid("m");
+        var ser = st.series[id] = { id: id, sourceId: src.id, metric: m.metric, kind: m.kind, agg: KINDS[m.kind].agg, points: {}, periods: [], breakdown: {} };
+        for (var d = m.from ? addDays(today, -m.from) : start, i = 0; d <= addDays(today, -1); d = addDays(d, 1), i++) {
+          var w = weekday(d), wk = (w === 0 || w === 6) ? m.weekend || 1 : 1;
+          var lam = m.base(i, d) * wk;
+          ser.points[d] = m.money ? Math.round(poisson(lam) * m.money * 100) / 100 : poisson(lam);
+        }
+      });
+      src.lastImport = Date.now();
+      return src;
+    }
+    make("Tide Tables", "appstore", "sample:tide", [
+      { metric: "Downloads", kind: "downloads", base: function (i) { return (i < 6 ? 22 - i * 3 : 3 + i * 0.03) ; }, weekend: 1.4 },
+      { metric: "Proceeds", kind: "revenue", base: function (i) { return 0.25 + i * 0.004; }, money: 2.99 },
+      { metric: "Purchases", kind: "purchases", base: function (i) { return 0.25 + i * 0.004; } }
+    ]);
+    make("Pocket Budget", "appstore", "sample:budget", [
+      { metric: "Downloads", kind: "downloads", from: 70, base: function (i) { return i < 4 ? 30 - i * 6 : 4 + i * 0.05; } },
+      { metric: "Proceeds", kind: "revenue", from: 70, base: function (i) { return 0.3 + i * 0.006; }, money: 4.99 }
+    ]);
+    make("tidetables.app", "searchconsole", "sample:site", [
+      { metric: "Clicks", kind: "clicks", base: function (i) { return 1 + i * 0.05; } },
+      { metric: "Impressions", kind: "impressions", base: function (i) { return 40 + i * 1.6; } }
+    ]);
+    make("Focus Tab (Chrome)", "chrome", "sample:chrome", [
+      { metric: "Installs", kind: "downloads", from: 120, base: function (i) { return 1.5 + i * 0.02; } }
+    ]);
+    return st;
+  }
+
+  return {
+    KINDS: KINDS, PALETTE: PALETTE, guessKind: guessKind,
+    parseDate: parseDate, parseDateRange: parseDateRange, parseNum: parseNum, parseCSV: parseCSV, splitBlocks: splitBlocks,
+    readZip: readZip, gunzip: gunzip, detectText: detectText, detectBytes: detectBytes, detectFiles: detectFiles, detectMapped: detectMapped,
+    emptyState: emptyState, sampleState: sampleState, applyImport: applyImport, addSource: addSource, removeSource: removeSource,
+    findSourceByKey: findSourceByKey, buckets: buckets, kindBuckets: kindBuckets, kindsPresent: kindsPresent, dataSpan: dataSpan,
+    dailyValues: dailyValues, coverage: coverage, importPeriods: importPeriods, sumKind: sumKind, rangeOf: rangeOf,
+    holt: holt, fitHolt: fitHolt, forecast: forecast, trendRate: trendRate, nextMilestone: nextMilestone, insights: insights,
+    addDays: addDays, diffDays: diffDays, weekStart: weekStart, monthStart: monthStart, monthEnd: monthEnd, weekday: weekday, todayLocal: todayLocal,
+    bucketKey: bucketKey, nextBucket: nextBucket,
+    fmtNum: fmtNum, fmtDate: fmtDate, fmtRange: fmtRange, fmtPct: fmtPct, cap: cap, uid: uid, domainFromName: domainFromName
+  };
+})();
+if (typeof module !== "undefined") module.exports = SS;
+
+// Statstand UI: the page. Views (overview, insights, sources, a
+// source, settings), the import flow (a file from anywhere, the review
+// sheet, the column mapper), charts drawn as SVG, and the bridge to the
+// native app (saving, the built-in browser, reminders, App Store
+// Connect and Cloudflare syncing, widgets).
+//
+// The native app posts files and results in through window.statstand*
+// functions; this page posts requests out through
+// window.webkit.messageHandlers.statstand. In a plain browser the
+// bridge is absent and the page saves to localStorage instead.
+(function () {
+  "use strict";
+  var native = (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.statstand) || null;
+  var PLATFORM = window.__STATSTAND_PLATFORM__ || "web";
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  // ------------------------------------------------------------- icons
+  var I = {
+    overview: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V10M10 19V5M16 19v-7M22 19H2"/></svg>',
+    insights: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+    sources: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>',
+    settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    up: '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 2l4 5H2z"/></svg>',
+    down: '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 10L2 5h8z"/></svg>',
+    good: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+    watch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>',
+    chev: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>',
+    back: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>',
+    mark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V13M12 19V7M19 19V10"/><path d="M3 21h18"/></svg>',
+    file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg>'
+  };
+  var VIEWS = { overview: "Overview", insights: "Insights", sources: "Sources", settings: "Settings" };
+
+  // ------------------------------------------------------------- state
+  var state = load();
+  var ui = { view: "overview", sourceId: null, kind: null, showTable: false, connections: window.__STATSTAND_CONNECTIONS__ || {}, syncing: {} };
+
+  function load() {
+    var raw = window.__STATSTAND_SAVED__ || null;
+    if (!raw && !native) { try { raw = localStorage.getItem("statstand-state"); } catch (e) {} }
+    if (raw) {
+      try {
+        var s = typeof raw === "string" ? JSON.parse(raw) : raw;
+        if (s && s.statstand) return upgrade(s);
+      } catch (e) {}
+    }
+    return SS.emptyState();
+  }
+  function upgrade(s) {
+    var base = SS.emptyState();
+    Object.keys(base).forEach(function (k) { if (s[k] == null) s[k] = base[k]; });
+    if (!s.prefs.pinned) s.prefs.pinned = base.prefs.pinned;
+    return s;
+  }
+  var saveTimer = 0;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      var json = JSON.stringify(state);
+      if (native) post({ type: "save", state: json });
+      else { try { localStorage.setItem("statstand-state", json); } catch (e) { toast("Couldn't save in this browser. Back up your data from Settings."); } }
+      pushWidgets();
+    }, 250);
+  }
+  function post(msg) { if (native) native.postMessage(msg); }
+
+  // --------------------------------------------------------- utilities
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function today() { return SS.todayLocal(); }
+  function dark() { return document.documentElement.getAttribute("data-theme") === "dark" || (document.documentElement.getAttribute("data-theme") !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
+  function color(src) { var p = SS.PALETTE[(src && src.slot) || 0]; return dark() ? p[1] : p[0]; }
+  function seriesOf(sourceId) { return Object.keys(state.series).map(function (k) { return state.series[k]; }).filter(function (s) { return s.sourceId === sourceId; }); }
+  function sources() { return Object.keys(state.sources).map(function (k) { return state.sources[k]; }).sort(function (a, b) { return a.slot - b.slot || a.createdAt - b.createdAt; }); }
+  function hasData() { return Object.keys(state.series).length > 0; }
+  function kindLabel(k) { return (SS.KINDS[k] || SS.KINDS.other).label; }
+  function currencyOf(kind) {
+    var c = null;
+    Object.keys(state.series).forEach(function (k) { var s = state.series[k]; if (s.kind === kind && s.currency) c = c || s.currency; });
+    return c || "USD";
+  }
+  function fmt(v, kind) { return SS.fmtNum(v, kind, { currency: currencyOf(kind) }); }
+  var toastTimer = 0;
+  function toast(msg) {
+    var t = $("#toast");
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 3600);
+  }
+  function haptic() { post({ type: "haptic" }); }
+  function relTime(ms) {
+    if (!ms) return "never";
+    var m = Math.round((Date.now() - ms) / 60000);
+    if (m < 2) return "just now";
+    if (m < 60) return m + " minutes ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return h + (h === 1 ? " hour ago" : " hours ago");
+    var d = Math.round(h / 24);
+    return d + (d === 1 ? " day ago" : " days ago");
+  }
+
+  // Range picker: the window every view looks at.
+  var RANGES = [["7d", "7D", 7], ["30d", "30D", 30], ["90d", "90D", 90], ["1y", "1Y", 365], ["all", "All", 0]];
+  function rangeDates() {
+    var r = RANGES.filter(function (x) { return x[0] === state.prefs.range; })[0] || RANGES[2];
+    var span = SS.dataSpan(state);
+    var end = today();
+    if (span.end && span.end < end && SS.diffDays(span.end, end) > 3) end = span.end; // all data is older: end at the data
+    var start = r[2] ? SS.addDays(end, -(r[2] - 1)) : (span.start || SS.addDays(end, -89));
+    var grain = r[2] && r[2] <= 31 ? "day" : (r[2] && r[2] <= 120 ? "week" : (r[2] ? "week" : (SS.diffDays(start, end) > 400 ? "month" : "week")));
+    return { start: start, end: end, grain: grain, days: SS.diffDays(start, end) + 1, key: r[0] };
+  }
+  function prevRange(rd) { return { start: SS.addDays(rd.start, -rd.days), end: SS.addDays(rd.start, -1) }; }
+
+  // ------------------------------------------------------------- shell
+  function shell() {
+    $$(".tabbar button, .sidebar button.nav").forEach(function (b) {
+      var v = b.getAttribute("data-view");
+      b.innerHTML = I[v] + "<span>" + VIEWS[v] + "</span>";
+      b.addEventListener("click", function () { go(v); });
+    });
+    $(".sidebar .mark").innerHTML = I.mark;
+    $(".side-import").innerHTML = I.plus + "Import";
+    $("#top-import").innerHTML = I.plus;
+    $$('[data-action="import"]').forEach(function (b) { b.addEventListener("click", function () { openImport(); }); });
+    $("#file-input").addEventListener("change", function (e) {
+      var files = Array.prototype.slice.call(e.target.files || []);
+      e.target.value = "";
+      importFiles(files);
+    });
+    // Drag a file anywhere onto the window (Mac, iPad, browsers).
+    document.addEventListener("dragover", function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], "Files") >= 0) { e.preventDefault(); var d = $(".drop"); if (d) d.classList.add("over"); } });
+    document.addEventListener("dragleave", function () { var d = $(".drop"); if (d) d.classList.remove("over"); });
+    document.addEventListener("drop", function (e) {
+      if (!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
+      e.preventDefault();
+      importFiles(Array.prototype.slice.call(e.dataTransfer.files));
+    });
+    if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+  }
+  function go(view, opts) {
+    ui.view = view; ui.sourceId = (opts && opts.sourceId) || null;
+    if (view !== "overview") ui.showTable = false;
+    render();
+    window.scrollTo(0, 0);
+  }
+  function render() {
+    $$(".tabbar button, .sidebar button.nav").forEach(function (b) {
+      var on = b.getAttribute("data-view") === ui.view;
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    var v = $("#view");
+    if (ui.view === "source" && state.sources[ui.sourceId]) { $("#title").textContent = state.sources[ui.sourceId].name; v.innerHTML = viewSource(state.sources[ui.sourceId]); wireSource(state.sources[ui.sourceId]); return; }
+    if (ui.view === "source") ui.view = "sources";
+    $("#title").textContent = VIEWS[ui.view];
+    if (ui.view === "overview") { v.innerHTML = viewOverview(); wireOverview(); }
+    else if (ui.view === "insights") { v.innerHTML = viewInsights(); wireInsights(); }
+    else if (ui.view === "sources") { v.innerHTML = viewSources(); wireSources(); }
+    else { v.innerHTML = viewSettings(); wireSettings(); }
+  }
+
+  // ---------------------------------------------------------- overview
+  function rangeSeg() {
+    return '<div class="seg" role="group" aria-label="Time range">' + RANGES.map(function (r) {
+      return '<button type="button" data-range="' + r[0] + '" aria-pressed="' + (state.prefs.range === r[0]) + '">' + r[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function wireRange(root) {
+    $$("[data-range]", root).forEach(function (b) {
+      b.addEventListener("click", function () { state.prefs.range = b.getAttribute("data-range"); save(); render(); });
+    });
+  }
+  function sampleBanner() {
+    if (!state.sample) return "";
+    return '<div class="banner"><div><b>You\'re looking at sample data.</b> Import your own files and the sample goes away, or remove it now.</div><button class="ghost-btn small" data-action="clear-sample">Remove</button></div>';
+  }
+  function emptyView() {
+    return '<div class="card empty"><div class="art">' + I.mark + '</div><h2>All your numbers in one place</h2>' +
+      '<p>Bring in exports from App Store Connect, the Chrome Web Store, Search Console, Google Analytics, Payhip, or any CSV with dates. Statstand adds them up, charts them, and shows where they\'re heading.</p>' +
+      '<div class="row"><button class="primary-btn" data-action="import">' + I.plus + 'Import a file</button><button class="ghost-btn" data-action="sample">Explore sample data</button></div>' +
+      '<p class="small faint" style="margin-top:16px">' + (PLATFORM === "web" ? "Everything stays in this browser. Drop a CSV anywhere on this page to import it." : "Everything stays on this device. Share a CSV to Statstand from Files, Safari, or Mail and it lands here.") + "</p></div>";
+  }
+  function tileData(kind, rd) {
+    var agg = SS.KINDS[kind].agg;
+    var kb = SS.kindBuckets(state, kind, rd.start, rd.end, rd.grain === "month" ? "week" : rd.grain === "week" ? "week" : "day");
+    var spark = kb.total.map(function (b) { return b.value; });
+    var value, prev;
+    if (agg === "sum") {
+      value = SS.sumKind(state, kind, rd.start, rd.end);
+      var pr = prevRange(rd);
+      prev = SS.sumKind(state, kind, pr.start, pr.end);
+      var hasPrev = SS.dataSpan(state, function (s) { return s.kind === kind; }).start <= pr.end;
+      if (!hasPrev) prev = null;
+    } else {
+      // Level and average kinds: the latest value of the biggest source.
+      var lastVals = kb.per.map(function (p) { var b = p.buckets.filter(function (x) { return x.value != null; }); return b.length ? b[b.length - 1].value : null; }).filter(function (v) { return v != null; });
+      value = lastVals.length ? (agg === "level" ? lastVals.reduce(function (a, b) { return a + b; }, 0) : lastVals.reduce(function (a, b) { return a + b; }, 0) / lastVals.length) : null;
+      var firsts = spark.filter(function (v) { return v != null; });
+      prev = firsts.length > 1 ? firsts[0] : null;
+    }
+    var change = prev ? (value - prev) / prev : null;
+    if (SS.KINDS[kind].lowerIsBetter && change != null) change = -change;
+    return { value: value, prev: prev, change: change, spark: spark };
+  }
+  function viewOverview() {
+    if (!hasData()) return sampleBanner() + emptyView();
+    var rd = rangeDates();
+    var kinds = SS.kindsPresent(state);
+    if (!ui.kind || kinds.indexOf(ui.kind) < 0) ui.kind = kinds.filter(function (k) { return SS.KINDS[k].agg === "sum"; })[0] || kinds[0];
+    var html = sampleBanner();
+    html += '<div class="toolbar">' + rangeSeg() + '<span class="small faint">' + esc(SS.fmtRange(rd.start, rd.end)) + "</span></div>";
+    html += '<div class="tiles">' + kinds.map(function (k) {
+      var t = tileData(k, rd);
+      var cls = t.change == null ? "" : t.change > 0.005 ? "up" : t.change < -0.005 ? "down" : "";
+      var label = SS.KINDS[k].agg === "sum" ? kindLabel(k) : kindLabel(k) + ", latest";
+      return '<button class="tile" data-kind="' + k + '" aria-pressed="' + (k === ui.kind) + '">' +
+        '<span class="t-label">' + esc(label) + '</span><span class="t-value">' + esc(fmt(t.value, k)) + "</span>" +
+        '<span class="t-foot"><span class="t-change ' + cls + '">' + (t.change == null ? '<span class="faint">No earlier data</span>' : (cls === "up" ? I.up : cls === "down" ? I.down : "") + esc(SS.fmtPct(t.change)) + ' <span class="faint">vs before</span>') + "</span>" + sparkSVG(t.spark, "var(--accent)") + "</span></button>";
+    }).join("") + "</div>";
+    html += '<div class="card" id="main-chart-card"></div>';
+    var ins = SS.insights(state, today()).slice(0, 3);
+    if (ins.length) html += '<div class="card"><div class="card-head"><div><h2>Insights</h2><p class="sub">What changed, and where it\'s heading.</p></div><button class="link-btn" data-go="insights">See all</button></div>' + ins.map(insightHTML).join("") + "</div>";
+    html += '<div class="card"><div class="card-head"><div><h2>Imported timeframes</h2><p class="sub">Every source and the dates it covers. Gaps are dates nothing has been imported for yet.</p></div></div>' + timelineHTML(sources()) + "</div>";
+    return html;
+  }
+  function wireOverview() {
+    var root = $("#view");
+    wireRange(root);
+    wireCommon(root);
+    $$(".tile", root).forEach(function (t) { t.addEventListener("click", function () { ui.kind = t.getAttribute("data-kind"); render(); }); });
+    var card = $("#main-chart-card");
+    if (card) renderKindChart(card, ui.kind, rangeDates(), null);
+  }
+  function wireCommon(root) {
+    $$('[data-action="import"]', root).forEach(function (b) { b.addEventListener("click", function () { openImport(); }); });
+    $$('[data-action="sample"]', root).forEach(function (b) { b.addEventListener("click", function () { state = SS.sampleState(today()); save(); render(); toast("Sample data loaded. Import your own files any time."); }); });
+    $$('[data-action="clear-sample"]', root).forEach(function (b) { b.addEventListener("click", clearSample); });
+    $$("[data-go]", root).forEach(function (b) { b.addEventListener("click", function () { go(b.getAttribute("data-go")); }); });
+    $$("[data-source]", root).forEach(function (b) { b.addEventListener("click", function () { go("source", { sourceId: b.getAttribute("data-source") }); }); });
+    $$('[data-insight-action="import"]', root).forEach(function (b) { b.addEventListener("click", function () { openImport(b.getAttribute("data-source-id")); }); });
+  }
+  function clearSample() {
+    sources().forEach(function (s) { if (s.sample) SS.removeSource(state, s.id); });
+    state.sample = false;
+    if (!Object.keys(state.sources).length) { var keep = state.reminders, prefs = state.prefs; state = SS.emptyState(); state.reminders = keep; state.prefs = prefs; }
+    save(); render();
+  }
+
+  // The main chart for one kind: stacked by source for adding kinds,
+  // one line per source for the rest, with the trajectory ahead.
+  function renderKindChart(card, kind, rd, onlySource) {
+    var agg = SS.KINDS[kind].agg;
+    var filter = onlySource ? function (s) { return s.sourceId === onlySource; } : null;
+    var kb = SS.kindBuckets(state, kind, rd.start, rd.end, rd.grain, filter);
+    var per = kb.per.filter(function (p) { return p.buckets.some(function (b) { return b.value != null; }); });
+    var title = kindLabel(kind);
+    var fcBuckets = [], fcStart = 0;
+    if (agg === "sum") {
+      // Forecast the next few buckets from full weeks (or months), drawn
+      // after the last real bucket.
+      var vals = kb.total.map(function (b) { return b.value; });
+      var lastFull = kb.total.length - 1;
+      if (lastFull >= 0 && kb.total[lastFull].end > rd.end) lastFull--;
+      var hist = vals.slice(0, lastFull + 1).filter(function (v) { return v != null; });
+      var horizon = rd.grain === "day" ? Math.min(14, Math.max(7, Math.round(rd.days / 3))) : rd.grain === "week" ? 6 : 3;
+      var fc = hist.length >= 4 ? SS.forecast(hist, horizon) : null;
+      if (fc) {
+        fcStart = lastFull + 1;
+        var k = SS.nextBucket(kb.total[lastFull].start, rd.grain);
+        fc.points.forEach(function (p) { fcBuckets.push({ start: k, end: rd.grain === "week" ? SS.addDays(k, 6) : rd.grain === "month" ? SS.monthEnd(k) : k, mean: p.mean, lo: p.lo, hi: p.hi }); k = SS.nextBucket(k, rd.grain); });
+      }
+    }
+    var series = per.map(function (p) { return { name: p.source.name + (onlySource ? "" : ""), color: color(p.source), values: p.buckets.map(function (b) { return b.value; }), est: p.buckets.map(function (b) { return b.estimated; }), sourceId: p.source.id }; });
+    var html = '<div class="card-head"><div><h2>' + esc(title) + '</h2><p class="sub">' + esc(grainText(rd.grain)) + (fcBuckets.length ? ", with the forecast ahead" : "") + '</p></div><div class="chart-actions"><button class="ghost-btn small" data-toggle-table>' + (ui.showTable ? "Show chart" : "Show table") + "</button></div></div>";
+    if (!series.length) { card.innerHTML = html + '<p class="muted">No ' + esc(title.toLowerCase()) + " in this range.</p>"; return; }
+    html += '<div class="chart" id="kind-chart"></div>';
+    var legend = series.length > 1 ? series.map(function (s) { return '<span><i class="sw" style="background:' + s.color + '"></i>' + esc(s.name) + "</span>"; }).join("") : "";
+    if (fcBuckets.length) legend += '<span><i class="sw dash"></i>Forecast</span><span><i class="sw" style="background:var(--band)"></i>Likely range</span>';
+    if (series.some(function (s) { return s.est.some(Boolean); })) legend += '<span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--text-3) 0 2px,transparent 2px 4px)"></i>Spread from a weekly or monthly total</span>';
+    html += legend ? '<div class="legend">' + legend + "</div>" : "";
+    card.innerHTML = html;
+    var host = $("#kind-chart", card);
+    if (ui.showTable) host.innerHTML = tableHTML(kb.total, series, kind, fcBuckets);
+    else if (agg === "sum") barChart(host, { buckets: kb.total, series: series, forecast: fcBuckets, forecastStart: fcStart, kind: kind, grain: rd.grain });
+    else lineChart(host, { buckets: kb.total, series: series, kind: kind, grain: rd.grain });
+    $("[data-toggle-table]", card).addEventListener("click", function () { ui.showTable = !ui.showTable; renderKindChart(card, kind, rd, onlySource); });
+  }
+  function grainText(g) { return g === "day" ? "Per day" : g === "week" ? "Per week" : "Per month"; }
+  function bucketLabel(b, grain) {
+    if (grain === "day") return SS.fmtDate(b.start, true);
+    if (grain === "month") return SS.fmtDate(b.start, true).replace(/ \d+,/, ",");
+    return "Week of " + SS.fmtDate(b.start, true);
+  }
+  function tableHTML(buckets, series, kind, fc) {
+    var rows = buckets.map(function (b, i) {
+      return "<tr><td>" + esc(bucketLabel(b, uiGrain())) + "</td>" + (series.length > 1 ? series.map(function (s) { return '<td class="num">' + esc(s.values[i] == null ? "" : fmt(s.values[i], kind)) + "</td>"; }).join("") : "") + '<td class="num"><b>' + esc(b.value == null ? "" : fmt(b.value, kind)) + "</b>" + (b.estimated ? " *" : "") + "</td></tr>";
+    }).reverse();
+    var fcRows = (fc || []).map(function (p) { return '<tr class="faint"><td>' + esc(bucketLabel(p, uiGrain())) + ", forecast</td>" + (series.length > 1 ? series.map(function () { return "<td></td>"; }).join("") : "") + '<td class="num">' + esc(fmt(p.mean, kind)) + " (" + esc(fmt(p.lo, kind)) + " to " + esc(fmt(p.hi, kind)) + ")</td></tr>"; }).reverse();
+    return '<div class="table-wrap"><table class="data"><thead><tr><th>Date</th>' + (series.length > 1 ? series.map(function (s) { return '<th class="num">' + esc(s.name) + "</th>"; }).join("") : "") + '<th class="num">Total</th></tr></thead><tbody>' + fcRows.join("") + rows.join("") + "</tbody></table></div>" + (buckets.some(function (b) { return b.estimated; }) ? '<p class="small faint">* Spread evenly from a weekly or monthly total.</p>' : "");
+  }
+  function uiGrain() { return rangeDates().grain; }
+
+  // ------------------------------------------------------------ charts
+  var NS = "http://www.w3.org/2000/svg";
+  // Four even steps of a round size (1, 2, 5 times a power of ten), so
+  // the axis reads 0, 50, 100, 150, 200 and never 63 or 188.
+  function niceStep(v) {
+    var p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
+  }
+  function niceMax(v) {
+    if (!(v > 0)) return 4;
+    var step = niceStep(v / 4);
+    if (step < 1 && v >= 1) step = 1;
+    return step * Math.ceil(v / step - 1e-9);
+  }
+  function ticks(max) {
+    var step = niceStep(max / 4), out = [];
+    if (step < 1 && max >= 1) step = 1;
+    for (var v = 0; v <= max + 1e-9; v += step) out.push(Math.round(v * 1e6) / 1e6);
+    return out;
+  }
+  function xLabelIdx(n, maxLabels) {
+    var step = Math.max(1, Math.ceil(n / maxLabels)), out = [];
+    for (var i = 0; i < n; i += step) out.push(i);
+    return out;
+  }
+  function shortLabel(b, grain) {
+    if (grain === "month") return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+b.start.slice(5, 7) - 1] + (b.start.slice(5, 7) === "01" ? " " + b.start.slice(2, 4) : "");
+    return SS.fmtDate(b.start).replace(/, \d{4}$/, "");
+  }
+
+  // Stacked bars (one segment per source, 2px surface gap between
+  // segments, rounded data end), then the forecast as a dashed line with
+  // its likely range as a band. Hover or touch shows a tooltip.
+  function barChart(host, o) {
+    var W = host.clientWidth || 600, H = Math.max(200, Math.min(300, Math.round(W * 0.45)));
+    var padL = 40, padR = 8, padT = 10, padB = 24;
+    var n = o.buckets.length, m = (o.forecast || []).length;
+    // The forecast starts at the first bucket that isn't over yet, so an
+    // unfinished week shows its bar so far with where it's heading.
+    var f0 = m ? (o.forecastStart == null ? n : o.forecastStart) : n, slots = Math.max(n, f0 + m);
+    var maxV = 0;
+    o.buckets.forEach(function (b) { if (b.value > maxV) maxV = b.value; });
+    (o.forecast || []).forEach(function (f) { if (f.hi > maxV) maxV = f.hi; });
+    var max = niceMax(maxV * 1.05);
+    var cw = (W - padL - padR) / slots, bw = Math.max(2, Math.min(28, cw * 0.68));
+    var y = function (v) { return padT + (H - padT - padB) * (1 - v / max); };
+    var x = function (i) { return padL + cw * i + cw / 2; };
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": kindLabel(o.kind) + " chart" });
+    var g = el("g", { "class": "grid" });
+    ticks(max).forEach(function (t) {
+      g.appendChild(el("line", { x1: padL, x2: W - padR, y1: y(t), y2: y(t) }));
+      var tx = el("text", { x: padL - 6, y: y(t) + 3.5, "text-anchor": "end" }); tx.textContent = fmt(t, o.kind); svg.appendChild(tx);
+    });
+    svg.appendChild(g);
+    // estimated-pattern
+    var defs = el("defs");
+    var pat = el("pattern", { id: "est", width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+    pat.appendChild(el("rect", { width: 4, height: 4, fill: "var(--panel)", opacity: "0.55" }));
+    pat.appendChild(el("line", { x1: 0, y1: 0, x2: 0, y2: 4, stroke: "var(--panel)", "stroke-width": 1.6 }));
+    defs.appendChild(pat); svg.appendChild(defs);
+    o.buckets.forEach(function (b, i) {
+      var acc = 0, segs = [];
+      o.series.forEach(function (s) { var v = s.values[i]; if (v > 0) { segs.push({ v: v, s: s, est: s.est[i] }); } });
+      segs.forEach(function (sg, j) {
+        var y0 = y(acc), y1 = y(acc + sg.v), top = j === segs.length - 1;
+        var h = Math.max(0.5, y0 - y1 - (j > 0 ? 2 : 0));
+        var yy = y1 + (j > 0 ? 0 : 0);
+        var path = top ? roundTop(x(i) - bw / 2, yy, bw, h, Math.min(4, bw / 2, h)) : "M" + (x(i) - bw / 2) + "," + yy + "h" + bw + "v" + h + "h" + (-bw) + "z";
+        svg.appendChild(el("path", { d: path, fill: sg.s.color }));
+        if (sg.est) svg.appendChild(el("path", { d: path, fill: "url(#est)" }));
+        acc += sg.v;
+      });
+    });
+    // forecast
+    if (m) {
+      var li = f0 - 1, lastX = li >= 0 ? x(li) : padL, lastY = li >= 0 && o.buckets[li].value != null ? y(o.buckets[li].value) : null;
+      var band = "M" + o.forecast.map(function (f, j) { return x(f0 + j) + "," + y(f.hi); }).join("L") + "L" + o.forecast.slice().reverse().map(function (f, j) { return x(f0 + m - 1 - j) + "," + y(f.lo); }).join("L") + "Z";
+      svg.appendChild(el("path", { d: band, fill: "var(--band)" }));
+      var line = (lastY != null ? "M" + lastX + "," + lastY + "L" : "M") + o.forecast.map(function (f, j) { return x(f0 + j) + "," + y(f.mean); }).join("L");
+      svg.appendChild(el("path", { d: line, fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-dasharray": "5 4", "stroke-linecap": "round" }));
+      o.forecast.forEach(function (f, j) { svg.appendChild(el("circle", { cx: x(f0 + j), cy: y(f.mean), r: 2.5, fill: "var(--accent)" })); });
+    }
+    svg.appendChild(el("line", { "class": "base", x1: padL, x2: W - padR, y1: y(0), y2: y(0) }));
+    var all = o.buckets.concat((o.forecast || []).slice(n - f0));
+    xLabelIdx(all.length, Math.max(3, Math.floor(W / 70))).forEach(function (i) {
+      var t = el("text", { x: x(i), y: H - 6, "text-anchor": "middle" }); t.textContent = shortLabel(all[i], o.grain); svg.appendChild(t);
+    });
+    host.innerHTML = ""; host.appendChild(svg);
+    hover(host, svg, slots, function (i) { return x(i); }, cw, function (i) {
+      if (i < n) {
+        var b = o.buckets[i], fi = i - f0;
+        var rows = o.series.filter(function (s) { return s.values[i] != null; }).map(function (s) { return [s.name, fmt(s.values[i], o.kind), s.color]; });
+        return { title: bucketLabel(b, o.grain), rows: o.series.length > 1 ? rows.concat([["Total", fmt(b.value, o.kind), null]]) : [[kindLabel(o.kind), fmt(b.value, o.kind), o.series[0] && o.series[0].color]], note: b.estimated ? "Spread evenly from a weekly or monthly total." : (b.end > today() ? "This period isn't over yet." + (fi >= 0 && o.forecast[fi] ? " Heading for about " + fmt(o.forecast[fi].mean, o.kind) + "." : "") : "") };
+      }
+      var f = o.forecast[i - f0];
+      return { title: bucketLabel(f, o.grain), rows: [["Forecast", fmt(f.mean, o.kind), null], ["Likely range", fmt(f.lo, o.kind) + " to " + fmt(f.hi, o.kind), null]], note: "From the trend so far. It updates with every import." };
+    });
+  }
+  function roundTop(x, y, w, h, r) {
+    return "M" + x + "," + (y + h) + "V" + (y + r) + "Q" + x + "," + y + " " + (x + r) + "," + y + "H" + (x + w - r) + "Q" + (x + w) + "," + y + " " + (x + w) + "," + (y + r) + "V" + (y + h) + "Z";
+  }
+  function lineChart(host, o) {
+    var W = host.clientWidth || 600, H = Math.max(190, Math.min(280, Math.round(W * 0.42)));
+    var padL = 40, padR = 10, padT = 10, padB = 24, n = o.buckets.length;
+    var lo = Infinity, hi = -Infinity;
+    o.series.forEach(function (s) { s.values.forEach(function (v) { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }); });
+    if (!isFinite(lo)) { lo = 0; hi = 1; }
+    var inv = !!SS.KINDS[o.kind].lowerIsBetter;
+    var min = inv ? Math.max(0, Math.floor(lo * 0.9)) : 0, max = niceMax(hi * 1.08);
+    if (max <= min) max = min + 1;
+    var y = function (v) { var t = (v - min) / (max - min); return inv ? padT + (H - padT - padB) * t : padT + (H - padT - padB) * (1 - t); };
+    var cw = (W - padL - padR) / Math.max(1, n - 1);
+    var x = function (i) { return padL + (n === 1 ? (W - padL - padR) / 2 : cw * i); };
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": kindLabel(o.kind) + " chart" });
+    var g = el("g", { "class": "grid" });
+    (min === 0 ? ticks(max).map(function (v) { return v / max; }) : [0, 0.25, 0.5, 0.75, 1]).forEach(function (f) {
+      var v = min + (max - min) * f;
+      g.appendChild(el("line", { x1: padL, x2: W - padR, y1: y(v), y2: y(v) }));
+      var tx = el("text", { x: padL - 6, y: y(v) + 3.5, "text-anchor": "end" }); tx.textContent = fmt(v, o.kind); svg.appendChild(tx);
+    });
+    svg.appendChild(g);
+    o.series.forEach(function (s) {
+      var d = "", pen = false;
+      s.values.forEach(function (v, i) { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i) + "," + y(v); pen = true; });
+      svg.appendChild(el("path", { d: d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      var lastI = -1; s.values.forEach(function (v, i) { if (v != null) lastI = i; });
+      if (lastI >= 0) svg.appendChild(el("circle", { cx: x(lastI), cy: y(s.values[lastI]), r: 4, fill: s.color, stroke: "var(--panel)", "stroke-width": 2 }));
+    });
+    xLabelIdx(n, Math.max(3, Math.floor(W / 70))).forEach(function (i) { var t = el("text", { x: x(i), y: H - 6, "text-anchor": "middle" }); t.textContent = shortLabel(o.buckets[i], o.grain); svg.appendChild(t); });
+    host.innerHTML = ""; host.appendChild(svg);
+    hover(host, svg, n, x, cw || 20, function (i) {
+      return { title: bucketLabel(o.buckets[i], o.grain), rows: o.series.filter(function (s) { return s.values[i] != null; }).map(function (s) { return [s.name, fmt(s.values[i], o.kind), s.color]; }), note: inv ? "Lower is better." : "" };
+    }, true);
+  }
+  // Crosshair + tooltip; hit targets are whole columns, bigger than the marks.
+  function hover(host, svg, slots, xOf, cw, content, crosshair) {
+    var tip = document.createElement("div"); tip.className = "tooltip"; tip.hidden = true; host.appendChild(tip);
+    var rule = el("line", { y1: 0, y2: svg.viewBox.baseVal.height - 24, stroke: "var(--hairline-strong)", "stroke-width": 1, visibility: "hidden" });
+    svg.appendChild(rule);
+    function show(clientX) {
+      var r = svg.getBoundingClientRect(), scale = svg.viewBox.baseVal.width / r.width;
+      var px = (clientX - r.left) * scale, best = 0, bd = Infinity;
+      for (var i = 0; i < slots; i++) { var d = Math.abs(xOf(i) - px); if (d < bd) { bd = d; best = i; } }
+      var c = content(best);
+      tip.innerHTML = '<div class="tt-date">' + esc(c.title) + "</div>" + c.rows.map(function (rw) { return '<div class="tt-row"><span>' + (rw[2] ? '<i class="sw" style="background:' + rw[2] + '"></i>' : "") + esc(rw[0]) + "</span><b>" + esc(rw[1]) + "</b></div>"; }).join("") + (c.note ? '<div class="tt-note">' + esc(c.note) + "</div>" : "");
+      tip.hidden = false;
+      var left = xOf(best) / scale + 12, w = tip.offsetWidth;
+      if (left + w > r.width) left = xOf(best) / scale - w - 12;
+      tip.style.left = Math.max(0, left) + "px"; tip.style.top = "6px";
+      rule.setAttribute("x1", xOf(best)); rule.setAttribute("x2", xOf(best)); rule.setAttribute("visibility", "visible");
+    }
+    function hide() { tip.hidden = true; rule.setAttribute("visibility", "hidden"); }
+    svg.addEventListener("pointermove", function (e) { show(e.clientX); });
+    svg.addEventListener("pointerdown", function (e) { show(e.clientX); });
+    svg.addEventListener("pointerleave", hide);
+    svg.addEventListener("touchmove", function (e) { if (e.touches[0]) show(e.touches[0].clientX); }, { passive: true });
+    svg.addEventListener("touchend", function () { setTimeout(hide, 1600); });
+  }
+  function el(tag, attrs) { var e = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; }
+  function sparkSVG(values, stroke) {
+    var v = values.map(function (x) { return x == null ? null : x; }), known = v.filter(function (x) { return x != null; });
+    if (known.length < 2) return '<svg class="spark" viewBox="0 0 64 24" aria-hidden="true"></svg>';
+    var max = Math.max.apply(null, known), min = Math.min.apply(null, known); if (max === min) { max += 1; }
+    var d = "", pen = false;
+    v.forEach(function (x, i) { if (x == null) { pen = false; return; } d += (pen ? "L" : "M") + (i / (v.length - 1) * 62 + 1).toFixed(1) + "," + (22 - (x - min) / (max - min) * 20).toFixed(1); pen = true; });
+    return '<svg class="spark" viewBox="0 0 64 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  // Coverage timeline: one row per source, segments where it has data.
+  function timelineHTML(list, perSeries) {
+    var rows = [], lo = null, hi = null;
+    list.forEach(function (src) {
+      var sers = perSeries ? perSeries.filter(function (s) { return s.sourceId === src.id; }) : seriesOf(src.id);
+      if (!sers.length) return;
+      var runs = [];
+      if (perSeries) sers.forEach(function (s) { rows.push({ name: s.metric, color: color(src), runs: SS.coverage(s).runs }); });
+      else {
+        // Union of the source's series.
+        var merged = { points: {}, periods: [] };
+        sers.forEach(function (s) { Object.keys(s.points).forEach(function (d) { merged.points[d] = 1; }); merged.periods = merged.periods.concat(s.periods || []); });
+        rows.push({ name: src.name, color: color(src), runs: SS.coverage(merged).runs, id: src.id });
+      }
+    });
+    rows.forEach(function (r) { r.runs.forEach(function (x) { if (!lo || x.start < lo) lo = x.start; if (!hi || x.end > hi) hi = x.end; }); });
+    if (!rows.length || !lo) return '<p class="muted">Nothing imported yet.</p>';
+    if (hi < today()) hi = today();
+    var span = Math.max(1, SS.diffDays(lo, hi));
+    var html = '<div class="timeline">' + rows.map(function (r) {
+      return '<div class="tl-row"><span class="tl-name">' + (r.id ? '<button class="link-btn" style="color:var(--text-2);font-weight:500" data-source="' + r.id + '">' + esc(r.name) + "</button>" : esc(r.name)) + '</span><span class="tl-track">' + r.runs.map(function (x) {
+        var l = SS.diffDays(lo, x.start) / span * 100, w = (SS.diffDays(x.start, x.end) + 1) / span * 100;
+        return '<i class="tl-seg' + (x.type === "period" ? " period" : "") + '" style="left:' + l.toFixed(2) + "%;width:" + Math.max(0.6, w).toFixed(2) + "%;background:" + r.color + '" title="' + esc(SS.fmtRange(x.start, x.end) + (x.type === "period" ? ", weekly or monthly totals" : "")) + '"></i>';
+      }).join("") + "</span></div>";
+    }).join("") + '<div class="tl-axis"><span>' + esc(SS.fmtDate(lo, true)) + "</span><span>" + esc(SS.fmtDate(hi, true)) + "</span></div></div>";
+    return html;
+  }
+
+  // ---------------------------------------------------------- insights
+  function insightHTML(i) {
+    var src = i.sourceId && state.sources[i.sourceId];
+    return '<div class="insight ' + i.tone + '"><span class="ico" aria-hidden="true">' + (I[i.tone] || I.info) + '</span><div><h3>' + esc(i.title) + "</h3><p>" + esc(i.body) + "</p>" +
+      (i.action === "import" && src ? '<p style="margin-top:6px"><button class="link-btn" data-insight-action="import" data-source-id="' + src.id + '">Import ' + esc(src.name) + "</button></p>" : "") + "</div></div>";
+  }
+  function viewInsights() {
+    if (!hasData()) return emptyView();
+    var list = SS.insights(state, today());
+    var html = sampleBanner();
+    html += '<div class="card"><h2>Trajectory</h2><p class="sub">The running total so far, and where the current trend takes it over the next 12 weeks.</p><div class="toolbar" style="margin:0 0 6px"><div class="seg" role="group" aria-label="Metric">' + SS.kindsPresent(state).filter(function (k) { return SS.KINDS[k].agg === "sum"; }).map(function (k) { return '<button type="button" data-traj="' + k + '" aria-pressed="' + (k === (ui.trajKind || ui.kind)) + '">' + esc(kindLabel(k)) + "</button>"; }).join("") + '</div></div><div class="chart" id="traj"></div><div class="legend" id="traj-legend"></div><p class="small muted" id="traj-note" style="margin:8px 0 0"></p></div>';
+    html += '<div class="card"><h2>What the numbers say</h2><p class="sub">Worked out on this device from everything you\'ve imported.</p>' + (list.length ? list.map(insightHTML).join("") : '<p class="muted">Import a few weeks of data and insights show up here.</p>') + "</div>";
+    return html;
+  }
+  function wireInsights() {
+    var root = $("#view");
+    wireCommon(root);
+    var kinds = SS.kindsPresent(state).filter(function (k) { return SS.KINDS[k].agg === "sum"; });
+    if (!kinds.length) return;
+    if (!ui.trajKind || kinds.indexOf(ui.trajKind) < 0) ui.trajKind = kinds.indexOf(ui.kind) >= 0 ? ui.kind : kinds[0];
+    $$("[data-traj]", root).forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-traj") === ui.trajKind);
+      b.addEventListener("click", function () { ui.trajKind = b.getAttribute("data-traj"); wireInsights(); });
+    });
+    trajectory($("#traj"), ui.trajKind);
+  }
+  // Cumulative line, then the forecast's middle line with its band, and
+  // the next milestone marked where the middle line crosses it.
+  function trajectory(host, kind) {
+    var span = SS.dataSpan(state, function (s) { return s.kind === kind; });
+    if (!span.start) { host.innerHTML = ""; return; }
+    var end = span.end < today() ? span.end : today();
+    var start = SS.diffDays(span.start, end) > 730 ? SS.addDays(end, -730) : span.start;
+    var before = SS.sumKind(state, kind, span.start, SS.addDays(start, -1));
+    var kb = SS.kindBuckets(state, kind, start, end, "week");
+    var weeks = kb.total.slice(); if (weeks.length && weeks[weeks.length - 1].end > end) weeks.pop();
+    var cum = [], acc = before;
+    kb.total.forEach(function (b) { acc += b.value || 0; cum.push({ start: b.start, end: b.end, v: acc }); });
+    var fc = SS.forecast(weeks.map(function (w) { return w.value; }).filter(function (v) { return v != null; }), 12);
+    var proj = [];
+    if (fc) {
+      var base = weeks.length ? cum[weeks.length - 1].v : acc, lo = base, hi = base, mid = base, k = weeks.length ? SS.nextBucket(weeks[weeks.length - 1].start, "week") : end;
+      fc.points.forEach(function (p) { mid += p.mean; lo += p.lo; hi += p.hi; proj.push({ start: k, mid: mid, lo: lo, hi: hi }); k = SS.addDays(k, 7); });
+    }
+    var all = cum.length + proj.length;
+    var W = host.clientWidth || 600, H = Math.max(200, Math.min(300, Math.round(W * 0.45))), padL = 44, padR = 12, padT = 12, padB = 24;
+    var max = niceMax(Math.max(cum.length ? cum[cum.length - 1].v : 0, proj.length ? proj[proj.length - 1].hi : 0) * 1.05);
+    var x = function (i) { return padL + (W - padL - padR) * (all <= 1 ? 0.5 : i / (all - 1)); };
+    var y = function (v) { return padT + (H - padT - padB) * (1 - v / max); };
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": "Running total of " + kindLabel(kind).toLowerCase() });
+    var g = el("g", { "class": "grid" });
+    ticks(max).forEach(function (t) { g.appendChild(el("line", { x1: padL, x2: W - padR, y1: y(t), y2: y(t) })); var tx = el("text", { x: padL - 6, y: y(t) + 3.5, "text-anchor": "end" }); tx.textContent = fmt(t, kind); svg.appendChild(tx); });
+    svg.appendChild(g);
+    var n = cum.length;
+    if (proj.length) {
+      var bi = weeks.length - 1;
+      var band = "M" + x(bi) + "," + y(cum[bi].v) + "L" + proj.map(function (p, j) { return x(bi + 1 + j) + "," + y(p.hi); }).join("L") + "L" + proj.slice().reverse().map(function (p, j) { return x(bi + proj.length - j) + "," + y(p.lo); }).join("L") + "L" + x(bi) + "," + y(cum[bi].v) + "Z";
+      svg.appendChild(el("path", { d: band, fill: "var(--band)" }));
+      svg.appendChild(el("path", { d: "M" + x(bi) + "," + y(cum[bi].v) + "L" + proj.map(function (p, j) { return x(bi + 1 + j) + "," + y(p.mid); }).join("L"), fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-dasharray": "5 4", "stroke-linecap": "round" }));
+    }
+    svg.appendChild(el("path", { d: "M" + cum.map(function (c, i) { return x(i) + "," + y(c.v); }).join("L"), fill: "none", stroke: "var(--accent)", "stroke-width": 2.2, "stroke-linejoin": "round" }));
+    if (n) svg.appendChild(el("circle", { cx: x(n - 1), cy: y(cum[n - 1].v), r: 4, fill: "var(--accent)", stroke: "var(--panel)", "stroke-width": 2 }));
+    var ms = fc && SS.nextMilestone(weeks.length ? cum[weeks.length - 1].v : acc, fc.points, end);
+    if (ms && ms.date && ms.target <= max) {
+      svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y(ms.target), y2: y(ms.target), stroke: "var(--text-3)", "stroke-dasharray": "2 3" }));
+      var mt = el("text", { x: W - padR, y: y(ms.target) - 5, "text-anchor": "end" }); mt.textContent = fmt(ms.target, kind) + " around " + SS.fmtDate(ms.date); mt.setAttribute("style", "fill:var(--text-2);font-weight:600"); svg.appendChild(mt);
+    }
+    svg.appendChild(el("line", { "class": "base", x1: padL, x2: W - padR, y1: y(0), y2: y(0) }));
+    var labels = cum.map(function (c) { return { start: c.start }; }).concat(proj.map(function (p) { return { start: p.start }; }));
+    xLabelIdx(all, Math.max(3, Math.floor(W / 80))).forEach(function (i) { var t = el("text", { x: x(i), y: H - 6, "text-anchor": "middle" }); t.textContent = shortLabel(labels[i], "week"); svg.appendChild(t); });
+    host.innerHTML = ""; host.appendChild(svg);
+    hover(host, svg, all, x, 10, function (i) {
+      if (i < n) return { title: "Week of " + SS.fmtDate(cum[i].start, true), rows: [["Running total", fmt(cum[i].v, kind), "var(--accent)"], ["That week", fmt(kb.total[i].value || 0, kind), null]], note: "" };
+      var p = proj[i - n];
+      return { title: "Week of " + SS.fmtDate(p.start, true), rows: [["Forecast total", fmt(p.mid, kind), null], ["Likely range", fmt(p.lo, kind) + " to " + fmt(p.hi, kind), null]], note: "Projected from the trend so far." };
+    }, true);
+    $("#traj-legend").innerHTML = '<span><i class="sw line" style="background:var(--accent)"></i>Running total</span>' + (proj.length ? '<span><i class="sw dash"></i>Forecast</span><span><i class="sw" style="background:var(--band)"></i>Likely range</span>' : "");
+    var total = n ? cum[n - 1].v : 0;
+    $("#traj-note").textContent = fc
+      ? fmt(total, kind) + " " + kindLabel(kind).toLowerCase() + " so far. In 12 weeks the forecast lands around " + fmt(proj[proj.length - 1].mid, kind) + " (likely " + fmt(proj[proj.length - 1].lo, kind) + " to " + fmt(proj[proj.length - 1].hi, kind) + ")." + (ms && ms.date ? " Next milestone: " + fmt(ms.target, kind) + " around " + SS.fmtDate(ms.date, true) + "." : "")
+      : "A forecast needs at least four weeks of data.";
+  }
+
+  // ----------------------------------------------------------- sources
+  var KIND_NAMES = { appstore: "App Store", chrome: "Chrome Web Store", searchconsole: "Search Console", ga4: "Google Analytics", cloudflare: "Cloudflare", store: "Sales", custom: "Custom" };
+  function latestOf(src) { var r = SS.rangeOf(seriesOf(src.id)); return r.end; }
+  function viewSources() {
+    var list = sources();
+    if (!list.length) return emptyView();
+    var rd = rangeDates();
+    var html = sampleBanner() + '<div class="card"><div class="card-head"><div><h2>Your sources</h2><p class="sub">Apps, sites, extensions, and stores. Tap one for its charts, timeframes, and reminders.</p></div></div>';
+    html += list.map(function (src) {
+      var sers = seriesOf(src.id), main = sers.filter(function (s) { return s.agg === "sum"; })[0] || sers[0];
+      var spark = main ? SS.buckets(main, rd.start, rd.end, rd.grain === "day" ? "day" : "week").map(function (b) { return b.value; }) : [];
+      var latest = latestOf(src);
+      return '<button class="source-row" data-source="' + src.id + '"><i class="dot" style="background:' + color(src) + '"></i><span class="s-main"><span class="s-name">' + esc(src.name) + "</span>" +
+        '<span class="s-meta">' + esc(KIND_NAMES[src.kind] || "Custom") + (latest ? " \u00b7 data through " + esc(SS.fmtDate(latest)) : "") + (src.sample ? ' <span class="pill sample">Sample</span>' : "") + (src.auto ? ' <span class="pill auto">Syncs</span>' : "") + "</span></span>" + sparkSVG(spark, color(src)) + '<span class="chev">' + I.chev + "</span></button>";
+    }).join("") + "</div>";
+    html += '<div class="card"><h2>Recent imports</h2><p class="sub">Each file you\'ve brought in. Overlapping dates are replaced by the newest file, never added twice.</p>' + importHistoryHTML(null, 12) + "</div>";
+    return html;
+  }
+  function wireSources() { wireCommon($("#view")); }
+  function importHistoryHTML(sourceId, limit) {
+    var list = state.imports.filter(function (i) { return !sourceId || i.sources.indexOf(sourceId) >= 0; }).slice(0, limit || 20);
+    if (!list.length) return '<p class="muted">No imports yet.</p>';
+    return list.map(function (i) {
+      return '<div class="list-item"><div class="grow"><div><b>' + esc(i.label || i.format) + '</b></div><div class="small muted">' + esc(i.start ? SS.fmtRange(i.start, i.end) : "Snapshot") + " \u00b7 " + (i.added || 0) + " new, " + (i.updated || 0) + " updated \u00b7 " + esc(relTime(i.at)) + (i.file ? " \u00b7 " + esc(i.file) : "") + "</div></div></div>";
+    }).join("");
+  }
+
+  function viewSource(src) {
+    var sers = seriesOf(src.id).sort(function (a, b) { return SS.KINDS[a.kind].order - SS.KINDS[b.kind].order; });
+    var rd = rangeDates();
+    var html = '<button class="back-link" data-go="sources">' + I.back + "Sources</button>";
+    html += '<div class="toolbar">' + rangeSeg() + '<span class="row">' + (src.sample ? '<span class="pill sample">Sample</span>' : "") + '<button class="primary-btn small" data-refresh>' + I.plus + "Import new data</button></span></div>";
+    html += sers.map(function (s) { return '<div class="card" data-series-card="' + s.id + '"></div>'; }).join("");
+    // Timeframes: each import's own total, so a new export can be compared with earlier ones.
+    var periodsByKind = {};
+    sers.forEach(function (s) { if (s.agg === "sum") periodsByKind[s.kind] = 1; });
+    var pk = Object.keys(periodsByKind)[0];
+    var periods = pk ? SS.importPeriods(state, src.id, pk) : [];
+    html += '<div class="card"><h2>Imported timeframes</h2><p class="sub">Where each metric has data. Lighter bars are weekly or monthly totals.</p>' + timelineHTML([src], sers) + "</div>";
+    if (periods.length > 1) {
+      var maxPD = Math.max.apply(null, periods.map(function (p) { return p.perDay; })) || 1;
+      html += '<div class="card"><h2>Timeframes compared</h2><p class="sub">' + esc(kindLabel(pk)) + " in each file you imported, per day so different lengths compare fairly.</p><div class=\"periods\">" + periods.map(function (p, i) {
+        var prev = periods[i - 1], ch = prev && prev.perDay ? (p.perDay - prev.perDay) / prev.perDay : null;
+        return '<div class="pr"><span><b>' + esc(SS.fmtRange(p.start, p.end)) + '</b> <span class="faint small">' + p.days + " days</span></span><span>" + esc(fmt(p.total, pk)) + ' <span class="small muted">' + esc(SS.fmtNum(p.perDay, pk, { decimals: true, currency: currencyOf(pk) })) + " a day" + (ch != null ? ", " + esc(SS.fmtPct(ch)) : "") + '</span></span><span class="pr-bar"><i style="width:' + (p.perDay / maxPD * 100).toFixed(1) + "%;background:" + color(src) + '"></i></span></div>';
+      }).join("") + "</div></div>";
+    }
+    (state.tables[src.id] || []).forEach(function (t) {
+      html += '<div class="card"><h2>' + esc(t.title) + '</h2><p class="sub">' + esc(t.start ? SS.fmtRange(t.start, t.end) : "") + '</p><div class="table-wrap"><table class="data"><thead><tr>' + t.header.map(function (h, i) { return "<th" + (i ? ' class="num"' : "") + ">" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" + t.rows.slice(0, 25).map(function (r) { return "<tr>" + r.map(function (c, i) { return "<td" + (i ? ' class="num"' : "") + ">" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div></div>";
+    });
+    var rem = state.reminders.filter(function (r) { return r.sourceId === src.id; })[0];
+    html += '<div class="card"><h2>Reminder</h2><p class="sub">A notification when it\'s time to export a fresh file. Tapping it opens the export page.</p>' + reminderForm(rem, src.id) + "</div>";
+    html += '<div class="card"><h2>Import history</h2>' + importHistoryHTML(src.id, 20) + "</div>";
+    html += '<div class="card"><h2>About this source</h2><div class="field"><label for="src-name">Name</label><input id="src-name" value="' + esc(src.name) + '" maxlength="60"></div>' +
+      '<div class="field"><label for="src-page">Export page</label><input id="src-page" type="url" placeholder="https://" value="' + esc(src.exportUrl || (presetFor(src) || {}).url || "") + '"><span class="hint">Where "Import new data" and the reminder take you.</span></div>' +
+      '<div class="row"><button class="ghost-btn small" data-save-src>Save</button><span class="grow"></span><button class="danger-btn" data-delete-src>Delete source</button></div></div>';
+    return html;
+  }
+  function wireSource(src) {
+    var root = $("#view");
+    wireRange(root); wireCommon(root);
+    var rd = rangeDates();
+    seriesOf(src.id).forEach(function (s) {
+      var card = $('[data-series-card="' + s.id + '"]', root);
+      if (!card) return;
+      seriesCard(card, s, src, rd);
+    });
+    $("[data-refresh]", root).addEventListener("click", function () { refreshSource(src); });
+    $("[data-save-src]", root).addEventListener("click", function () {
+      src.name = $("#src-name").value.trim() || src.name;
+      var u = $("#src-page").value.trim();
+      src.exportUrl = /^https:\/\//i.test(u) ? u : null;
+      save(); render(); toast("Saved.");
+    });
+    $("[data-delete-src]", root).addEventListener("click", function () {
+      if (!confirm("Delete " + src.name + " and everything imported for it? This can't be undone.")) return;
+      SS.removeSource(state, src.id); syncReminders(); save(); go("sources");
+    });
+    wireReminderForm(root, src.id);
+  }
+  function seriesCard(card, s, src, rd) {
+    var b = SS.buckets(s, rd.start, rd.end, rd.grain);
+    var sum = s.agg === "sum" ? SS.sumKind({ series: (function () { var o = {}; o[s.id] = s; return o; })(), sources: state.sources }, s.kind, rd.start, rd.end) : null;
+    var lastVal = null; b.forEach(function (x) { if (x.value != null) lastVal = x.value; });
+    card.innerHTML = '<div class="card-head"><div><h2>' + esc(s.metric) + '</h2><p class="sub">' + esc(kindLabel(s.kind)) + (s.agg === "sum" ? " \u00b7 " + esc(fmt(sum, s.kind)) + " in this range" : lastVal != null ? " \u00b7 latest " + esc(fmt(lastVal, s.kind)) : "") + '</p></div><select aria-label="Counts as" data-kind-select>' + Object.keys(SS.KINDS).map(function (k) { return '<option value="' + k + '"' + (k === s.kind ? " selected" : "") + ">Counts as " + esc(SS.KINDS[k].label.toLowerCase()) + "</option>"; }).join("") + '</select></div><div class="chart"></div>' + (Object.keys(s.breakdown || {}).length ? breakdownHTML(s, rd) : "");
+    var host = $(".chart", card);
+    var series = [{ name: s.metric, color: color(src), values: b.map(function (x) { return x.value; }), est: b.map(function (x) { return x.estimated; }) }];
+    if (b.every(function (x) { return x.value == null; })) host.innerHTML = '<p class="muted">No data in this range.</p>';
+    else if (s.agg === "sum") barChart(host, { buckets: b, series: series, forecast: [], kind: s.kind, grain: rd.grain });
+    else lineChart(host, { buckets: b, series: series, kind: s.kind, grain: rd.grain });
+    var sel = $("[data-kind-select]", card);
+    sel.style.cssText = "border:1px solid var(--hairline-strong);background:var(--panel);border-radius:9px;padding:5px 8px;font-size:13px;max-width:52%";
+    sel.addEventListener("change", function () { s.kind = sel.value; s.agg = SS.KINDS[s.kind].agg; save(); render(); toast("Now counted as " + SS.KINDS[s.kind].label.toLowerCase() + "."); });
+  }
+  function breakdownHTML(s, rd) {
+    var totals = Object.keys(s.breakdown).map(function (k) {
+      var v = 0; Object.keys(s.breakdown[k]).forEach(function (d) { if (d >= rd.start && d <= rd.end) v += s.breakdown[k][d]; });
+      return [k, v];
+    }).sort(function (a, b) { return b[1] - a[1]; });
+    var all = totals.reduce(function (a, b) { return a + b[1]; }, 0) || 1;
+    return '<div class="periods" style="margin-top:12px">' + totals.slice(0, 8).map(function (t) { return '<div class="pr"><span>' + esc(t[0]) + "</span><span>" + esc(fmt(t[1], s.kind)) + ' <span class="small muted">' + Math.round(t[1] / all * 100) + '%</span></span><span class="pr-bar"><i style="width:' + (t[1] / all * 100).toFixed(1) + '%"></i></span></div>'; }).join("") + "</div>";
+  }
+
+  // ---------------------------------------------------------- reminders
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function reminderForm(rem, sourceId) {
+    var r = rem || { freq: "off", hour: 9, minute: 0, weekday: 2, day: 1 };
+    var id = sourceId || "all";
+    return '<div class="row" data-rem="' + id + '"><div class="field grow" style="margin:0"><span class="lbl">How often</span><select data-rem-freq><option value="off"' + (r.freq === "off" ? " selected" : "") + '>Off</option><option value="daily"' + (r.freq === "daily" ? " selected" : "") + '>Every day</option><option value="weekly"' + (r.freq === "weekly" ? " selected" : "") + '>Every week</option><option value="monthly"' + (r.freq === "monthly" ? " selected" : "") + ">Every month</option></select></div>" +
+      '<div class="field grow" style="margin:0" data-rem-weekday-wrap' + (r.freq === "weekly" ? "" : " hidden") + '><span class="lbl">On</span><select data-rem-weekday>' + DAYS.map(function (d, i) { return '<option value="' + (i + 1) + '"' + (r.weekday === i + 1 ? " selected" : "") + ">" + d + "</option>"; }).join("") + "</select></div>" +
+      '<div class="field grow" style="margin:0" data-rem-day-wrap' + (r.freq === "monthly" ? "" : " hidden") + '><span class="lbl">On day</span><select data-rem-day>' + Array.from({ length: 28 }, function (_, i) { return '<option value="' + (i + 1) + '"' + (r.day === i + 1 ? " selected" : "") + ">" + (i + 1) + "</option>"; }).join("") + "</select></div>" +
+      '<div class="field grow" style="margin:0" data-rem-time-wrap' + (r.freq === "off" ? " hidden" : "") + '><span class="lbl">At</span><input type="time" data-rem-time value="' + pad2(r.hour) + ":" + pad2(r.minute) + '"></div></div>' +
+      (native ? "" : '<p class="small faint" style="margin-top:8px">Reminders arrive as notifications in the Statstand app.</p>');
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function wireReminderForm(root, sourceId) {
+    var id = sourceId || "all";
+    var box = $('[data-rem="' + id + '"]', root);
+    if (!box) return;
+    function update() {
+      var freq = $("[data-rem-freq]", box).value;
+      $("[data-rem-weekday-wrap]", box).hidden = freq !== "weekly";
+      $("[data-rem-day-wrap]", box).hidden = freq !== "monthly";
+      $("[data-rem-time-wrap]", box).hidden = freq === "off";
+      state.reminders = state.reminders.filter(function (r) { return (r.sourceId || "all") !== id; });
+      if (freq !== "off") {
+        var t = ($("[data-rem-time]", box).value || "09:00").split(":");
+        state.reminders.push({ id: "r-" + id, sourceId: sourceId || null, freq: freq, hour: +t[0] || 0, minute: +t[1] || 0, weekday: +$("[data-rem-weekday]", box).value, day: +$("[data-rem-day]", box).value });
+      }
+      syncReminders(); save();
+    }
+    $$("select, input", box).forEach(function (e) { e.addEventListener("change", update); });
+  }
+  function syncReminders() {
+    post({
+      type: "reminders", items: state.reminders.map(function (r) {
+        var src = r.sourceId && state.sources[r.sourceId];
+        var latest = src ? latestOf(src) : null;
+        return {
+          id: r.id, sourceId: r.sourceId || "", freq: r.freq, hour: r.hour, minute: r.minute, weekday: r.weekday, day: r.day,
+          title: src ? "Time to update " + src.name : "Time to import your numbers",
+          body: src ? "Export a fresh file and share it to Statstand." + (latest ? " Newest data so far: " + SS.fmtDate(latest) + "." : "") : "Bring in this week's exports to keep your charts and forecasts current."
+        };
+      })
+    });
+  }
+
+  // ------------------------------------------------------------ import
+  // Where people export from. google: Google won't let anyone sign into
+  // a Google account inside an app's own browser, so those open in
+  // Safari, and the file comes back through the share sheet.
+  var PRESETS = [
+    { id: "asc", name: "App Store Connect", detail: "Sales and Trends", url: "https://appstoreconnect.apple.com/trends/sales", steps: ["Sign in and open Sales and Trends.", "Pick a date range, then choose Download (or Export) and CSV.", "Statstand catches the file and reads it.", "For daily numbers that update on their own, connect App Store Connect in Settings instead."] },
+    { id: "chrome", name: "Chrome Web Store", detail: "Developer dashboard", url: "https://chrome.google.com/webstore/devconsole", google: true, steps: ["Open your item and go to Analytics.", "On each chart (installs, users, impressions), download the CSV.", "Open the file and share it to Statstand."] },
+    { id: "gsc", name: "Search Console", detail: "Performance", url: "https://search.google.com/search-console/performance/search-analytics", google: true, steps: ["Pick your site and a date range.", "Tap Export, then Download CSV.", "Share the zip to Statstand. No need to unzip it."] },
+    { id: "ga4", name: "Google Analytics", detail: "Reports", url: "https://analytics.google.com/", google: true, steps: ["Open a report and set the date range.", "Choose Share this report, then Download file, then CSV.", "Share the file to Statstand."] },
+    { id: "payhip", name: "Payhip", detail: "Sales export", url: "https://payhip.com/", steps: ["Sign in and open your sales.", "Export them as CSV.", "Statstand counts sales per day and adds up the money."] },
+    { id: "gumroad", name: "Gumroad", detail: "Sales export", url: "https://gumroad.com/", steps: ["Sign in, open Sales, and export as CSV.", "Statstand counts sales per day and adds up the money."] },
+    { id: "stripe", name: "Stripe", detail: "Payments export", url: "https://dashboard.stripe.com/payments", steps: ["Open Payments and choose Export.", "Pick a date range and CSV."] },
+    { id: "cloudflare", name: "Cloudflare", detail: "Web analytics", url: "https://dash.cloudflare.com/", steps: ["For visits that update on their own, connect Cloudflare in Settings.", "Or export a CSV from the dashboard and import it here."] },
+    { id: "other", name: "Any website", detail: "Type an address", url: "", steps: ["Open any page with an Export or Download CSV button.", "Statstand catches the file and reads it."] }
+  ];
+  function presetFor(src) {
+    var map = { appstore: "asc", chrome: "chrome", searchconsole: "gsc", ga4: "ga4", cloudflare: "cloudflare" };
+    return PRESETS.filter(function (p) { return p.id === map[src.kind]; })[0] || null;
+  }
+  function refreshSource(src) {
+    var p = presetFor(src) || {};
+    var url = src.exportUrl || p.url;
+    if (!url) { openImport(src.id); return; }
+    openBrowser(url, src.name, p, src.id);
+  }
+  function openBrowser(url, title, preset, sourceId) {
+    if (!native) { window.open(url, "_blank", "noopener"); toast("Download the CSV there, then drop it here or pick it with Import."); return; }
+    if (preset && preset.google) post({ type: "openSafari", url: url });
+    else post({ type: "openBrowser", url: url, title: title || "", sourceId: sourceId || "" });
+  }
+
+  function sheet(html, onWire) {
+    var root = $("#sheet-root");
+    root.innerHTML = '<div class="sheet-back"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>' + html + "</div></div>";
+    var back = $(".sheet-back", root);
+    back.addEventListener("click", function (e) { if (e.target === back) closeSheet(); });
+    $$("[data-close]", root).forEach(function (b) { b.addEventListener("click", closeSheet); });
+    if (onWire) onWire($(".sheet", root));
+  }
+  function closeSheet() { $("#sheet-root").innerHTML = ""; }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+
+  function openImport(sourceId) {
+    var src = sourceId && state.sources[sourceId];
+    var html = '<div class="sheet-head"><h2>' + (src ? "Update " + esc(src.name) : "Import data") + '</h2><button class="ghost-btn small" data-close>Done</button></div>' +
+      '<div class="drop"><div style="color:var(--accent)">' + I.file.replace("<svg", '<svg width="34" height="34"') + '</div><p>' + (PLATFORM === "web" ? "Drop CSV, TSV, or zip files here, or" : "Share a CSV to Statstand from Files, Safari, or Mail, or") + '</p><button class="primary-btn" data-pick>Choose files</button></div>' +
+      '<h3 style="font-size:15px;margin:4px 0 8px">Open an export page</h3><p class="small muted" style="margin:0 0 10px">' + (native ? "Sign in and tap the site's own Export button. Statstand catches the download." : "Opens in a new tab. Download the CSV there, then drop it here.") + "</p>" +
+      '<div class="presets">' + PRESETS.map(function (p) { return '<button class="preset" data-preset="' + p.id + '"><b>' + esc(p.name) + "</b><span>" + esc(p.detail) + (p.google && native ? ", opens in Safari" : "") + "</span></button>"; }).join("") + "</div>" +
+      '<div id="preset-detail"></div>';
+    sheet(html, function (root) {
+      $("[data-pick]", root).addEventListener("click", function () { ui.importTarget = sourceId || null; $("#file-input").click(); });
+      $$("[data-preset]", root).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var p = PRESETS.filter(function (x) { return x.id === b.getAttribute("data-preset"); })[0];
+          var d = $("#preset-detail", root);
+          d.innerHTML = '<div class="card" style="margin-top:14px"><h2>' + esc(p.name) + '</h2><ol class="steps">' + p.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" +
+            (p.google && native ? '<p class="note">Google doesn\'t allow signing in to a Google account inside other apps, so this opens in Safari. When the file downloads, open it and tap Share, then Statstand.</p>' : "") +
+            (p.id === "other" ? '<div class="field"><label for="other-url">Address</label><input id="other-url" type="url" inputmode="url" autocapitalize="off" placeholder="https://"></div>' : "") +
+            '<div class="row"><button class="primary-btn" data-go-preset>Open ' + esc(p.id === "other" ? "page" : p.name) + "</button>" + (p.id === "asc" || p.id === "cloudflare" ? '<button class="ghost-btn" data-connect-preset>Connect instead</button>' : "") + "</div></div>";
+          $("[data-go-preset]", d).addEventListener("click", function () {
+            var url = p.url;
+            if (p.id === "other") { url = ($("#other-url", d).value || "").trim(); if (!/^https?:\/\//i.test(url)) url = "https://" + url.replace(/^\/+/, ""); if (url === "https://") return; }
+            ui.importTarget = sourceId || null;
+            openBrowser(url, p.name, p, sourceId);
+          });
+          var c = $("[data-connect-preset]", d);
+          if (c) c.addEventListener("click", function () { closeSheet(); go("settings"); });
+          d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    });
+  }
+
+  // Files from any route end up here: picked, dropped, shared to the
+  // app, or caught by the built-in browser.
+  var queue = [], busy = false;
+  function importFiles(files) {
+    files.forEach(function (f) { queue.push({ name: f.name, read: function () { return f.arrayBuffer(); } }); });
+    pump();
+  }
+  window.statstandFile = function (msg) {
+    var bin = atob(msg.base64 || ""), u8 = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    if (msg.sourceId) ui.importTarget = msg.sourceId;
+    queue.push({ name: msg.name || "import.csv", read: function () { return Promise.resolve(u8.buffer); } });
+    pump();
+  };
+  function pump() {
+    if (busy || !queue.length) return;
+    busy = true;
+    var item = queue.shift();
+    item.read().then(function (buf) {
+      if (/\.p8$/i.test(item.name)) { closeSheet(); go("settings"); toast("That's an App Store Connect key. Add it under Connections."); return null; }
+      return SS.detectBytes(item.name, buf);
+    }).then(function (det) {
+      if (!det) return;
+      det.fileName = item.name;
+      return new Promise(function (resolve) { review(det, resolve); });
+    }).catch(function (e) {
+      toast((e && e.message) || "That file couldn't be read.");
+    }).then(function () { busy = false; pump(); });
+  }
+
+  // The review sheet: what Statstand thinks the file is, where it'll go,
+  // and what each column counts as. One tap to confirm.
+  function review(det, done) {
+    if (det.format === "backup") return restoreBackup(det.backup, done);
+    if (det.format === "empty") { toast(det.label); return done(); }
+    if (det.format === "unknown") return mapper(det, done);
+    if (!det.series.length && !(det.tables && det.tables.length)) { toast("Nothing in that file could be charted."); return done(); }
+    haptic();
+    var target = ui.importTarget && state.sources[ui.importTarget] ? ui.importTarget : null;
+    var match = target ? state.sources[target] : (det.source && SS.findSourceByKey(state, det.source.key));
+    var multi = !!det.multiSource;
+    var existing = sources().filter(function (s) { return !s.sample; });
+    var defaultName = match ? match.name : (det.source && det.source.name) || "Imported data";
+    var html = '<div class="sheet-head"><h2>Import this file?</h2><button class="ghost-btn small" data-close>Cancel</button></div>' +
+      '<div class="card"><div><b>' + esc(det.label) + '</b></div><div class="small muted" style="overflow-wrap:anywhere">' + esc(det.start ? SS.fmtRange(det.start, det.end) : "A snapshot") + " \u00b7 " + esc(det.fileName || "") + "</div>" +
+      (det.notes || []).map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("") + "</div>";
+    if (!multi) {
+      html += '<div class="field"><label for="rv-dest">Add to</label><select id="rv-dest"><option value="__new">A new source</option>' + existing.map(function (s) { return '<option value="' + s.id + '"' + (match && match.id === s.id ? " selected" : "") + ">" + esc(s.name) + "</option>"; }).join("") + "</select></div>" +
+        '<div class="field" id="rv-name-wrap"' + (match ? " hidden" : "") + '><label for="rv-name">Name it</label><input id="rv-name" value="' + esc(defaultName) + '" maxlength="60"><span class="hint">An app, site, extension, or store. You can rename it later.</span></div>';
+    } else {
+      var names = {}; det.series.forEach(function (s) { names[(s.source || det.source).name] = 1; });
+      html += '<p class="small muted">Goes to: ' + esc(Object.keys(names).join(", ")) + ". Each app gets its own source, matched to any you already have.</p>";
+    }
+    if (det.series.length) {
+      html += '<div class="card"><div class="small muted" style="margin-bottom:4px">What each column counts as</div>' + det.series.map(function (s, i) {
+        var n = Object.keys(s.points || {}).length + (s.periods || []).length;
+        return '<div class="review-series"><span><b>' + esc(s.metric) + "</b>" + (multi && s.source ? ' <span class="faint small">' + esc(s.source.name) + "</span>" : "") + '<br><span class="small faint">' + n + (s.periods && s.periods.length && !Object.keys(s.points || {}).length ? " totals" : " days") + "</span></span>" +
+          '<select data-rv-kind="' + i + '">' + Object.keys(SS.KINDS).map(function (k) { return '<option value="' + k + '"' + (k === s.kind ? " selected" : "") + ">" + esc(SS.KINDS[k].label) + "</option>"; }).join("") + "</select></div>";
+      }).join("") + "</div>";
+    }
+    if (match && det.start) {
+      var overlap = seriesOf(match.id).some(function (s) { var r = SS.rangeOf([s]); return r.start && r.start <= det.end && r.end >= det.start; });
+      if (overlap) html += '<p class="note">Some of these dates are already saved. The numbers from this file replace them, so nothing is counted twice.</p>';
+    }
+    html += '<div class="actions"><button class="ghost-btn" data-close>Cancel</button><button class="primary-btn" data-rv-go>Import</button></div>';
+    sheet(html, function (root) {
+      var dest = $("#rv-dest", root);
+      if (dest) dest.addEventListener("change", function () { $("#rv-name-wrap", root).hidden = dest.value !== "__new"; });
+      $$("[data-close]", root).forEach(function (b) { b.addEventListener("click", function () { done(); }); });
+      $(".sheet-back").addEventListener("click", function (e) { if (e.target.classList.contains("sheet-back")) done(); });
+      $("[data-rv-go]", root).addEventListener("click", function () {
+        var kinds = {};
+        $$("[data-rv-kind]", root).forEach(function (s) { kinds[+s.getAttribute("data-rv-kind")] = s.value; });
+        var choice = { kinds: kinds, fileName: det.fileName };
+        if (dest) { if (dest.value === "__new") choice.sourceName = ($("#rv-name", root).value || defaultName).trim(); else choice.sourceId = dest.value; }
+        if (state.sample) clearSampleSilently();
+        if (choice.sourceName && det.source && det.source.key && !SS.findSourceByKey(state, det.source.key)) { /* the key keeps future imports matched */ }
+        var res = SS.applyImport(state, det, choice);
+        ui.importTarget = null;
+        closeSheet();
+        save(); syncReminders();
+        var srcNames = res.sources.map(function (id) { return state.sources[id].name; });
+        toast((res.added ? "Added " + res.added + (res.added === 1 ? " day" : " days") : "No new days") + (res.updated ? ", updated " + res.updated : "") + (srcNames.length === 1 ? " to " + srcNames[0] : "") + ".");
+        if (res.sources.length === 1 && ui.view !== "overview") go("source", { sourceId: res.sources[0] }); else render();
+        done();
+      });
+    });
+  }
+  function clearSampleSilently() {
+    sources().forEach(function (s) { if (s.sample) SS.removeSource(state, s.id); });
+    state.sample = false;
+  }
+
+  // For files Statstand can't place: pick the date column and what each
+  // number column means.
+  function mapper(det, done) {
+    var t = det.table;
+    if (!t || !t.header || !t.header.length) { toast("That file has no columns to read."); return done(); }
+    var html = '<div class="sheet-head"><h2>Which column is the date?</h2><button class="ghost-btn small" data-close>Cancel</button></div>' +
+      '<p class="small muted">Statstand couldn\'t find dates in ' + esc(det.fileName || "this file") + " on its own. Point it at them and it'll remember for next time.</p>" +
+      '<div class="field"><label for="mp-date">Date column</label><select id="mp-date">' + t.header.map(function (h, i) { return '<option value="' + i + '">' + esc(h || "Column " + (i + 1)) + "</option>"; }).join("") + "</select></div>" +
+      '<div class="card"><div class="small muted" style="margin-bottom:4px">Numbers to chart</div>' + t.header.map(function (h, i) { return '<div class="review-series"><label><input type="checkbox" data-mp-col="' + i + '"> ' + esc(h || "Column " + (i + 1)) + '</label><select data-mp-kind="' + i + '">' + Object.keys(SS.KINDS).map(function (k) { return '<option value="' + k + '"' + (k === SS.guessKind(h) ? " selected" : "") + ">" + esc(SS.KINDS[k].label) + "</option>"; }).join("") + "</select></div>"; }).join("") + "</div>" +
+      '<div class="field"><label for="mp-name">Source name</label><input id="mp-name" value="' + esc((det.fileName || "Imported data").replace(/\.[a-z]+$/i, "")) + '"></div>' +
+      '<div class="actions"><button class="ghost-btn" data-close>Cancel</button><button class="primary-btn" data-mp-go>Continue</button></div>';
+    sheet(html, function (root) {
+      $$("[data-close]", root).forEach(function (b) { b.addEventListener("click", function () { done(); }); });
+      $("[data-mp-go]", root).addEventListener("click", function () {
+        var cols = $$("[data-mp-col]", root).filter(function (c) { return c.checked; }).map(function (c) { var i = +c.getAttribute("data-mp-col"); return { index: i, kind: $('[data-mp-kind="' + i + '"]', root).value, metric: t.header[i] }; });
+        var di = +$("#mp-date", root).value;
+        cols = cols.filter(function (c) { return c.index !== di; });
+        if (!cols.length) { toast("Pick at least one column of numbers."); return; }
+        var d2 = SS.detectMapped(t, { dateIndex: di, columns: cols, sourceName: $("#mp-name", root).value.trim() }, det.fileName);
+        if (!d2.series.some(function (s) { return Object.keys(s.points).length; })) { toast("No dates could be read from that column."); return; }
+        d2.fileName = det.fileName;
+        review(d2, done);
+      });
+    });
+  }
+
+  // ------------------------------------------------------------ backup
+  function backupText() { return JSON.stringify(state); }
+  function exportBackup() {
+    var name = "Statstand backup " + today() + ".json", text = backupText();
+    if (native) { post({ type: "exportBackup", name: name, text: text }); return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function restoreBackup(text, done) {
+    var s;
+    try { s = JSON.parse(text); } catch (e) { toast("That backup couldn't be read."); return done && done(); }
+    if (!s || !s.statstand) { toast("That isn't a Statstand backup."); return done && done(); }
+    if (hasData() && !state.sample && !confirm("Replace everything here with this backup?")) return done && done();
+    state = upgrade(s); save(); syncReminders(); render(); toast("Backup restored.");
+    if (done) done();
+  }
+
+  // ---------------------------------------------------------- settings
+  function viewSettings() {
+    var c = ui.connections || {};
+    var asc = c.asc || {}, cf = c.cloudflare || {};
+    var html = "";
+    html += '<div class="card"><h2>Reminders</h2><p class="sub">A nudge to export fresh files. Each source can also have its own, on its page.</p>' + reminderForm(state.reminders.filter(function (r) { return !r.sourceId; })[0], null) + "</div>";
+    html += '<div class="card"><h2>Connections</h2><p class="sub">These sync on their own each time you open Statstand. Keys stay in this device\'s keychain and go only to Apple or Cloudflare.</p>';
+    html += '<div class="list-item"><div class="grow"><b>App Store Connect</b><div class="small muted"><span class="status-dot' + (asc.connected ? " on" : "") + '"></span>' + (asc.connected ? "Connected" + (asc.lastSync ? ", synced " + esc(relTime(asc.lastSync)) : "") : native ? "Daily downloads, purchases, and proceeds for every app" : "Available in the app") + "</div></div>" + (native ? (asc.connected ? '<button class="ghost-btn small" data-sync="asc">Sync now</button>' : '<button class="primary-btn small" data-connect="asc">Connect</button>') : "") + "</div>";
+    html += '<div class="list-item"><div class="grow"><b>Cloudflare</b><div class="small muted"><span class="status-dot' + (cf.connected ? " on" : "") + '"></span>' + (cf.connected ? "Connected" + (cf.zoneName ? " to " + esc(cf.zoneName) : "") + (cf.lastSync ? ", synced " + esc(relTime(cf.lastSync)) : "") : native ? "Daily visitors and page views for a site" : "Available in the app") + "</div></div>" + (native ? (cf.connected ? '<button class="ghost-btn small" data-sync="cloudflare">Sync now</button>' : '<button class="primary-btn small" data-connect="cloudflare">Connect</button>') : "") + "</div>";
+    html += '<p class="small faint" style="margin:10px 0 0">Google offers no simple sign-in for apps like this, so Search Console, Analytics, and Chrome Web Store numbers come in as files. A reminder makes that a weekly habit.</p></div>';
+    var kinds = SS.kindsPresent(state).filter(function (k) { return SS.KINDS[k].agg === "sum"; });
+    html += '<div class="card"><h2>Widgets</h2><p class="sub">Up to three numbers for your Home Screen and Lock Screen widgets, in this order.</p>' +
+      (kinds.length ? kinds.map(function (k) { return '<label class="list-item" style="cursor:pointer"><input type="checkbox" data-pin="' + k + '"' + (state.prefs.pinned.indexOf(k) >= 0 ? " checked" : "") + '><span class="grow">' + esc(kindLabel(k)) + "</span></label>"; }).join("") : '<p class="muted">Import some data first.</p>') + "</div>";
+    html += '<div class="card"><h2>Your data</h2><p class="sub">' + (PLATFORM === "web" ? "Everything lives in this browser, for this site only. Nothing is uploaded." : "Everything lives on this device. Statstand has no account and no server.") + '</p><div class="row">' +
+      '<button class="ghost-btn" data-backup>Back up</button><button class="ghost-btn" data-restore>Restore a backup</button>' + (state.sample ? '<button class="ghost-btn" data-action="clear-sample">Remove sample data</button>' : (!hasData() ? '<button class="ghost-btn" data-action="sample">Load sample data</button>' : "")) + '<span class="grow"></span><button class="danger-btn" data-erase>Erase everything</button></div></div>';
+    html += '<div class="card"><h2>About</h2><p class="sub" style="margin:0">Statstand reads exports from App Store Connect, the Chrome Web Store, Search Console, Google Analytics, Payhip, Gumroad, Stripe, and any CSV with a column of dates. Similar numbers add up across sources: installs and downloads, visitors, page views, revenue. Forecasts use the trend in your own data and widen the further out they go.</p></div>';
+    return html;
+  }
+  function wireSettings() {
+    var root = $("#view");
+    wireCommon(root);
+    wireReminderForm(root, null);
+    $$("[data-pin]", root).forEach(function (c) {
+      c.addEventListener("change", function () {
+        var k = c.getAttribute("data-pin");
+        state.prefs.pinned = state.prefs.pinned.filter(function (x) { return x !== k; });
+        if (c.checked) state.prefs.pinned.push(k);
+        if (state.prefs.pinned.length > 3) { state.prefs.pinned = state.prefs.pinned.slice(-3); render(); toast("Widgets show up to three. The oldest pick was dropped."); }
+        save();
+      });
+    });
+    var b = $("[data-backup]", root); if (b) b.addEventListener("click", exportBackup);
+    var r = $("[data-restore]", root); if (r) r.addEventListener("click", function () { $("#file-input").click(); });
+    $("[data-erase]", root).addEventListener("click", function () {
+      if (!confirm("Erase every source, import, and reminder on this device? Back up first if you might want them.")) return;
+      if (!confirm("This can't be undone. Erase everything?")) return;
+      state = SS.emptyState(); syncReminders(); post({ type: "disconnect", provider: "all" }); save(); go("overview"); toast("Erased.");
+    });
+    $$("[data-connect]", root).forEach(function (btn) { btn.addEventListener("click", function () { btn.getAttribute("data-connect") === "asc" ? connectASC() : connectCloudflare(); }); });
+    $$("[data-sync]", root).forEach(function (btn) { btn.addEventListener("click", function () { syncProvider(btn.getAttribute("data-sync"), true); }); });
+  }
+
+  // ---------------------------------------------------- App Store Connect
+  // The key file (.p8) comes from App Store Connect's API keys page,
+  // caught by the built-in browser or picked from Files. Its Key ID is in
+  // its name. The Issuer ID and vendor number are typed in.
+  function connectASC() {
+    var c = (ui.connections.asc || {});
+    var html = '<div class="sheet-head"><h2>Connect App Store Connect</h2><button class="ghost-btn small" data-close>Cancel</button></div>' +
+      '<p class="small muted">Statstand reads your daily sales reports with an API key. It can see sales numbers only, and the key never leaves this device except to talk to Apple.</p>' +
+      '<div class="card"><h2>1. Get a key</h2><ol class="steps"><li>Open the keys page and sign in.</li><li>Under Integrations, App Store Connect API, Team Keys, tap the plus button.</li><li>Name it Statstand, choose the Sales access, and generate it.</li><li>Tap Download. Statstand catches the file.</li></ol>' +
+      '<div class="row"><button class="primary-btn small" data-asc-open>Open the keys page</button><button class="ghost-btn small" data-asc-pick>Pick the .p8 file</button></div><p class="small" id="asc-key-status" style="margin:10px 0 0">' + (c.hasKey ? "Key " + esc(c.keyId || "") + " is saved." : '<span class="faint">No key yet.</span>') + "</p></div>" +
+      '<div class="card"><h2>2. Two numbers from the same pages</h2><div class="field"><label for="asc-issuer">Issuer ID</label><input id="asc-issuer" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" value="' + esc(c.issuerId || "") + '"><span class="hint">Shown above the list of keys.</span></div>' +
+      '<div class="field"><label for="asc-vendor">Vendor number</label><input id="asc-vendor" inputmode="numeric" placeholder="8 digits" value="' + esc(c.vendor || "") + '"><span class="hint">Under Payments and Financial Reports, next to your name.</span> <button class="link-btn small" data-asc-vendor-page>Open that page</button></div></div>' +
+      '<div class="actions"><button class="ghost-btn" data-close>Cancel</button><button class="primary-btn" data-asc-go>Connect</button></div>';
+    sheet(html, function (root) {
+      $("[data-asc-open]", root).addEventListener("click", function () { post({ type: "openBrowser", url: "https://appstoreconnect.apple.com/access/integrations/api", title: "App Store Connect", purpose: "ascKey" }); });
+      $("[data-asc-vendor-page]", root).addEventListener("click", function () { post({ type: "openBrowser", url: "https://appstoreconnect.apple.com/itc/payments_and_financial_reports", title: "App Store Connect", purpose: "ascVendor" }); });
+      $("[data-asc-pick]", root).addEventListener("click", function () { post({ type: "pickKey" }); });
+      $("[data-asc-go]", root).addEventListener("click", function () {
+        var issuer = $("#asc-issuer", root).value.trim(), vendor = $("#asc-vendor", root).value.replace(/\D/g, "");
+        if (!/^[0-9a-f-]{36}$/i.test(issuer)) { toast("The Issuer ID looks like 8-4-4-4-12 letters and numbers."); return; }
+        if (vendor.length < 6) { toast("The vendor number is usually 8 digits."); return; }
+        post({ type: "connect", provider: "asc", issuerId: issuer, vendor: vendor });
+        toast("Checking with Apple.");
+      });
+    });
+  }
+  function connectCloudflare() {
+    var html = '<div class="sheet-head"><h2>Connect Cloudflare</h2><button class="ghost-btn small" data-close>Cancel</button></div>' +
+      '<p class="small muted">Daily visitors and page views for a site on Cloudflare. Statstand needs a token that can only read analytics.</p>' +
+      '<div class="card"><ol class="steps"><li>Open the API tokens page and choose Create Token.</li><li>Use Create Custom Token. Add two permissions: Zone, Zone, Read and Zone, Analytics, Read.</li><li>Under Zone Resources, pick the site, or all zones.</li><li>Create it and copy the token.</li></ol><button class="ghost-btn small" data-cf-open>Open the tokens page</button></div>' +
+      '<div class="field"><label for="cf-token">Token</label><input id="cf-token" type="password" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Paste the token"></div>' +
+      '<div id="cf-zones"></div><div class="actions"><button class="ghost-btn" data-close>Cancel</button><button class="primary-btn" data-cf-go>Connect</button></div>';
+    sheet(html, function (root) {
+      $("[data-cf-open]", root).addEventListener("click", function () { post({ type: "openBrowser", url: "https://dash.cloudflare.com/profile/api-tokens", title: "Cloudflare", purpose: "cfToken" }); });
+      $("[data-cf-go]", root).addEventListener("click", function () {
+        var tok = $("#cf-token", root).value.trim();
+        var zoneSel = $("#cf-zone", root);
+        if (zoneSel) { post({ type: "connect", provider: "cloudflare", zoneTag: zoneSel.value, zoneName: zoneSel.options[zoneSel.selectedIndex].text }); return; }
+        if (tok.length < 20) { toast("Paste the whole token."); return; }
+        post({ type: "connect", provider: "cloudflare", token: tok });
+        toast("Checking with Cloudflare.");
+      });
+    });
+  }
+  // Native answers: connection state, Cloudflare's zone list, sync results.
+  window.statstandConnections = function (c) {
+    ui.connections = c || {};
+    if (ui.view === "settings" && !$("#sheet-root").innerHTML) render();
+    var ks = $("#asc-key-status");
+    if (ks && c.asc) ks.innerHTML = c.asc.hasKey ? "Key " + esc(c.asc.keyId || "") + " is saved." : '<span class="faint">No key yet.</span>';
+  };
+  window.statstandConnected = function (r) {
+    if (r.error) { toast(r.error); return; }
+    if (r.provider === "cloudflare" && r.zones) {
+      var z = $("#cf-zones");
+      if (z) z.innerHTML = '<div class="field"><label for="cf-zone">Site</label><select id="cf-zone">' + r.zones.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + "</option>"; }).join("") + "</select></div>";
+      var go2 = $("[data-cf-go]"); if (go2) go2.textContent = "Use this site";
+      return;
+    }
+    closeSheet();
+    toast(r.provider === "asc" ? "Connected to App Store Connect. Fetching your sales." : "Connected to Cloudflare.");
+    syncProvider(r.provider, true);
+  };
+  function lastSynced(provider) { return (ui.connections[provider] || {}).lastSync || 0; }
+  // Which days to ask for: everything since the newest synced day, or
+  // the last 90 days the first time. Apple posts a day's report the
+  // next morning, Pacific time.
+  function syncProvider(provider, manual) {
+    var c = ui.connections[provider];
+    if (!c || !c.connected || ui.syncing[provider]) return;
+    if (!manual && Date.now() - lastSynced(provider) < 3 * 3600 * 1000) return;
+    ui.syncing[provider] = { added: 0, pending: 0 };
+    var end = SS.addDays(today(), -1);
+    if (provider === "asc") {
+      var newest = null;
+      Object.keys(state.series).forEach(function (k) {
+        var s = state.series[k], src = state.sources[s.sourceId];
+        if (src && src.auto && src.kind === "appstore") { var r = SS.rangeOf([s]); if (r.end && (!newest || r.end > newest)) newest = r.end; }
+      });
+      var start = newest ? SS.addDays(newest, -2) : SS.addDays(end, -89);
+      var days = [];
+      for (var d = start; d <= end; d = SS.addDays(d, 1)) days.push(d);
+      ui.syncing.asc.pending = days.length;
+      post({ type: "sync", provider: "asc", days: days });
+    } else {
+      var cfNewest = null, src0 = SS.findSourceByKey(state, "cf:" + c.zoneTag);
+      if (src0) seriesOf(src0.id).forEach(function (s) { var r = SS.rangeOf([s]); if (r.end && (!cfNewest || r.end > cfNewest)) cfNewest = r.end; });
+      post({ type: "sync", provider: "cloudflare", since: cfNewest ? SS.addDays(cfNewest, -1) : SS.addDays(end, -29), until: end });
+    }
+    if (manual) toast("Syncing " + (provider === "asc" ? "App Store Connect" : "Cloudflare") + ".");
+  }
+  // One App Store day: the report's text, or Apple's "no sales" answer
+  // (a real zero), or "not yet" (skipped, asked again next time).
+  // Results arrive one day at a time; each is read in order through a
+  // promise chain, since Apple's reports come gzip'd.
+  var syncChain = Promise.resolve();
+  window.statstandSyncResult = function (r) { syncChain = syncChain.then(function () { return handleSync(r); }).catch(function () {}); };
+  function bytesFromBase64(b64) { var bin = atob(b64), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; }
+  function handleSync(r) {
+    var st = ui.syncing[r.provider] || (ui.syncing[r.provider] = { added: 0 });
+    var step = Promise.resolve();
+    if (r.provider === "asc" && (r.base64 || r.text)) {
+      step = (r.base64 ? SS.detectBytes("sales-" + r.date + ".txt.gz", bytesFromBase64(r.base64)) : Promise.resolve(SS.detectText("sales-" + r.date + ".txt", r.text))).then(function (det) {
+        if (det.format !== "asc-report") return;
+        var res = SS.applyImport(state, det, { fileName: "App Store Connect sync" });
+        state.imports.shift(); // a sync isn't a file; the history is for real imports
+        res.sources.forEach(function (id) { state.sources[id].auto = true; });
+        st.added += res.added;
+      });
+    } else if (r.provider === "asc" && r.noSales) {
+      // Apple's "no sales that day" is a real zero for every synced app.
+      Object.keys(state.series).forEach(function (k) {
+        var s = state.series[k], src = state.sources[s.sourceId];
+        if (src && src.auto && src.kind === "appstore" && s.agg === "sum" && !(r.date in s.points)) s.points[r.date] = 0;
+      });
+    } else if (r.provider === "cloudflare" && r.json) {
+      var det2 = cloudflareDetection(r.json, ui.connections.cloudflare || {});
+      if (det2) { var res2 = SS.applyImport(state, det2, { fileName: "Cloudflare sync" }); state.imports.shift(); res2.sources.forEach(function (id) { state.sources[id].auto = true; }); st.added += res2.added; }
+    }
+    return step.then(function () {
+      if (r.error) toast(r.error);
+      if (r.done) {
+        delete ui.syncing[r.provider];
+        if (state.sample && st.added) clearSampleSilently();
+        save(); render();
+        if (st.added) toast("Synced " + st.added + " new " + (st.added === 1 ? "day" : "days") + " from " + (r.provider === "asc" ? "App Store Connect" : "Cloudflare") + ".");
+      }
+    });
+  }
+  function cloudflareDetection(json, conn) {
+    var data;
+    try { data = typeof json === "string" ? JSON.parse(json) : json; } catch (e) { return null; }
+    var zones = data && data.data && data.data.viewer && data.data.viewer.zones;
+    var groups = zones && zones[0] && zones[0].httpRequests1dGroups;
+    if (!groups) return null;
+    var visitors = { metric: "Visitors", kind: "visitors", agg: "sum", points: {} }, views = { metric: "Page views", kind: "pageviews", agg: "sum", points: {} };
+    groups.forEach(function (g) {
+      var d = g.dimensions && g.dimensions.date;
+      if (!d) return;
+      if (g.uniq && g.uniq.uniques != null) visitors.points[d] = g.uniq.uniques;
+      if (g.sum && g.sum.pageViews != null) views.points[d] = g.sum.pageViews;
+    });
+    var det = { format: "cloudflare", label: "Cloudflare analytics", source: { kind: "cloudflare", name: conn.zoneName || "Website", key: "cf:" + conn.zoneTag }, series: [visitors, views], notes: [] };
+    var r = SS.rangeOf(det.series); det.start = r.start; det.end = r.end;
+    return det;
+  }
+
+  // ------------------------------------------------------------ widgets
+  // Up to three pinned numbers, with this week against last and a small
+  // line of the last 14 days, for the native widgets.
+  function pushWidgets() {
+    if (!native) return;
+    var end = today(), items = [];
+    state.prefs.pinned.forEach(function (k) {
+      if (!SS.KINDS[k] || SS.KINDS[k].agg !== "sum") return;
+      var span = SS.dataSpan(state, function (s) { return s.kind === k; });
+      if (!span.end) return;
+      var e = span.end < end ? span.end : end;
+      var week = SS.sumKind(state, k, SS.addDays(e, -6), e), prev = SS.sumKind(state, k, SS.addDays(e, -13), SS.addDays(e, -7));
+      var month = SS.sumKind(state, k, SS.monthStart(e), e);
+      var spark = SS.kindBuckets(state, k, SS.addDays(e, -13), e, "day").total.map(function (b) { return b.value == null ? 0 : b.value; });
+      items.push({ kind: k, label: kindLabel(k), week: fmt(week, k), month: fmt(month, k), change: prev ? SS.fmtPct((week - prev) / prev) : "", up: week >= prev, spark: spark, through: SS.fmtDate(e) });
+    });
+    var top = SS.insights(state, end)[0];
+    post({ type: "widgets", data: { updated: Date.now(), items: items, insight: top ? top.title : "", sample: !!state.sample } });
+  }
+
+  // From a reminder tap: go to that source and open its export page.
+  window.statstandOpen = function (msg) {
+    var id = msg && msg.sourceId;
+    if (id && state.sources[id]) { go("source", { sourceId: id }); refreshSource(state.sources[id]); }
+    else openImport();
+  };
+  window.statstandToast = toast;
+  window.statstandFlush = function () { clearTimeout(saveTimer); var json = JSON.stringify(state); if (native) post({ type: "save", state: json }); };
+
+  // -------------------------------------------------------------- start
+  shell();
+  render();
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
+  post({ type: "ready" });
+  syncReminders();
+  pushWidgets();
+  setTimeout(function () { syncProvider("asc"); syncProvider("cloudflare"); }, 800);
+  // Test hooks for the browser harness.
+  window.__statstand = { state: function () { return state; }, setState: function (s) { state = upgrade(s); render(); }, go: go, review: review, importText: function (name, text) { queue.push({ name: name, read: function () { return Promise.resolve(new TextEncoder().encode(text).buffer); } }); pump(); } };
+})();
+
+</script>
+</body>
+</html>
