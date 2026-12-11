@@ -23,7 +23,8 @@
     "evidence": "Search Console: '\"safari blocker\"' at position 9. Every existing how-to post is Chrome-first.",
     "angle": "Built-in Safari and Screen Time options first, what they can't do (no checkout-only block), then Not Yet's Safari extension and how to turn it on. Link the Mac App Store post.",
     "season": "any",
-    "status": "todo"
+    "status": "published",
+    "published": "2026-12-11"
   },
   {
     "slug": "after-the-holidays-return-and-reset",
@@ -31,7 +32,8 @@
     "evidence": "Seasonal; 'how to stop impulse buying' and 'how to stop impulse buying online' have impressions but rank 53 and 93, so a fresh, specific post is worth a try.",
     "angle": "Return windows, unsubscribing from sale emails, turning a no-buy month into a plan (link no-buy-month-plan). Publish late December or early January.",
     "season": "december-january",
-    "status": "todo"
+    "status": "published",
+    "published": "2026-12-11"
   },
   {
     "slug": "block-temu-shein-tiktok-shop",
