@@ -41,7 +41,8 @@
     "evidence": "Not from Search Console yet (no data); a common ask in impulse-buying communities. Drop it if a quick search shows no interest.",
     "angle": "Why these apps' design pushes fast buying (only claims you can source), and how to pause their checkout pages on the web with Not Yet. Be clear that a browser extension can't block a store's own app.",
     "season": "any",
-    "status": "todo"
+    "status": "published",
+    "published": "2026-12-16"
   },
   {
     "slug": "guard-mode-pin-tips",
