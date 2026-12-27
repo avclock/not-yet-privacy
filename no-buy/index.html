@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free No-Buy Calendar for No Buy January and Any Month: Not Yet</title>
+<meta name="description" content="A free no-buy calendar for No Buy January or any month. Tap each day you kept to it, write down what you wanted instead of buying it, and print it if you like paper. No account, saved only in your browser.">
+<link rel="canonical" href="https://notyetcb.com/no-buy/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free No-Buy Calendar">
+<meta property="og:description" content="A free no-buy calendar for No Buy January or any month. Tap each day you kept to it, write down what you wanted instead of buying it, and print it if you like paper. No account, saved only in your browser.">
+<meta property="og:url" content="https://notyetcb.com/no-buy/">
+<meta property="og:image" content="https://notyetcb.com/images/app-icon.png">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" type="image/png" href="../images/app-icon.png">
+<link rel="apple-touch-icon" href="../images/app-icon.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/no-buy.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "No-buy calendar",
+  "url": "https://notyetcb.com/no-buy/",
+  "description": "A free no-buy calendar for No Buy January or any month. Tap each day you kept to it, write down what you wanted instead of buying it, and print it if you like paper. No account, saved only in your browser.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this calendar save my days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in this browser on this device only. Nothing you type is sent anywhere, so it won't show up on your other devices, and clearing your browser's website data clears it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a no-buy day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You decide. Most people count a day when they bought nothing beyond groceries, bills, medicine, transportation, and things already promised."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I slip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leave that day blank and keep going. The calendar counts every day you kept, so one purchase never takes the others away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for a month other than January?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The arrows move to any month, and each month keeps its own days."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a class="brand" href="../">
+      <img src="../images/icons/notyet-64.webp" alt="Not Yet app icon">
+      Not Yet: Checkout Blocker
+    </a>
+    <div class="nav-links">
+      <a href="../#free">Free</a>
+      <a href="../#premium">Premium</a>
+      <a href="../blog/">Blog</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../help/">Setup &amp; Help</a>
+      <a href="../support/">Support</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section>
+  <div class="container">
+    <article class="post">
+      <div class="label-caps nb-hide" style="margin-bottom:14px;">FREE TOOL &middot; NO ACCOUNT</div>
+      <h1>No-buy calendar</h1>
+      <p class="nb-hide">Tap each day you kept to your no-buy. When you want something, write it down below and decide later. Everything stays in this browser.</p>
+
+      <div class="nb-card" id="nb">
+        <div class="nb-head">
+          <button type="button" class="nb-arrow" id="nb-prev" aria-label="Previous month">&larr;</button>
+          <h2 id="nb-month" aria-live="polite">Your month</h2>
+          <button type="button" class="nb-arrow" id="nb-next" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="nb-week" id="nb-week" aria-hidden="true"></div>
+        <div class="nb-grid" id="nb-grid" role="group" aria-labelledby="nb-month"></div>
+        <dl class="nb-facts">
+          <div><dt>No-buy days</dt><dd id="nb-count">0</dd></div>
+          <div><dt>Longest run</dt><dd id="nb-run">0</dd></div>
+          <div><dt>Not spent</dt><dd id="nb-saved">$0</dd></div>
+        </dl>
+      </div>
+      <noscript><p>The calendar needs JavaScript turned on.</p></noscript>
+
+      <div class="nb-card">
+        <h2>Want list</h2>
+        <p class="nb-hide">Put it here, not in a cart. If you still want it when the month ends, and it fits, buy it.</p>
+        <form class="nb-form nb-hide" id="nb-form">
+          <label>What you want<input id="nb-item" type="text" maxlength="80" autocomplete="off" required></label>
+          <label>Price<input id="nb-price" type="text" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="0"></label>
+          <button class="store-badge" type="submit">Add to list</button>
+        </form>
+        <ul class="nb-list" id="nb-list"></ul>
+        <p class="nb-note" id="nb-empty">Nothing on the list yet.</p>
+      </div>
+
+      <div class="badge-row nb-hide" style="justify-content:flex-start;">
+        <button class="store-badge secondary" type="button" id="nb-print">Print this month</button>
+        <button class="store-badge secondary" type="button" data-track="share">Share this page</button>
+      </div>
+      <p class="nb-note nb-hide" id="nb-status" role="status">Sharing sends the page's link only, never your days or your list.</p>
+
+      <div class="nb-hide">
+        <h2>Three rules that make the month easier</h2>
+        <ul>
+          <li><strong>Decide what's essential before day one.</strong> Groceries, bills, medicine, getting to work, and anything already promised.</li>
+          <li><strong>Pick your exceptions now.</strong> If something you rely on breaks, replace it with the plainest version that works.</li>
+          <li><strong>Put something between you and the checkout.</strong> Delete saved cards, sign out of the stores you visit most, or use a tool that makes you wait.</li>
+        </ul>
+        <p>The longer version is in <a href="../blog/no-buy-month-plan">how to do a no-buy month</a>.</p>
+
+        <h2>If the hard part is the checkout page</h2>
+        <p>I make Not Yet, which pauses checkout pages until you retype a fresh code. It takes just long enough to remember the month you're in. Blocking is free, and there's no account.</p>
+        <div class="badge-row" style="justify-content:flex-start;margin:6px 0 12px;">
+          <a class="store-badge" href="https://chromewebstore.google.com/detail/khnmgmcadldcnaaanmiegakemljjhfnf?utm_source=notyetcb.com&amp;utm_medium=tool&amp;utm_campaign=no-buy-calendar" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+              <g transform="rotate(-90 12 12)">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="#EA4335" stroke-width="6" stroke-dasharray="18.8496 37.6991" stroke-dashoffset="0"/>
+                <circle cx="12" cy="12" r="9" fill="none" stroke="#FBBC05" stroke-width="6" stroke-dasharray="18.8496 37.6991" stroke-dashoffset="-18.8496"/>
+                <circle cx="12" cy="12" r="9" fill="none" stroke="#34A853" stroke-width="6" stroke-dasharray="18.8496 37.6991" stroke-dashoffset="-37.6991"/>
+              </g>
+              <circle cx="12" cy="12" r="5.2" fill="#fff"/>
+              <circle cx="12" cy="12" r="3" fill="#4285F4"/>
+            </svg>
+          Add to Chrome, free
+        </a>
+        </div>
+        <p style="font-size:14px;">Using Safari on a Mac? <a href="https://apps.apple.com/us/app/not-yet-checkout-blocker/id6809032127?mt=12" target="_blank" rel="noopener">Get Not Yet on the Mac App Store</a>.</p>
+
+        <h2>Questions</h2>
+        <div class="faq-list">
+        <details class="faq-item"><summary>Does this calendar save my days?</summary><p>Yes, in this browser on this device only. Nothing you type is sent anywhere, so it won't show up on your other devices, and clearing your browser's website data clears it.</p></details>
+        <details class="faq-item"><summary>What counts as a no-buy day?</summary><p>You decide. Most people count a day when they bought nothing beyond groceries, bills, medicine, transportation, and things already promised.</p></details>
+        <details class="faq-item"><summary>What if I slip?</summary><p>Leave that day blank and keep going. The calendar counts every day you kept, so one purchase never takes the others away.</p></details>
+        <details class="faq-item"><summary>Can I use it for a month other than January?</summary><p>Yes. The arrows move to any month, and each month keeps its own days.</p></details>
+        </div>
+        <div class="disclaimer">This calendar and Not Yet are for putting a pause in front of spending. They aren't treatment or financial advice. If spending or gambling feels out of control, please talk to a professional or someone you trust.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <a class="brand" href="../">
+        <img src="../images/icons/notyet-64.webp" alt="Not Yet app icon">
+        Not Yet
+      </a>
+      <div class="footer-links">
+        <a href="../blog/">Blog</a>
+        <a href="../help/">Setup &amp; Help</a>
+        <a href="../support/">Support</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../terms/">Terms of Use</a>
+        <a href="../press/">Press</a>
+        <a href="mailto:avclock@protonmail.com">Contact</a>
+      </div>
+    </div>
+    <p class="footer-note">Not Yet: Checkout Blocker is a pause and friction tool, not a treatment program, and is not affiliated with or endorsed by any gambling harm-reduction organization.</p>
+  </div>
+</footer>
+
+<script src="../js/nav.js" defer></script>
+<script src="../js/no-buy.js" defer></script>
+<script src="../js/track.js" defer></script>
+</body>
+</html>

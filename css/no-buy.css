@@ -1,0 +1,42 @@
+/* The free no-buy calendar (/no-buy/), loaded after style.css. */
+.nb-card { background: var(--panel-2); border: 1px solid var(--hairline); border-radius: var(--radius); padding: clamp(16px, 4vw, 28px); margin: 0 0 20px; }
+.post .nb-card h2 { margin: 0; font-size: 24px; }
+.nb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.nb-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hairline-strong); background: var(--bg-elevated); color: var(--text-primary); font-size: 18px; cursor: pointer; }
+.nb-week, .nb-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.nb-week { margin-bottom: 6px; font-size: 13px; color: var(--text-tertiary); text-align: center; }
+.nb-day { position: relative; aspect-ratio: 1; min-height: 40px; width: 100%; max-height: 76px; border: 1px solid var(--hairline); border-radius: 14px; background: var(--bg-elevated); color: var(--text-secondary); font: 500 16px/1 var(--sans); cursor: pointer; padding: 0; }
+.nb-day:hover { border-color: var(--accent); }
+.nb-day.today { border: 2px solid var(--accent-strong); color: var(--text-primary); font-weight: 700; }
+.nb-day[aria-pressed="true"] { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; font-weight: 700; padding-bottom: 8px; }
+.nb-day[aria-pressed="true"]::after { content: ""; position: absolute; left: 50%; bottom: 14%; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateX(-50%) rotate(-45deg); }
+.nb-day[disabled] { opacity: 0.45; cursor: default; }
+.nb-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0 0; }
+.nb-facts dt { font-size: 13px; color: var(--text-tertiary); }
+.nb-facts dd { margin: 2px 0 0; font: 500 clamp(22px, 5vw, 30px)/1.2 var(--serif); color: var(--text-primary); overflow-wrap: anywhere; }
+.nb-form { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; gap: 12px; align-items: end; margin: 12px 0 6px; }
+.nb-form label { display: grid; gap: 6px; font-size: 14px; color: var(--text-secondary); }
+.nb-form input { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--hairline-strong); border-radius: 14px; background: var(--bg-elevated); color: var(--text-primary); font: 400 16px var(--sans); }
+.nb-form input:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.nb-form .store-badge, .badge-row button.store-badge { cursor: pointer; font-family: var(--sans); min-height: 46px; }
+.nb-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.nb-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--hairline); }
+.nb-list .nb-name { color: var(--text-primary); overflow-wrap: anywhere; }
+.nb-list small { display: block; color: var(--text-tertiary); }
+.nb-list li.let-go .nb-name { text-decoration: line-through; color: var(--text-tertiary); }
+.nb-list button { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--hairline-strong); background: transparent; color: var(--accent-strong); font: 600 14px var(--sans); cursor: pointer; }
+.nb-list button.nb-x { width: 44px; padding: 0; border-color: transparent; font-size: 20px; }
+.nb-note { font-size: 14px; color: var(--text-tertiary); margin: 10px 0 0; }
+@media (max-width: 560px) {
+  .nb-week, .nb-grid { gap: 4px; }
+  .nb-day { border-radius: 11px; }
+  .nb-form { grid-template-columns: minmax(0, 1fr) 96px; }
+  .nb-form .store-badge { grid-column: 1 / -1; justify-content: center; }
+}
+@media print {
+  .site-nav, footer, .nb-hide, .nb-arrow, .nb-list button { display: none !important; }
+  body { background: #fff; }
+  .nb-card { border-color: #999; break-inside: avoid; }
+  .nb-day { background: #fff !important; color: #000 !important; border: 1px solid #999 !important; }
+  .nb-day[aria-pressed="true"]::after { border-color: #000; }
+}
