@@ -34,7 +34,7 @@
   <div class="container">
     <article class="legal">
       <h1>Privacy Policy</h1>
-      <p class="updated">Not Yet: Checkout Blocker &middot; Last updated: October 28, 2026</p>
+      <p class="updated">Not Yet: Checkout Blocker &middot; Last updated: December 28, 2026</p>
 
       <div class="lede">
         <p>Not Yet: Checkout Blocker ("Not Yet," "the app," "the extension") is a Safari and Chrome extension that pauses checkout and payment pages so you have a moment before completing a purchase.</p>
@@ -52,18 +52,19 @@
         <li><strong>Your settings</strong> &mdash; which categories or sites you've chosen to pause or block, time limits you've set on sites, your chosen theme, your unlock method and its settings, and similar preferences. On Safari, these sync across your own devices through Apple's iCloud &mdash; see "Cross-device sync (Safari)," below.</li>
         <li><strong>A few local counters</strong> &mdash; how many times a checkout page has been paused, how many times you've gone to your Quiet Place instead, a running total of money you've told the app you skipped spending (only ever added when you actively choose to enter an amount and decide not to buy &mdash; see "The savings total," below), and, only if you turn on "Track completed purchases too," a separate "spent anyway" total.</li>
         <li><strong>Your activity history</strong> &mdash; a private, on-device log behind the recap page: when a pause happened and on which site, whether you went to your Quiet Place, amounts you entered, and the mood check-ins, activities, and notes you add in your Quiet Place. It keeps only the most recent 500 entries, and you can remove any money entry yourself in Settings.</li>
+        <li><strong>Your no-buy month</strong> &mdash; the dates you picked, the days you kept, and your want list (names, prices, and when you added them). If you choose to bring your days over from the free calendar on notyetcb.com, they are copied inside your browser, not sent anywhere.</li>
         <li><strong>Time used on sites with a time limit</strong> &mdash; how much of each limit you've used on this device, so the corner timer can carry on across pages and tabs. Only time the site is on your screen is counted.</li>
         <li><strong>Photos you add (Premium)</strong> &mdash; your Quiet Place pinboard photos and custom background photo are resized on your device and stored there. They are never uploaded anywhere.</li>
         <li><strong>A PIN, if you turn on Guard Mode</strong> &mdash; stored only as a one-way cryptographic hash (SHA-256), never in plain text. Not Yet can check whether a PIN you enter matches, but the actual PIN is never stored or recoverable, including by us. On Safari, this hash is included in the same cross-device sync as your settings, so the same PIN works on each of your own devices.</li>
       </ul>
-      <p>The counters, activity history, time used, and photos stay on the one device that recorded them and do not sync. On iPhone, iPad, and Mac, a few of these numbers (and your background photo) are also shared with the Not Yet app on the same device, so its widgets and main screen can show them; that happens through a private on-device container Apple provides for an app and its own extension (an "App Group"), not over the internet.</p>
+      <p>The counters, activity history, no-buy month, time used, and photos stay on the one device that recorded them and do not sync. On iPhone, iPad, and Mac, a few of these numbers (and your background photo) are also shared with the Not Yet app on the same device, so its widgets and main screen can show them; that happens through a private on-device container Apple provides for an app and its own extension (an "App Group"), not over the internet.</p>
       <p>If you delete the extension or use Settings' "Master reset," this data is erased from that device. Settings already synced through iCloud stay in your own iCloud account until you remove them there (in your device's Settings, under your name, then iCloud, then Manage Storage). We have no copy of any of it, because we never had one to begin with.</p>
 
       <h2>Cross-device sync (Safari)</h2>
       <p>On Safari (iPhone, iPad, and Mac), Not Yet syncs your settings and blocklists across your own devices through Apple's iCloud, using Apple's own CloudKit framework &mdash; the same underlying mechanism Apple's own apps like Notes and Reminders use to sync your own data across your own devices. This is the one exception to "no network requests of its own" described above, so it deserves its own precise explanation rather than a footnote:</p>
       <ul>
         <li>It moves only between devices signed into your own Apple ID, through your own private iCloud account. We never see this data, have no server of our own involved anywhere in the process, and have no way to access your iCloud account or what it stores.</li>
-        <li>What syncs is the same list above marked as syncing: your settings and blocklists (including time limits), and your Guard Mode PIN's hash (never the PIN itself). Your counters, activity history, time used on timed sites, and photos do not sync &mdash; each device keeps its own.</li>
+        <li>What syncs is the same list above marked as syncing: your settings and blocklists (including time limits), and your Guard Mode PIN's hash (never the PIN itself). Your counters, activity history, no-buy month, time used on timed sites, and photos do not sync &mdash; each device keeps its own.</li>
         <li>Chrome has no access to iCloud at all, so none of this applies there. Chrome's storage stays exactly as local as everything else in this policy describes.</li>
         <li>iCloud syncing for any app, including this one, can be turned off at any time in your device's own Settings app, under your name, then iCloud &mdash; this is a background convenience Not Yet uses, not a separate account or sign-in you have to set up inside the app itself.</li>
       </ul>
@@ -80,6 +81,7 @@
         <li>Checks the current page's web address (URL) and nearby button text against a built-in list of patterns, to recognize a checkout, payment, or (if you turn on the experimental setting above) order-confirmation page.</li>
         <li>Checks whether a card-payment form is showing on the page, by the standard labels those fields carry, never by what's typed into them.</li>
         <li>Optionally reads a nearby dollar amount on the page, only when you are on the confirmation screen described above, so it can suggest a number instead of asking you to type one from memory.</li>
+        <li>Reads the product's name from the page, only when you tap "Put it on my want list" on a pause screen during a no-buy month, so the box can start filled in. You can change it or clear it.</li>
         <li>On a site you've given a time limit, notes whether the page is on your screen, so only real viewing time counts toward the limit.</li>
       </ul>
       <p>Not Yet never reads, stores, or transmits anything you type into a page, including passwords, card numbers, addresses, or any other form field. It has no way to see your keystrokes at all; it only ever looks at text and structure that's already rendered on the page for anyone to see, the same way a browser's built-in "Find on Page" feature does.</p>
