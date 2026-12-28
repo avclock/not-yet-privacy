@@ -1,5 +1,5 @@
 // Shotstand's drawing engine, copied unchanged from the app:
-// not-yet-checkout-blocker/Shotstand/web/editor-core.js (2026-10-07).
+// not-yet-checkout-blocker/Shotstand/web/editor-core.js (2026-12-28).
 // The Shotstand page's live demo (js/shotstand-demo.js) draws with it, so
 // what visitors see is exactly what the app draws. Copy it again when the
 // app's drawing changes; never edit it here.
@@ -746,15 +746,39 @@ function drawImageItem(ctx, it, W, H, range) {
 // moves with it.
 // ---------------------------------------------------------------
 // sp: whether a space came before the word, so "*best*." stays "best."
+// cut: a line may break before it with no space there. Japanese,
+// Chinese, and Thai are written without spaces, so their runs are cut
+// into words by the system's own word finder (one character at a time
+// where that's missing), and never right before closing punctuation or
+// right after an opening bracket.
+var NO_SPACES = /[\u0E00-\u0E7F\u3040-\u30FF\u3400-\u9FFF\uF900-\uFAFF\uFF66-\uFF9F]/;
+var NOT_FIRST = /^[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B\u300D\u300F\uFF09\u3011\u300B\u3009\u30FC\u3005\u30FB\u2026\u3041\u3043\u3045\u3047\u3049\u3063\u3083\u3085\u3087\u30A1\u30A3\u30A5\u30A7\u30A9\u30C3\u30E3\u30E5\u30E7\u0E30-\u0E3A\u0E45-\u0E4E!?.,:;%)\]}'"\u2019\u201D]/;
+var NOT_LAST = /[\u300C\u300E\uFF08\u3010\u300A\u3008(\[{\u2018\u201C$\u00A5\uFFE5]$/;
+var wordFinders = {};
+function splitRun(w) {
+  if (!NO_SPACES.test(w)) return [w];
+  var lang = /[\u3040-\u30FF]/.test(w) ? "ja" : /[\u0E00-\u0E7F]/.test(w) ? "th" : "zh";
+  try {
+    var f = wordFinders[lang] = wordFinders[lang] || new Intl.Segmenter(lang, { granularity: "word" });
+    return Array.from(f.segment(w), function (s) { return s.segment; });
+  } catch (e) { return lang === "th" ? [w] : Array.from(w); }
+}
 function tokens(text) {
-  var out = [], emph = false, sp = false;
+  var out = [], emph = false, sp = false, rtl = isRTL(text);
   String(text || "").split(/(\*|\n)/).forEach(function (part) {
     if (part === "*") { emph = !emph; return; }
     if (part === "\n") { out.push({ br: true }); sp = false; return; }
     part.split(/(\s+)/).forEach(function (w) {
       if (!w) return;
       if (/^\s+$/.test(w)) { sp = true; return; }
-      out.push({ w: w, e: emph, sp: sp }); sp = false;
+      // In a right-to-left sentence, the full stop after an English name
+      // belongs to the sentence, so it's kept apart (see visualLine).
+      var end = rtl && w.match(/^(.*[A-Za-z0-9\u00C0-\u024F\u0370-\u052F])([.,!?:;\u060C\u061B\u061F]+)$/);
+      (end ? [end[1], end[2]] : splitRun(w)).forEach(function (s) {
+        var prev = out[out.length - 1];
+        var cut = !sp && !!prev && !prev.br && (NO_SPACES.test(prev.w) || NO_SPACES.test(s)) && !NOT_FIRST.test(s) && !NOT_LAST.test(prev.w);
+        out.push({ w: s, e: emph, sp: sp, cut: cut }); sp = false;
+      });
     });
   });
   return out;
@@ -807,8 +831,8 @@ function layoutTextNow(it, f, size, maxW) {
     if (t.br) { lines.push([]); widths.push(0); return; }
     var w = ctx.measureText(t.w).width, li = lines.length - 1;
     var need = widths[li] + (lines[li].length && t.sp ? space : 0) + w;
-    // Only break where there was a space.
-    if (lines[li].length && t.sp && need > inner) { lines.push([]); widths.push(0); li++; need = w; }
+    // Only break where there was a space, or where the language allows it.
+    if (lines[li].length && (t.sp || t.cut) && need > inner) { lines.push([]); widths.push(0); li++; need = w; }
     lines[li].push({ w: t.w, e: t.e, sp: t.sp, width: w });
     widths[li] = need;
   });
@@ -847,13 +871,54 @@ function textBox(it, W, H) {
   else y = anchorY;
   return { x: x, y: y, w: lay.boxW, h: lay.boxH, lay: lay };
 }
+// Arabic and Hebrew read right to left: a line's words go from the
+// right, while names, numbers, and other left-to-right words inside it
+// keep their own order. Returns the words left to right with the gap
+// before each, so the drawing below stays one simple walk.
+var RTL_CHARS = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/;
+var LTR_CHARS = /[A-Za-z0-9\u00C0-\u024F\u0370-\u052F]/;
+function isRTL(text) {
+  var s = String(text || ""), r = s.search(RTL_CHARS), l = s.search(/[A-Za-z\u00C0-\u024F\u0370-\u052F]/);
+  return r >= 0 && (l < 0 || r < l || (s.match(new RegExp(RTL_CHARS.source, "g")) || []).length > s.length / 3);
+}
+function visualLine(line, space, rtl) {
+  if (!rtl) return line.map(function (t, k) { return { t: t, gap: k && t.sp ? space : 0, rtl: false }; });
+  var runs = [];
+  var dirs = line.map(function (t) { return RTL_CHARS.test(t.w) ? "r" : LTR_CHARS.test(t.w) ? "l" : ""; });
+  line.forEach(function (t, k) {
+    var run = runs[runs.length - 1];
+    // A lone mark follows the words around it when they agree.
+    var dir = dirs[k] || (run && run.dir === (dirs.slice(k + 1).filter(Boolean)[0] || "r") ? run.dir : "r");
+    if (run && run.dir === dir) run.words.push(t); else runs.push({ dir: dir, words: [t] });
+  });
+  var out = [];
+  for (var r = runs.length - 1; r >= 0; r--) {
+    var words = runs[r].words, right = runs[r].dir === "r", from = out.length;
+    // The space before a run belongs on its right-hand side here.
+    var gapAfter = r + 1 < runs.length && runs[r + 1].words[0].sp ? space : 0;
+    (right ? words.slice().reverse() : words).forEach(function (t, k, list) {
+      var gap = k === 0 ? (from ? gapAfter : 0) : (right ? list[k - 1].sp : t.sp) ? space : 0;
+      out.push({ t: t, gap: gap, rtl: right });
+    });
+  }
+  return out;
+}
+// Text that starts on the left in the first language starts on the
+// right in a right-to-left one, and the other way around.
+function alignFor(it) {
+  var align = it.align || project.style.align || "center";
+  var first = (project.langs || [])[0], cur = project.lang || first;
+  if (align === "center" || !first || cur === first) return align;
+  var flips = /^(ar|he|fa|ur)\b/.test(first) !== /^(ar|he|fa|ur)\b/.test(cur);
+  return flips ? (align === "left" ? "right" : "left") : align;
+}
 function textVisible(it) { return !it.hidden && !!String(it.text || "").trim(); }
 function drawText(ctx, it, W, H, range) {
   if (!textVisible(it)) return;
   var b = textBox(it, W, H), lay = b.lay;
   if (range && (b.x + b.w < range[0] || b.x > range[1])) return;
   var ink = textColor(it);
-  var align = it.align || project.style.align || "center";
+  var align = alignFor(it), rtl = isRTL(it.text);
   ctx.save();
   if (it.box) {
     roundRect(ctx, b.x, b.y, b.w, b.h, Math.min(b.h / 2, lay.size * 0.9));
@@ -866,11 +931,13 @@ function drawText(ctx, it, W, H, range) {
     var lw = lay.widths[li];
     var left = b.x + lay.pad;
     var x = align === "left" ? left : align === "right" ? left + lay.inner - lw : left + (lay.inner - lw) / 2;
-    line.forEach(function (t, k) {
-      if (k && t.sp) x += lay.space;
-      ctx.fillStyle = t.e ? (it.accent || project.style.accent) : subInk;
-      ctx.fillText(t.w, x, b.y + lay.pad + li * lay.lh + lay.size * 0.88);
-      x += t.width;
+    ctx.textAlign = "left";
+    visualLine(line, lay.space, rtl).forEach(function (v) {
+      x += v.gap;
+      ctx.direction = v.rtl ? "rtl" : "ltr";
+      ctx.fillStyle = v.t.e ? (it.accent || project.style.accent) : subInk;
+      ctx.fillText(v.t.w, x, b.y + lay.pad + li * lay.lh + lay.size * 0.88);
+      x += v.t.width;
     });
   });
   ctx.restore();
