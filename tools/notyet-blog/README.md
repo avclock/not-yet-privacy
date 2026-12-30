@@ -12,7 +12,7 @@ Copy rules for every post: no em dashes, no exclamation points, plain
 first-person writing, sentence-case headings. State only Not Yet
 features that are in the app repo (avclock/not-yet-checkout-blocker,
 CLAUDE.md and the code); no invented statistics, quotes, or studies.
-Prices: Chrome Premium $39.99 once (see js/sale.js for a running sale);
+Prices: Chrome Premium $4.99 once since 2026-12-30 (see js/sale.js for a running sale);
 on Apple devices, Premium is bought in the Not Yet app. Use an existing
 post (for example blog/block-shopping-sites-on-chrome.html) as the
 template, add a row to blog/index.html and a URL to sitemap.xml, then
