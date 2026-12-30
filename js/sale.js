@@ -1,13 +1,12 @@
-// Chrome Premium sale: while a sale is on, swaps the regular price for
-// the sale price in every element marked data-sale. The page's own text
-// is the regular price, so when the sale ends (at the start of `ends`,
-// the visitor's own time) everything reads $39.99 again with no edit.
-// End-of-year sale 2026: $4.99 through January 1, 2027. The Payhip
-// price itself is changed by hand on Payhip. The Chrome extension has
-// the same sale in chrome-only/scripts/license.js (NYC_CHROME_SALE).
+// Chrome Premium sale: while one is on, swaps the regular price for the
+// sale price in every element marked data-sale. The page's own text is the
+// regular price, $4.99, so with no sale set this does nothing.
+// To run one: SALE = { price: "$2.99", regular: "$4.99", through: "March 1", ends: new Date(2027, 2, 2) }
+// The Payhip price itself is changed by hand on Payhip, and the Chrome
+// extension has the same switch in chrome-only/scripts/license.js.
 (function () {
   "use strict";
-  var SALE = { price: "$4.99", regular: "$39.99", through: "January 1", ends: new Date(2027, 0, 2) };
+  var SALE = null;
   if (!SALE) return;
   if (Date.now() >= SALE.ends.getTime()) {
     // After the sale: show any "this sale ended" notes (the sale post).
