@@ -52,5 +52,45 @@
     "season": "any",
     "status": "published",
     "published": "2026-12-23"
+  },
+  {
+    "slug": "the-30-day-rule-for-shopping",
+    "title": "The 30-Day Rule for Shopping, and How to Actually Keep It",
+    "evidence": "Web search 2026-12-30 for '30 day rule impulse buying wish list': Bankrate, SoFi, The Week, and The Minimalists' '30/30 rule' all rank, so people search the rule by name. No Not Yet post mentions it. Not Yet 1.3's want list puts a 1, 7, or 30-day wait on each thing.",
+    "angle": "What the rule is and its common variants (24 hours, 7 days, 30/30), only as the sourced pages state them. Where it breaks (forgetting the list, a sale deadline). How to keep the list: Not Yet's 'Put it on my want list' on the pause screen and the waits, described only from the app repo (no-buy.js, CLAUDE.md); say which parts need the 1.3 app if it isn't live yet. Link no-buy-month-plan.",
+    "season": "any",
+    "status": "todo"
+  },
+  {
+    "slug": "low-buy-year-rules",
+    "title": "Low-Buy Year Rules: How to Set Them So They Last",
+    "evidence": "Web search 2026-12-30 for 'low buy year rules how to start' and 'no buy year': guides for a 2027 no-buy or low-buy year are already ranking (BiggerPockets, Finny, Substack). The blog has no-buy-month-plan but nothing on a year or a low-buy version.",
+    "angle": "No-buy versus low-buy, writing an essentials list and a short allowed list, a replacement rule, checking in monthly. Not Yet's free no-buy month and calendar as a month-at-a-time way to keep a year's rules, from the app repo only. Not treatment; point to professional help for compulsive spending.",
+    "season": "december-january",
+    "status": "todo"
+  },
+  {
+    "slug": "remove-saved-cards-from-browser",
+    "title": "How to Remove Saved Cards From Chrome and Safari to Slow Down Shopping",
+    "evidence": "Web search 2026-12-30 for removing a saved card from Chrome autofill: Google's own help pages ('Manage payment info in Chrome') and several how-to sites rank. Saved cards are one-tap friction removal; no Not Yet post walks through removing them.",
+    "angle": "Step by step for Chrome (desktop and phone) and Safari AutoFill on iPhone and Mac, checked against Google's and Apple's current help pages at writing time. Also turning off the offer to save cards, and stores' own saved cards. Then Not Yet as the pause for when a card is still typed in. Note Apple Pay and Google Pay sheets can't be blocked by any extension (CLAUDE.md).",
+    "season": "any",
+    "status": "todo"
+  },
+  {
+    "slug": "limit-time-on-shopping-sites",
+    "title": "How to Set a Time Limit on Shopping Sites",
+    "evidence": "Web search 2026-12-30 for 'set time limit on websites Chrome extension shopping' returns many time-limit extensions (Limit, Set Limits for Website, Limitly), so the need is searched. Not Yet has free time limits on sites (CLAUDE.md, 2026-09-23) and no post explains them.",
+    "angle": "Why browsing time leads to buying (no invented studies), built-in options (Screen Time website limits on Apple devices, checked against Apple's page), then Not Yet's time limits: one limit of 1 to 240 minutes for the listed sites, a corner countdown, then the Quiet Place or the pause screen; free on Chrome and Safari. Only what CLAUDE.md and content.js say.",
+    "season": "any",
+    "status": "todo"
+  },
+  {
+    "slug": "block-shopping-apps-on-iphone",
+    "title": "How to Block Shopping Apps on iPhone",
+    "evidence": "Web search 2026-12-30 for 'how to block shopping apps on iPhone Screen Time': an Apple Community thread asking how to block 'anything shopping related only', Apple's Screen Time pages, and Norton and Freedom guides rank. The Safari post covers websites, not store apps.",
+    "angle": "Screen Time app limits, Downtime, and deleting the app, checked against Apple's current support pages. Be clear that Not Yet is a Safari extension and can't block a store's own app (Screen Time app blocking is a deferred Not Yet product, not shipping); it pauses that store's checkout in Safari once the app is gone. Link block-shopping-in-safari and block-temu-shein-tiktok-shop.",
+    "season": "any",
+    "status": "todo"
   }
 ]
